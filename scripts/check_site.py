@@ -120,6 +120,15 @@ for lang in ['', 'en/']:
     assert len(articles)==7
     assert len([n for n in research.ids if n in ['ahaf','hmelf','mars','ad-risk','stie-zta','apt-intelligence','apt-intelligence-cisc-2025']])==7
 assert (ROOT/'assets/social-card-v2.png').exists()
+# Permanent Bing verification for Wilbur's account, never remove.
+BING_VERIFY='<meta name="msvalidate.01" content="31714E4FB5E3DAE32C831C49966B973C">'
+root_index=(ROOT/'index.html').read_text()
+assert root_index.count(BING_VERIFY)==1
+assert root_index.index(BING_VERIFY)<root_index.index('<body')
+for html_path in ROOT.rglob('*.html'):
+    page=html_path.read_text()
+    if 'name="google-site-verification"' in page:
+        assert BING_VERIFY in page, html_path
 for p,d in docs.items():
     text=p.read_text()
     assert 'ZipTRu9fl09hABXefrHacn5wxzdZ1XQzbUtYnAI4e0Q' in text

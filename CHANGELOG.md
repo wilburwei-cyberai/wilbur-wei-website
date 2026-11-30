@@ -1,5 +1,11 @@
 # 2026-11-30
 
+Add Bing Webmaster Tools verification meta tag (permanent).
+
+---
+
+# 2026-11-30
+
 社群分享圖改為顯示 wilburwei.com。新增 social-card-v2.png，讓 LINE 與 Facebook 重新抓取。
 
 ---
