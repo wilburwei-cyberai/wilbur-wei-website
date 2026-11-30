@@ -1,3 +1,9 @@
+# 2026-11-30
+
+社群分享圖改為顯示 wilburwei.com。新增 social-card-v2.png，讓 LINE 與 Facebook 重新抓取。
+
+---
+
 # v4 補充：FY115 國科會計畫
 
 新增「基於 LLM 驅動的紅隊代理攻防演練與場域模擬實戰平台」，英文為「LLM-Driven Red Team Agent Platform for Adversarial Drills and Real-World Scenario Simulation」。研究頁與 MIRAGE Lab 同步呈現，首頁研究區加入入口。執行年度標示 FY115（2026），保留原資安定位及 7 筆論文計數。
