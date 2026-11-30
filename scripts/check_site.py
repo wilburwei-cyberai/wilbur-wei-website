@@ -119,7 +119,7 @@ for lang in ['', 'en/']:
     articles=[n for n in research.ld[0]['@graph'] if n['@type']=='ScholarlyArticle']
     assert len(articles)==7
     assert len([n for n in research.ids if n in ['ahaf','hmelf','mars','ad-risk','stie-zta','apt-intelligence','apt-intelligence-cisc-2025']])==7
-assert (ROOT/'assets/social-card.png').exists()
+assert (ROOT/'assets/social-card-v2.png').exists()
 for p,d in docs.items():
     text=p.read_text()
     assert 'ZipTRu9fl09hABXefrHacn5wxzdZ1XQzbUtYnAI4e0Q' in text
@@ -145,8 +145,9 @@ for p,d in docs.items():
     assert d.canonical[0].startswith(base), (p, d.canonical[0])
     page=p.read_text()
     assert f'property="og:url" content="{d.canonical[0]}"' in page, p
-    assert f'property="og:image" content="{base}assets/social-card.png"' in page, p
-    assert f'name="twitter:image" content="{base}assets/social-card.png"' in page, p
+    assert f'property="og:image" content="{base}assets/social-card-v2.png"' in page, p
+    assert f'name="twitter:image" content="{base}assets/social-card-v2.png"' in page, p
+    assert 'assets/social-card.png' not in page.replace('assets/social-card-v2.png', ''), p
 robots=(ROOT/'robots.txt').read_text()
 for bot in ['GPTBot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Google-Extended','ClaudeBot','Applebot-Extended','Bingbot']:
     assert f'User-agent: {bot}\nAllow: /' in robots, bot
@@ -363,7 +364,7 @@ for lang,prefix in [('zh',''),('en','en/')]:
         assert image_node and image_node['@type']=='ImageObject' and image_node['contentUrl']==f"https://wilburwei.com/assets/{img['file']}.webp", lang
         assert image_node['caption']==img['caption'][lang] and image_node['description']==img['alt'][lang], lang
         assert f"https://wilburwei.com/assets/{img['file']}.webp" in llms_full, lang
-    assert 'og:image" content="https://wilburwei.com/assets/social-card.png"' in page, lang
+    assert 'og:image" content="https://wilburwei.com/assets/social-card-v2.png"' in page, lang
 
 # OPEN LAB 2026 Community Partner block on /lab/ (and English). The Event is
 # allowed here because the organiser published a date; experience pages still

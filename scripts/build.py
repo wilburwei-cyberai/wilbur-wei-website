@@ -626,13 +626,13 @@ def render(c):
 <meta property="og:url" content="{c.url()}">
 <meta property="og:locale" content="{c.l('zh_TW','en_US')}">
 {locale_alt}
-<meta property="og:image" content="{c.base}assets/social-card.png">
+<meta property="og:image" content="{c.base}assets/social-card-v2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wilbur Wei — AI Security · Speaking · Training · Consulting">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(c.t(meta['title']),quote=True)}">
 <meta name="twitter:description" content="{e(c.t(meta['description']),quote=True)}">
-<meta name="twitter:image" content="{c.base}assets/social-card.png">
+<meta name="twitter:image" content="{c.base}assets/social-card-v2.png">
 <meta name="theme-color" content="#f5f2eb">
 <link rel="icon" type="image/svg+xml" href="{c.asset('favicon.svg')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
