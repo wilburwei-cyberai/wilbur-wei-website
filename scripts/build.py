@@ -614,6 +614,7 @@ def render(c):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="ZipTRu9fl09hABXefrHacn5wxzdZ1XQzbUtYnAI4e0Q">
+<meta name="msvalidate.01" content="31714E4FB5E3DAE32C831C49966B973C">
 <title>{e(c.t(meta['title']))}</title>
 <meta name="description" content="{e(c.t(meta['description']),quote=True)}">
 <meta name="author" content="Wilbur Wei / 魏得恩">
