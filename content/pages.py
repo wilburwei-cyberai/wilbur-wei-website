@@ -29,7 +29,7 @@ PAGES = {'lab': {'label': {'zh': 'MIRAGE Lab', 'en': 'MIRAGE Lab'},
  'training': {'label': {'zh': '企業內訓', 'en': 'Training'},
               'title': {'zh': '企業 AI 資安內訓與實作課程｜魏得恩 Wilbur Wei',
                         'en': 'Corporate AI Security Training & Labs | Wilbur Wei'},
-              'description': {'zh': '從 AI 安全使用、LLM 威脅建模與 SOC 實作，到企業 AI 工作流與流程改善。魏得恩 Wilbur Wei 依主管、一般同仁與技術團隊設計資安及 '
+              'description': {'zh': '從 AI 安全使用、LLM 威脅建模與 SOC 實作，到企業 AI 工作流與流程改善。元智大學資工系助理教授魏得恩 Wilbur Wei 依主管、一般同仁與技術團隊設計資安及 '
                                     'AI 應用內訓。',
                               'en': 'AI security training in safe use, LLM threat modelling and SOC labs, '
                                     'alongside business AI workflows. Programmes tailored to managers, general '
