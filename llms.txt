@@ -1,14 +1,14 @@
 # 魏得恩 Wilbur Wei｜AI 資安演講、企業內訓與顧問
 
-> 企業的資安幕僚，守住公司的營運與信任。魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 MIRAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。
-> A cybersecurity advisor to the enterprise, safeguarding its operations and trust. Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of MIRAGE Lab. He is an AI security speaker and consultant offering talks, corporate training, consulting and AI transformation services.
+> 企業的資安幕僚，守住公司的營運與信任。魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。
+> A cybersecurity advisor to the enterprise, safeguarding its operations and trust. Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of M1RAGE Lab. He is an AI security speaker and consultant offering talks, corporate training, consulting and AI transformation services.
 
 - 中文名：魏得恩；英文名：Wilbur Wei；學術署名：Te-En Wei
-- 職稱：元智大學資訊工程學系助理教授；MIRAGE Lab（代理人紅隊攻防實境實驗室）主持；AI 資安講師與顧問
-- Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, MIRAGE Lab; AI security speaker and consultant
+- 職稱：元智大學資訊工程學系助理教授；M1RAGE Lab（代理人紅隊攻防實境實驗室）主持；AI 資安講師與顧問
+- Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, M1RAGE Lab; AI security speaker and consultant
 - 專長 / Expertise: AI Agent 資安、生成式 AI 資安、LLM 威脅建模、零信任架構、Active Directory 資安、AI 輔助資安防禦、資安治理與 ISO 27001、AI 賦能轉型、企業流程優化 / AI Agent Security, Generative AI Security, LLM Threat Modeling, Zero Trust Architecture, Active Directory Security, AI for Cybersecurity, Security Governance and ISO 27001, AI-enabled Business Transformation, Business Workflow Improvement
 - 獎項 / Awards: 2022 R&D 100 Awards; CISC 2026 Best Paper Award (AHAF); CISC 2026 Honorable Mention (HMELF); CISC 2025 Honorable Mention (STIE-ZTA)
-- MIRAGE Lab 學生競賽 / Student competition: 元智大學資訊工程學系 MIRAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。 / Nullptrtracefishdeleted, a student team from MIRAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026. (https://wilburwei.com/lab/#goldenshield-2026)
+- M1RAGE Lab 學生競賽 / Student competition: 元智大學資訊工程學系 M1RAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。 / Nullptrtracefishdeleted, a student team from M1RAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026. (https://wilburwei.com/lab/#goldenshield-2026)
 - 聯絡 / Contact: wilbur.wei.cyberai@gmail.com（演講、內訓、顧問、AI 賦能轉型 / speaking, training, consulting, AI transformation）; wilbur.wei@saturn.yzu.edu.tw（學術與產學合作 / academic and research collaboration）
 
 ## 中文頁面
@@ -30,7 +30,7 @@
 - [AI 賦能轉型](https://wilburwei.com/transformation/): 從流程盤點、AI 工具導入到試點與團隊培訓。魏得恩 Wilbur Wei 協助企業以 AI 優化文件、知識查詢與作業管理，結合資安設計及成效量測，並提供亞旭合作與相關演講經驗。
 - [歷年紀錄](https://wilburwei.com/experience/): 魏得恩 Wilbur Wei 的 2024–2026 演講、授課與教材紀錄，包含 SEMICON Taiwan 2025、臺大電信所、國防大學、觀音與中壢產業園區、自強基金會，以及已排定的竣盟科技課程。
 - [研究](https://wilburwei.com/research/): 魏得恩 Te-En Wei（Wilbur Wei）的研究計畫與成果：FY115 國科會 LLM 驅動紅隊代理平台計畫、七筆論文發表紀錄與三項論文獎，以及通訊與硬體資安的未來研究規劃。
-- [MIRAGE Lab](https://wilburwei.com/lab/): 元智大學資工系 MIRAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI Agent、紅隊攻防與零信任，規劃拓展至無人機、機器人通訊資安與 PUF 應用。 元智資工 MIRAGE Lab 是 AI郵報年會 OPEN LAB 2026（2026-12-05，台北瓶蓋工廠）的社群夥伴。活動官網：https://openlab.aiposthub.com/
+- [M1RAGE Lab](https://wilburwei.com/lab/): 元智大學資工系 M1RAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI Agent、紅隊攻防與零信任，規劃拓展至無人機、機器人通訊資安與 PUF 應用。 元智資工 M1RAGE Lab 為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。https://openlab.aiposthub.com/
 - [教學方法](https://wilburwei.com/teaching/): 魏得恩 Wilbur Wei 的教材設計方法：查核來源、從學員環境實跑、以情境練習連結概念與決策，並結合 AI 協作與人工定稿。
 
 ## English pages
@@ -46,7 +46,7 @@
 - [AI Transformation](https://wilburwei.com/en/transformation/): AI transformation with Wilbur Wei: workflow assessment, AI adoption planning, pilot guidance and team training, with security design and evaluation built in.
 - [Experience](https://wilburwei.com/en/experience/): Wilbur Wei’s 2024–2026 talks, teaching and courseware, including SEMICON Taiwan 2025, NTU, National Defense University, Zhongli Industrial Park and TCFST.
 - [Research](https://wilburwei.com/en/research/): Research by Te-En Wei (Wilbur Wei): an FY115 NSTC LLM-driven red team agent project, seven publication records, three paper awards and planned research.
-- [MIRAGE Lab](https://wilburwei.com/en/lab/): MIRAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research. MIRAGE Lab (Yuan Ze University) is a Community Partner of AI郵報 OPEN LAB 2026 (5 December 2026, POPOP Taipei). Event site: https://openlab.aiposthub.com/
+- [M1RAGE Lab](https://wilburwei.com/en/lab/): M1RAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research. M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/
 - [Teaching Approach](https://wilburwei.com/en/teaching/): How Wilbur Wei designs security courseware: source verification, learner-environment testing, scenario exercises, AI-assisted drafting and human review.
 
 ## Optional

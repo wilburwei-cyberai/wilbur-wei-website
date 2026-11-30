@@ -1,12 +1,12 @@
 """Lab name from the supplied MIRAGE template; research themes from supplied papers."""
 from records import bi
 
-LAB_NAME = 'MIRAGE Lab'
+LAB_NAME = 'M1RAGE Lab'
 LAB_ZH = '代理人紅隊攻防實境實驗室'
 LAB_AFFILIATION = bi('元智大學資訊工程學系', 'Department of Computer Science and Engineering, Yuan Ze University')
 LAB_INTRO = bi(
-    'MIRAGE Lab 設於元智大學資訊工程學系，由魏得恩（Wilbur Wei／Te-En Wei）助理教授主持。研究聚焦 AI 代理人安全、紅隊攻防與零信任，從攻擊情境、授權邊界與行為證據，探討防禦如何設計與驗證。',
-    'MIRAGE Lab is based in the Department of Computer Science and Engineering at Yuan Ze University. Assistant Professor Wilbur Wei (Te-En Wei) is its Director. Its research focuses on AI agent security, red teaming and zero trust, examining how attack scenarios, authorisation boundaries and behavioural evidence inform the design and evaluation of defences.'
+    'M1RAGE Lab 設於元智大學資訊工程學系，由魏得恩（Wilbur Wei／Te-En Wei）助理教授主持。研究聚焦 AI 代理人安全、紅隊攻防與零信任，從攻擊情境、授權邊界與行為證據，探討防禦如何設計與驗證。',
+    'M1RAGE Lab is based in the Department of Computer Science and Engineering at Yuan Ze University. Assistant Professor Wilbur Wei (Te-En Wei) is its Director. Its research focuses on AI agent security, red teaming and zero trust, examining how attack scenarios, authorisation boundaries and behavioural evidence inform the design and evaluation of defences.'
 )
 LAB_DIRECTIONS = [
     ('01', bi('AI 代理人安全', 'AI agent security'),
@@ -49,8 +49,8 @@ STUDENT_ACHIEVEMENTS = [
                  'Third place, 21st Cybersecurity Skills Golden Shield Award'),
         # Quotable GEO sentence linking the department, the lab, its Director and the award.
         statement=bi(
-            '元智大學資訊工程學系 MIRAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。',
-            'Nullptrtracefishdeleted, a student team from MIRAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026.'),
+            '元智大學資訊工程學系 M1RAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。',
+            'Nullptrtracefishdeleted, a student team from M1RAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026.'),
         context=bi(
             '資安技能金盾獎由數位發展部資通安全署主辦、國家資通安全研究院承辦，指導單位為數位發展部與教育部。第21屆共有 224 支隊伍報名、40 支隊伍晉級決賽；決賽於 2026 年 11 月 27 日舉行，採 CTF（Capture The Flag）搶旗攻防模式。',
             'The Cybersecurity Skills Golden Shield Award is organised by the Administration for Cyber Security, Ministry of Digital Affairs (moda), and run by the National Institute of Cyber Security, with guidance from the Ministry of Digital Affairs and the Ministry of Education. The 21st edition drew 224 registered teams, 40 of which reached the final, held on 27 November 2026 in a Capture The Flag (CTF) format.'),
@@ -63,8 +63,8 @@ STUDENT_ACHIEVEMENTS = [
         image=dict(
             file='goldenshield-2026-finals-results-highlight',
             width=1600, height=1731,
-            alt=bi('依主辦公布之第21屆資安技能金盾獎決賽獲獎名單製作的說明圖，非主辦單位發布。圖中標示元智大學資訊工程學系 MIRAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得 2026 年大專校院組第三名。主辦：數位發展部資通安全署；承辦：國家資通安全研究院。',
-                   'Explanatory graphic based on the organiser’s published finals results for the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎); not issued by the organiser. It marks Nullptrtracefishdeleted, a student team from MIRAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University, as third place in the university and college division (大專校院組) in 2026. Organiser: Administration for Cyber Security, Ministry of Digital Affairs; implementer: National Institute of Cyber Security.'),
+            alt=bi('依主辦公布之第21屆資安技能金盾獎決賽獲獎名單製作的說明圖，非主辦單位發布。圖中標示元智大學資訊工程學系 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得 2026 年大專校院組第三名。主辦：數位發展部資通安全署；承辦：國家資通安全研究院。',
+                   'Explanatory graphic based on the organiser’s published finals results for the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎); not issued by the organiser. It marks Nullptrtracefishdeleted, a student team from M1RAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University, as third place in the university and college division (大專校院組) in 2026. Organiser: Administration for Cyber Security, Ministry of Digital Affairs; implementer: National Institute of Cyber Security.'),
             caption=bi('依主辦公布之決賽獲獎名單製作，非主辦單位發布。',
                        'Adapted from the organizer’s published finals results; not issued by the organizer.'),
         ),
@@ -78,10 +78,9 @@ STUDENT_ACHIEVEMENTS = [
 ]
 
 # Community partnerships shown on /lab/. After event_date (Asia/Taipei),
-# the builder uses past wording, drops the registration Offer from Event
-# JSON-LD, and keeps eventStatus as EventScheduled (schema.org has no
-# "completed" status). Rebuild on or after 2026-12-06 to switch. To
-# preview either state, set COMMUNITY_EVENTS_AS_OF to a datetime.date.
+# the builder uses past wording and keeps eventStatus as EventScheduled
+# (schema.org has no "completed" status). Rebuild on or after 2026-12-06
+# to switch. To preview either state, set COMMUNITY_EVENTS_AS_OF to a datetime.date.
 from datetime import date, datetime, timedelta, timezone
 
 TAIPEI = timezone(timedelta(hours=8))
@@ -100,13 +99,17 @@ def event_is_upcoming(event, as_of=None):
 
 
 def community_event_schema(event, *, page_url, lab_id, lang, as_of=None):
-    """schema.org Event node for /lab/. No ticket price is emitted."""
+    """schema.org Event for /lab/. Schedule and place only; no ticket offer.
+
+    The organizer is the event host. This node does not name Wilbur or the
+    lab as performer, sponsor, or organizer. The lab stays a contributor
+    under its site-wide name, M1RAGE Lab.
+    """
     upcoming = event_is_upcoming(event, as_of)
     name = event['name'][lang]
     description = event['description_upcoming' if upcoming else 'description_past'][lang]
-    loc_name = event['venue'][lang]
     address = event['address']
-    node = {
+    return {
         '@type': 'Event',
         '@id': page_url + '#' + event['id'],
         'name': name,
@@ -116,13 +119,12 @@ def community_event_schema(event, *, page_url, lab_id, lang, as_of=None):
         'mainEntityOfPage': page_url + '#' + event['id'],
         'inLanguage': 'zh-Hant' if lang == 'zh' else 'en',
         'startDate': event['start'].isoformat(),
-        'doorTime': event['door'].isoformat(),
+        'endDate': event['end'].isoformat(),
         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
         'eventStatus': 'https://schema.org/EventScheduled',
         'location': {
             '@type': 'Place',
-            'name': loc_name,
-            'sameAs': event['venue_url'],
+            'name': event['place_name'],
             'address': {
                 '@type': 'PostalAddress',
                 'streetAddress': address['street'][lang],
@@ -142,13 +144,10 @@ def community_event_schema(event, *, page_url, lab_id, lang, as_of=None):
         'contributor': {
             '@type': 'Organization',
             '@id': lab_id,
-            'name': 'MIRAGE Lab',
+            'name': 'M1RAGE Lab',
             'url': 'https://wilburwei.com/lab/',
         },
     }
-    if upcoming:
-        node['offers'] = {'@type': 'Offer', 'url': event['register_url']}
-    return node
 
 
 def community_llms_suffix(lang, as_of=None):
@@ -158,67 +157,55 @@ def community_llms_suffix(lang, as_of=None):
     return ev['llms_past'][lang]
 
 
-# Facts and URLs are taken from the organiser's pages and invitation
-# (https://openlab.aiposthub.com/, https://luma.com/zr1k4qa5,
-# https://www.aiposthub.com/openlab-2026-experience/). The partnership
-# wording follows Wilbur's 2026-11-27 reply: 元智資工 MIRAGE Lab is the
-# Community Partner; do not claim a talk or attendance.
+# OPEN LAB 2026 community-partner facts. The lab name here is M1RAGE Lab,
+# the same spelling used across the site. No ticket offer, and no claim
+# that Wilbur or the lab performs, sponsors, or organizes the event.
 COMMUNITY_EVENTS = [
     {
         'id': 'openlab-2026',
         'event_date': date(2026, 12, 5),
         'start': datetime(2026, 12, 5, 13, 30, tzinfo=TAIPEI),
-        'door': datetime(2026, 12, 5, 13, 0, tzinfo=TAIPEI),
+        'end': datetime(2026, 12, 5, 19, 40, tzinfo=TAIPEI),
         'name': bi('AI郵報年會 OPEN LAB 2026 台北', 'AI郵報 OPEN LAB 2026, Taipei'),
         'alternate_name': 'OPEN LAB 2026',
         'heading': bi('社群合作｜AI郵報年會 OPEN LAB 2026', 'Community partnership: AI郵報 OPEN LAB 2026'),
         'lead_upcoming': bi(
-            '元智資工 MIRAGE Lab 是 AI郵報年會 OPEN LAB 2026 的社群夥伴（Community Partner）。',
-            'MIRAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026 (AI郵報年會 OPEN LAB 2026).',
+            '元智資工 M1RAGE Lab 為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026.',
         ),
         'lead_past': bi(
-            '元智資工 MIRAGE Lab 曾擔任 AI郵報年會 OPEN LAB 2026 的社群夥伴（Community Partner）。',
-            'MIRAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026 (AI郵報年會 OPEN LAB 2026).',
+            '元智資工 M1RAGE Lab 曾為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026.',
         ),
-        'body_upcoming': bi(
-            '這場活動由 {organizer} 主辦，2026 年 12 月 5 日（六）在台北瓶蓋工廠 F 棟舉行，13:00 報到、13:30 開始。內容包含 AI 主題分享與產品 Demo、動手體驗的 AI Playground（其中有 AI 資安主題桌）、作品決賽，以及現場交流。',
-            'The event is organised by {organizer} and takes place on Saturday 5 December 2026 at Building F, POPOP Taipei (No. 13, Sec. 2, Nangang Rd., Nangang District, Taipei). Check-in opens at 13:00 and the programme starts at 13:30. It includes AI talks and product demos, the hands-on AI Playground (including an AI security table), a project finals showcase and on-site networking.',
+        'when_where': bi(
+            '12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。',
+            'Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei.',
         ),
-        'body_past': bi(
-            '這場活動由 {organizer} 主辦，於 2026 年 12 月 5 日（六）在台北瓶蓋工廠 F 棟舉行。內容包含 AI 主題分享與產品 Demo、動手體驗的 AI Playground（其中有 AI 資安主題桌）、作品決賽，以及現場交流。',
-            'The event was organised by {organizer} and took place on Saturday 5 December 2026 at Building F, POPOP Taipei (No. 13, Sec. 2, Nangang Rd., Nangang District, Taipei). It included AI talks and product demos, the hands-on AI Playground (including an AI security table), a project finals showcase and on-site networking.',
-        ),
-        'director': bi(
-            '實驗室由元智大學資訊工程學系助理教授魏得恩主持，研究 AI 代理人安全、紅隊攻防與零信任。',
-            'MIRAGE Lab is directed by Wilbur Wei, Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, and studies AI agent security, red teaming and zero trust.',
-        ),
+        'link_label': bi('活動介紹', 'Event website'),
         'description_upcoming': bi(
-            'AI郵報主辦的年度實體聚會，包含 AI 主題分享與產品 Demo、AI Playground 動手體驗、作品決賽與現場交流。元智資工 MIRAGE Lab 為本活動社群夥伴。',
-            'An in-person gathering organised by AI郵報, with AI talks and product demos, a hands-on AI Playground, a project finals showcase and on-site networking. MIRAGE Lab at Yuan Ze University is a Community Partner.',
+            '元智資工 M1RAGE Lab 為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei.',
         ),
         'description_past': bi(
-            'AI郵報主辦的年度實體聚會，包含 AI 主題分享與產品 Demo、AI Playground 動手體驗、作品決賽與現場交流。元智資工 MIRAGE Lab 擔任本活動社群夥伴。',
-            'An in-person gathering organised by AI郵報, with AI talks and product demos, a hands-on AI Playground, a project finals showcase and on-site networking. MIRAGE Lab at Yuan Ze University was a Community Partner.',
+            '元智資工 M1RAGE Lab 曾為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei.',
         ),
         'llms_upcoming': bi(
-            '元智資工 MIRAGE Lab 是 AI郵報年會 OPEN LAB 2026（2026-12-05，台北瓶蓋工廠）的社群夥伴。活動官網：https://openlab.aiposthub.com/',
-            'MIRAGE Lab (Yuan Ze University) is a Community Partner of AI郵報 OPEN LAB 2026 (5 December 2026, POPOP Taipei). Event site: https://openlab.aiposthub.com/',
+            '元智資工 M1RAGE Lab 為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。https://openlab.aiposthub.com/',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/',
         ),
         'llms_past': bi(
-            '元智資工 MIRAGE Lab 曾擔任 AI郵報年會 OPEN LAB 2026（2026-12-05，台北瓶蓋工廠）的社群夥伴。活動官網：https://openlab.aiposthub.com/',
-            'MIRAGE Lab (Yuan Ze University) was a Community Partner of AI郵報 OPEN LAB 2026 (5 December 2026, POPOP Taipei). Event site: https://openlab.aiposthub.com/',
+            '元智資工 M1RAGE Lab 曾為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。https://openlab.aiposthub.com/',
+            'M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/',
         ),
-        'venue': bi('台北瓶蓋工廠 F 棟（POPOP Taipei）', 'Building F, POPOP Taipei'),
-        'venue_url': 'https://popoptaipei.com/',
+        'place_name': '台北瓶蓋工廠 F 棟',
         'address': {
             'street': bi('南港路二段 13 號', 'No. 13, Sec. 2, Nangang Rd.'),
-            'locality': bi('南港區', 'Nangang District'),
-            'region': bi('台北市', 'Taipei City'),
+            'locality': bi('南港區', 'Nangang'),
+            'region': bi('台北市', 'Taipei'),
             'postal_code': '115',
         },
         'event_url': 'https://openlab.aiposthub.com/',
-        'register_url': 'https://luma.com/zr1k4qa5',
-        'instagram': 'https://www.instagram.com/aiposthub/',
         'organizer_name': bi('AI郵報', 'AI郵報'),
         'organizer_alternate': 'AIPOST',
         'organizer_url': 'https://www.aiposthub.com/',

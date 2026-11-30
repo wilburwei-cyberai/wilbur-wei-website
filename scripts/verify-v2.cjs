@@ -39,15 +39,15 @@ const path=require('path');
     assert(await teaser.evaluate(img=>img.naturalWidth===688));
     await page.goto(`${base}/${lang}lab/`);
     const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
-    assert(graph.some(n=>n['@type']==='Organization' && n.name==='MIRAGE Lab'));
-    assert.equal(await page.locator('.lab-hero img').getAttribute('alt'),'MIRAGE Lab — 代理人紅隊攻防實境實驗室');
+    assert(graph.some(n=>n['@type']==='Organization' && n.name==='M1RAGE Lab'));
+    assert.equal(await page.locator('.lab-hero img').getAttribute('alt'),'M1RAGE Lab — 代理人紅隊攻防實境實驗室');
     assert.equal(await page.locator('.lab-advisor img').count(),1);
    }
    await page.close();
   }
   assert.equal(badges,88);
   assert.equal(errors.length,0,errors.join('\n'));
-  fs.writeFileSync(path.join(output,'v2-results.json'),JSON.stringify({compactStatusLabels:badges,checks:['Kamee 2026 internal corporate talk','two correctly attributed consulting links','homepage Zyell announcement','MIRAGE logo on homepage and lab page','lab entity in both languages'],errors},null,2));
-  console.log('PASS: 88 compact status labels; Kamee date; collaboration links; MIRAGE branding and schema.');
+  fs.writeFileSync(path.join(output,'v2-results.json'),JSON.stringify({compactStatusLabels:badges,checks:['Kamee 2026 internal corporate talk','two correctly attributed consulting links','homepage Zyell announcement','M1RAGE logo on homepage and lab page','lab entity in both languages'],errors},null,2));
+  console.log('PASS: 88 compact status labels; Kamee date; collaboration links; M1RAGE branding and schema.');
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

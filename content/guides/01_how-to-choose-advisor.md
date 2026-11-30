@@ -53,9 +53,9 @@
 
 ## 魏得恩的相關經歷
 
-魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 MIRAGE Lab。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
+魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
 
-延伸閱讀：[關於魏得恩](/about/)、[MIRAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
+延伸閱讀：[關於魏得恩](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
 
 ## 常見問題
 

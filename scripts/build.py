@@ -134,7 +134,7 @@ def profile_section(c, id='about'):
     role_cards=[]
     for i,(kind,title,desc) in enumerate(ROLES,1):
         if kind=='academic':
-            links=c.link('lab','MIRAGE Lab')+f'<a class="text-link" href="{FACULTY_URL}">{c.l("元智資工教師介紹","University faculty profile")} ↗</a>'
+            links=c.link('lab','M1RAGE Lab')+f'<a class="text-link" href="{FACULTY_URL}">{c.l("元智資工教師介紹","University faculty profile")} ↗</a>'
         elif kind=='government':
             links=c.link('consulting',c.l('顧問合作方向','Consulting approach'))
         else:
@@ -164,7 +164,7 @@ def home(c):
     actions=c.button(c.l('邀請演講／顧問洽詢','Speaking / consulting inquiry'),'#contact')+c.button(c.l('了解服務項目','Explore services'),'#services',True)
     trust=[('10+',c.l('年產官學研資歷','years across industry, government and academia'),c.href('about')),('10+',c.l('政府與企業 AI 專案','government and enterprise AI projects'),c.href('consulting')),('7',c.l('筆論文發表紀錄｜2025–2026','publication records · 2025–2026'),c.href('research')),('R&D 100',c.l('2022 R&D 100 Awards','2022 R&D 100 Awards'),'#achievements')]
     proof='<div class="hero-trust">'+''.join(f'<a href="{href}" class="trust-item"><strong class="trust-value{ " trust-award" if value=="R&D 100" else ""}">{e(value)}</strong><span>{e(label)}</span></a>' for value,label,href in trust)+'</div>'
-    result=f'<section class="hero hero-profile" id="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜元智大學資工系助理教授・MIRAGE Lab','Wilbur Wei / Te-En Wei · Assistant Professor, Yuan Ze University · MIRAGE Lab'),'identity')+'<p class="lead">'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>{proof}</div></section>'
+    result=f'<section class="hero hero-profile" id="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜元智大學資工系助理教授・M1RAGE Lab','Wilbur Wei / Te-En Wei · Assistant Professor, Yuan Ze University · M1RAGE Lab'),'identity')+'<p class="lead">'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>{proof}</div></section>'
     result+=profile_section(c)
     owner_callout='<div class="callout"><h3>'+e(c.l('給還不熟悉資安的企業主','For business owners'))+'</h3>'+paragraph(c.l('公司如果沒有資安主管，或報告看不懂，可以先看這兩個說明。','If there is no security lead in-house, or the reports are hard to follow, start with these two pages.'))+'<div class="actions">'+c.button(c.l('企業主資安幕僚','Advisor beside the owner'),c.href('advisor'))+c.button(c.l('老闆不懂資安，該找誰？','Who to call'),c.href('guides/who-to-call'),True)+'</div></div>'
     result+=c.section(c.heading('WAYS TO WORK TOGETHER',c.l('從你的需求，開始合作。','Start with what your organisation needs.'))+service_cards(c)+owner_callout,id='services',tinted=True)
@@ -180,12 +180,12 @@ def home(c):
 
 def lab_feature(c):
     return f'''<section class="lab-feature" id="mirage-lab"><div class="wrap lab-feature-grid">
-<div class="lab-feature-logo"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" loading="lazy" alt="MIRAGE Lab Logo"></div>
-<div><span class="eyebrow">YUAN ZE UNIVERSITY / CSE</span><h2>MIRAGE Lab</h2>
+<div class="lab-feature-logo"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" loading="lazy" alt="M1RAGE Lab Logo"></div>
+<div><span class="eyebrow">YUAN ZE UNIVERSITY / CSE</span><h2>M1RAGE Lab</h2>
 <p class="lab-feature-name">{c.l(LAB_ZH,'AI agent security · Red teaming · Zero trust')}</p>
 {paragraph(c.l('元智大學資訊工程學系。研究 AI 代理人授權與攻防驗證，並規劃拓展至無人機、機器人通訊資安，以及 PUF 硬體資安應用。','Based in Computer Science and Engineering at Yuan Ze University. Research on AI agent authorisation and defence, with planned directions in communication security for drones and robots, and PUF hardware security applications.'))}
 {''.join(paragraph(c.t(a['statement'])) for a in STUDENT_ACHIEVEMENTS)}
-{c.link('lab',c.l('認識 MIRAGE Lab','Explore MIRAGE Lab'))}</div></div></section>'''
+{c.link('lab',c.l('認識 M1RAGE Lab','Explore M1RAGE Lab'))}</div></div></section>'''
 
 def achievement_figure(c,a):
     """Optional result graphic: WebP with a JPEG fallback, fixed dimensions, lazy loaded."""
@@ -208,7 +208,7 @@ def student_achievements_section(c):
                      +paragraph(c.t(a['statement']))+paragraph(c.t(a['context']))+achievement_figure(c,a)
                      +f'<p class="status-note">{c.l("競賽資訊來源：","Competition details: ")}{sources}</p></article>')
     body=c.heading('STUDENT ACHIEVEMENTS',c.l('學生競賽成果','Student competition results'))
-    body+=paragraph(c.l('MIRAGE Lab 的學生以攻防實作參與國內資安競賽。以下列出競賽名稱、組別、名次與隊伍名稱。','MIRAGE Lab students take part in national cybersecurity competitions through hands-on offence and defence work. Each entry lists the competition, division, placing and team name.'))
+    body+=paragraph(c.l('M1RAGE Lab 的學生以攻防實作參與國內資安競賽。以下列出競賽名稱、組別、名次與隊伍名稱。','M1RAGE Lab students take part in national cybersecurity competitions through hands-on offence and defence work. Each entry lists the competition, division, placing and team name.'))
     return c.section(body+''.join(cards),id='student-achievements')
 
 def community_partnership_section(c):
@@ -218,30 +218,14 @@ def community_partnership_section(c):
     for ev in COMMUNITY_EVENTS:
         upcoming = event_is_upcoming(ev)
         first_id = first_id or ev['id']
-        organizer = f'<a href="{e(ev["organizer_url"], quote=True)}" rel="noopener">{e(c.t(ev["organizer_name"]))}</a>'
-        body = e(c.t(ev['body_upcoming' if upcoming else 'body_past'])).replace('{organizer}', organizer)
-        links = [
-            (c.l('OPEN LAB 2026 活動官網', 'OPEN LAB 2026 website'), ev['event_url']),
-            (c.l('AI郵報', 'AI郵報'), ev['organizer_url']),
-            (c.l('AI郵報 Instagram（@aiposthub）', 'AI郵報 on Instagram (@aiposthub)'), ev['instagram']),
-        ]
-        if upcoming:
-            links.insert(1, (c.l('報名頁（Luma）', 'Registration (Luma)'), ev['register_url']))
-        lis = ''.join(
-            f'<li><a href="{e(url, quote=True)}" rel="noopener">{e(label)}</a></li>'
-            for label, url in links
-        )
-        note = paragraph(
-            c.l('活動時間、地點與內容以主辦單位公告為準。', "Details are subject to the organiser's announcements."),
-            'status-note',
+        link = (
+            f'<p><a href="{e(ev["event_url"], quote=True)}" rel="noopener">{e(c.t(ev["link_label"]))}</a></p>'
         )
         blocks.append(
             c.heading('COMMUNITY', c.t(ev['heading']))
             + paragraph(c.t(ev['lead_upcoming' if upcoming else 'lead_past']))
-            + f'<p>{body}</p>'
-            + paragraph(c.t(ev['director']))
-            + f'<ul class="lab-community-links">{lis}</ul>'
-            + note
+            + paragraph(c.t(ev['when_where']))
+            + link
         )
     if not blocks:
         return ''
@@ -249,18 +233,18 @@ def community_partnership_section(c):
 
 def lab(c):
     academic_mail = 'mailto:' + ACADEMIC + '?' + urlencode({
-        'subject':c.l('MIRAGE Lab 研究合作洽詢','MIRAGE Lab research inquiry'),
+        'subject':c.l('M1RAGE Lab 研究合作洽詢','M1RAGE Lab research inquiry'),
         'body':c.l('魏老師您好：\n\n姓名／單位：\n研究主題或問題：\n合作構想：\n預計時程：\n\n得知管道（選填）：',
                    'Hello Wilbur,\n\nName / organisation:\nResearch topic or question:\nCollaboration idea:\nTimeline:\n\nHow you found me (optional):')
     }, quote_via=quote)
     result=f'''<section class="lab-hero"><div class="wrap">
-<div class="breadcrumbs"><a href="{c.href()}">{c.l('首頁','Home')}</a> / MIRAGE Lab</div>
-<div class="lab-hero-grid"><div><span class="eyebrow">YUAN ZE UNIVERSITY / CSE</span><h1>MIRAGE Lab</h1>
+<div class="breadcrumbs"><a href="{c.href()}">{c.l('首頁','Home')}</a> / M1RAGE Lab</div>
+<div class="lab-hero-grid"><div><span class="eyebrow">YUAN ZE UNIVERSITY / CSE</span><h1>M1RAGE Lab</h1>
 <p class="lab-subtitle">{LAB_ZH}</p><p class="lab-affiliation">{e(c.t(LAB_AFFILIATION))}</p>
 <p class="lab-statement">{c.l('理解攻擊如何發生，<br>驗證防禦如何成立。','Understand the attack.<br>Evaluate the defence.')}</p>
 <div class="anchor-nav"><a href="#lab-profile">{c.l('認識實驗室','About the lab')}</a><a href="#lab-directions">{c.l('研究方向','Research areas')}</a><a href="#projects">{c.l('研究計畫','Projects')}</a><a href="#emerging-directions">{c.l('未來方向','Future directions')}</a><a href="#student-achievements">{c.l('學生成果','Student results')}</a><a href="#openlab-2026">{c.l('社群合作','Community')}</a><a href="#lab-collaboration">{c.l('研究合作','Collaborate')}</a></div></div>
-<div class="lab-emblem"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" alt="MIRAGE Lab — {LAB_ZH}"><span>AI AGENTS · RED TEAMING · ZERO TRUST</span></div></div></div></section>'''
-    profile=f'''<div class="lab-profile-grid"><div><span class="eyebrow">THE LAB</span><h2>{c.l('從攻防情境，提出可以驗證的問題。','Turn attack and defence scenarios into testable questions.')}</h2></div><div>{paragraph(c.t(LAB_INTRO),'lead')}<div class="lab-advisor"><img src="{c.asset('mirage-logo-dark.png')}" width="688" height="764" loading="lazy" alt="MIRAGE Lab Logo"><span>{c.l('主持','Director')}</span><strong>{c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei')}</strong><p>{c.l('元智大學資訊工程學系助理教授','Assistant Professor, Computer Science and Engineering, Yuan Ze University')}</p>{c.link('about',c.l('教師經歷與專業背景','Faculty background'))}</div></div></div>'''
+<div class="lab-emblem"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" alt="M1RAGE Lab — {LAB_ZH}"><span>AI AGENTS · RED TEAMING · ZERO TRUST</span></div></div></div></section>'''
+    profile=f'''<div class="lab-profile-grid"><div><span class="eyebrow">THE LAB</span><h2>{c.l('從攻防情境，提出可以驗證的問題。','Turn attack and defence scenarios into testable questions.')}</h2></div><div>{paragraph(c.t(LAB_INTRO),'lead')}<div class="lab-advisor"><img src="{c.asset('mirage-logo-dark.png')}" width="688" height="764" loading="lazy" alt="M1RAGE Lab Logo"><span>{c.l('主持','Director')}</span><strong>{c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei')}</strong><p>{c.l('元智大學資訊工程學系助理教授','Assistant Professor, Computer Science and Engineering, Yuan Ze University')}</p>{c.link('about',c.l('教師經歷與專業背景','Faculty background'))}</div></div></div>'''
     result+=c.section(profile,id='lab-profile')
     result+=student_achievements_section(c)
     directions=[]
@@ -353,7 +337,7 @@ def research_projects(c):
 
 def research(c):
     result=page_hero(c,c.l('從 AI 資安，延伸至通訊與硬體的信任。','From AI security to trust in communications and hardware.'),c.l('魏得恩／Te-En Wei（Wilbur Wei）的研究計畫與共同研究成果。既有成果涵蓋 AI Agent、零信任與風險評估；接下來規劃深耕無人機與機器人通訊資安，以及 PUF 硬體資安應用。','Research projects and co-authored publications by Te-En Wei (Wilbur Wei). Published work covers AI agents, zero trust and risk assessment. Future directions include drone and robot communication security, and PUF hardware security applications.'),[('projects',c.l('研究計畫','Projects')),('emerging-directions',c.l('未來研究方向','Future directions')),('awards',c.l('論文獎','Paper awards')),('publications',c.l('論文書目','Publications'))])
-    result+=f'<div class="lab-related"><div class="wrap"><span>{c.l("元智大學資訊工程學系 · MIRAGE Lab", "Yuan Ze University · MIRAGE Lab")}</span>{c.link("lab",c.l("認識實驗室與研究方向","Meet the lab"))}</div></div>'
+    result+=f'<div class="lab-related"><div class="wrap"><span>{c.l("元智大學資訊工程學系 · M1RAGE Lab", "Yuan Ze University · M1RAGE Lab")}</span>{c.link("lab",c.l("認識實驗室與研究方向","Meet the lab"))}</div></div>'
     result+=research_projects(c)
     result+=future_research(c)
     awards=''.join(f'<article class="award"><span class="year">CISC {p["year"]}</span><h3>{e(c.t(p["award"]))}</h3><p>{e(p["slug"].upper())}</p><a href="#{p["slug"]}">{c.l("閱讀獲獎論文摘要","Read the awarded paper")} ↗</a></article>' for p in PAPERS if p['award'])
@@ -683,11 +667,11 @@ def llms_txt(base):
     zh,en=Page('','zh',base),Page('','en',base)
     out=['# 魏得恩 Wilbur Wei｜AI 資安演講、企業內訓與顧問','','> '+with_positioning_zh(SUMMARY['zh']),'> '+with_positioning_en(SUMMARY['en']),'',
          '- 中文名：魏得恩；英文名：Wilbur Wei；學術署名：Te-En Wei',
-         '- 職稱：元智大學資訊工程學系助理教授；MIRAGE Lab（'+LAB_ZH+'）主持；AI 資安講師與顧問',
-         '- Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, MIRAGE Lab; AI security speaker and consultant',
+         '- 職稱：元智大學資訊工程學系助理教授；M1RAGE Lab（'+LAB_ZH+'）主持；AI 資安講師與顧問',
+         '- Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, M1RAGE Lab; AI security speaker and consultant',
          '- 專長 / Expertise: '+'、'.join(KNOWS_ABOUT['zh'])+' / '+', '.join(KNOWS_ABOUT['en']),
          '- 獎項 / Awards: '+'; '.join(AWARDS['en']),
-         *[f'- MIRAGE Lab 學生競賽 / Student competition: {a["statement"]["zh"]} / {a["statement"]["en"]} ({base}lab/#{a["id"]})' for a in STUDENT_ACHIEVEMENTS],
+         *[f'- M1RAGE Lab 學生競賽 / Student competition: {a["statement"]["zh"]} / {a["statement"]["en"]} ({base}lab/#{a["id"]})' for a in STUDENT_ACHIEVEMENTS],
          f'- 聯絡 / Contact: {EMAIL}（演講、內訓、顧問、AI 賦能轉型 / speaking, training, consulting, AI transformation）; {ACADEMIC}（學術與產學合作 / academic and research collaboration）',
          '','## 中文頁面','']
     def llms_slugs(lang):
@@ -716,9 +700,9 @@ def llms_full_txt(base):
         out+=['### '+c.l('角色','Roles'),'']+[f'- {c.t(t)}：{c.t(d)}' if lang=='zh' else f'- {c.t(t)}: {c.t(d)}' for _,t,d in ROLES]+['']
         out+=['### '+c.l('服務','Services'),'']+[f'- {c.t(t)}（{c.url(s)}）：{c.t(d)}' if lang=='zh' else f'- {c.t(t)} ({c.url(s)}): {c.t(d)}' for s,t,_,d in SERVICES]+['']
         out+=['### '+c.l('演講與課程主題','Talk and training topics'),'']+[f'- {c.t(t)}：{c.t(d)}' if lang=='zh' else f'- {c.t(t)}: {c.t(d)}' for t,d in TOPICS]+['']
-        out+=['### MIRAGE Lab','',c.t(LAB_INTRO),f'URL: {c.url("lab")}','']
+        out+=['### M1RAGE Lab','',c.t(LAB_INTRO),f'URL: {c.url("lab")}','']
         if STUDENT_ACHIEVEMENTS:
-            out+=['### '+c.l('MIRAGE Lab 學生競賽成果','MIRAGE Lab student competition results'),'']
+            out+=['### '+c.l('M1RAGE Lab 學生競賽成果','M1RAGE Lab student competition results'),'']
             for a in STUDENT_ACHIEVEMENTS:
                 out+=['- '+c.t(a['statement'])+c.l('',' ')+f'{c.t(a["context"])}'+c.l('競賽資訊來源：',' Competition details: ')+', '.join(url for _,url in a['sources'])]
                 if a.get('image'):

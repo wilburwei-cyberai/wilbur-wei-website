@@ -96,7 +96,7 @@ const path = require('path');
       assert.equal(await page.locator('#inquiry-email').inputValue(),'wilbur.wei@saturn.yzu.edu.tw');
       const academic = new URL(await page.locator('#inquiry-gmail').getAttribute('href'));
       assert.equal(academic.searchParams.get('to'),'wilbur.wei@saturn.yzu.edu.tw');
-      assert(academic.searchParams.get('su').includes('MIRAGE Lab'));
+      assert(academic.searchParams.get('su').includes('M1RAGE Lab'));
     }
     const noJS = await browser.newContext({javaScriptEnabled:false});
     const plain = await noJS.newPage();
