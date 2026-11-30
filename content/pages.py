@@ -2,12 +2,12 @@
 from geo import with_positioning_en, with_positioning_zh
 from records import bi
 
-PAGES = {'lab': {'label': {'zh': 'MIRAGE Lab', 'en': 'MIRAGE Lab'},
-         'title': {'zh': 'MIRAGE Lab｜元智資工 AI、通訊與硬體資安研究',
-                   'en': 'MIRAGE Lab | AI, Communication & Hardware Security'},
-         'description': {'zh': '元智大學資工系 MIRAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI '
+PAGES = {'lab': {'label': {'zh': 'M1RAGE Lab', 'en': 'M1RAGE Lab'},
+         'title': {'zh': 'M1RAGE Lab｜元智資工 AI、通訊與硬體資安研究',
+                   'en': 'M1RAGE Lab | AI, Communication & Hardware Security'},
+         'description': {'zh': '元智大學資工系 M1RAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI '
                                'Agent、紅隊攻防與零信任，規劃拓展至無人機、機器人通訊資安與 PUF 應用。',
-                         'en': 'MIRAGE Lab at Yuan Ze University studies AI agent security, red teaming and zero '
+                         'en': 'M1RAGE Lab at Yuan Ze University studies AI agent security, red teaming and zero '
                                'trust, with planned directions in drone and robot communication security and PUF '
                                'applications.'}},
  '': {'label': {'zh': '首頁', 'en': 'Home'},
@@ -220,7 +220,7 @@ PAGES['training']['description']['en'] = 'Corporate AI security training with Wi
 PAGES['consulting']['description']['en'] = 'Consulting with Wilbur Wei on AI agent security, zero trust, AD risk and governance, plus AI adoption and workflow assessment with practical priorities.'
 PAGES['experience']['description']['zh'] = '魏得恩 Wilbur Wei 的 2024–2026 演講、授課與教材紀錄，包含 SEMICON Taiwan 2025、臺大電信所、國防大學、觀音與中壢產業園區、自強基金會，以及已排定的竣盟科技課程。'
 PAGES['experience']['description']['en'] = 'Wilbur Wei’s 2024–2026 talks, teaching and courseware, including SEMICON Taiwan 2025, NTU, National Defense University, Zhongli Industrial Park and TCFST.'
-PAGES['lab']['description']['en'] = 'MIRAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research.'
+PAGES['lab']['description']['en'] = 'M1RAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research.'
 PAGES['about']['description']['en'] = with_positioning_en('About Wilbur Wei (Te-En Wei): academia, government audit and industry.')
 PAGES['transformation']['description']['en'] = 'AI transformation with Wilbur Wei: workflow assessment, AI adoption planning, pilot guidance and team training, with security design and evaluation built in.'
 PAGES['teaching']['description']['en'] = 'How Wilbur Wei designs security courseware: source verification, learner-environment testing, scenario exercises, AI-assisted drafting and human review.'

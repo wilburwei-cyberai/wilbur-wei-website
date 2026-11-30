@@ -8,8 +8,8 @@ FACULTY_URL = 'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei'
 
 ROLES = [
     ('academic', bi('學術研究者', 'Academic researcher'),
-     bi('元智大學資訊工程學系助理教授，主持 MIRAGE Lab。與竣盟科技（Billows Tech.）共建「資安欺敵誘捕平台」，與勤晁科技（Zyell Solutions）研發 AI 驅動異常行為偵測引擎（SEDE），將學術成果轉化為可部署的防禦工具。開設「網路攻防」課程，結合 AI Agent 攻防情境與產業真實案例。',
-        'Assistant Professor in Computer Science and Engineering at Yuan Ze University and Director of MIRAGE Lab. Collaborating with Billows Tech. on a cyber-deception platform and Zyell Solutions on the SEDE AI-driven anomaly-detection engine, I translate research into deployable defence tools. My Network Attack and Defence course combines AI agent scenarios with industry cases.')),
+     bi('元智大學資訊工程學系助理教授，主持 M1RAGE Lab。與竣盟科技（Billows Tech.）共建「資安欺敵誘捕平台」，與勤晁科技（Zyell Solutions）研發 AI 驅動異常行為偵測引擎（SEDE），將學術成果轉化為可部署的防禦工具。開設「網路攻防」課程，結合 AI Agent 攻防情境與產業真實案例。',
+        'Assistant Professor in Computer Science and Engineering at Yuan Ze University and Director of M1RAGE Lab. Collaborating with Billows Tech. on a cyber-deception platform and Zyell Solutions on the SEDE AI-driven anomaly-detection engine, I translate research into deployable defence tools. My Network Attack and Defence course combines AI agent scenarios with industry cases.')),
     ('government', bi('政府稽核委員', 'Government cybersecurity auditor'),
      bi('受衛生福利部聘任為資安稽核委員，執行資安稽核任務，審查《資通安全管理法》與 ISO 27001 合規，深知監管框架對組織的實際要求。將稽核經驗帶入顧問與教育訓練，連結技術改善與管理責任。',
         'Appointed as a cybersecurity audit committee member by the Ministry of Health and Welfare, reviewing compliance with Taiwan’s Cyber Security Management Act and ISO 27001. This work provides a practical understanding of regulatory requirements and connects technical improvements with management responsibilities in consulting and training.')),

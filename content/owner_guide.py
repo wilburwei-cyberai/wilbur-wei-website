@@ -195,8 +195,8 @@ ADVISOR_SECTIONS = [
         'eyebrow': 'BACKGROUND',
         'title': bi('魏得恩的相關經歷', 'Wilbur’s relevant experience'),
         'paragraphs': [
-            bi('魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 MIRAGE Lab。',
-               'Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of MIRAGE Lab.'),
+            bi('魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。',
+               'Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of M1RAGE Lab.'),
             bi('他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。',
                'He is a cybersecurity audit committee member appointed by the Ministry of Health and Welfare, and honorary chair of the Taiwan SME Information Security Association (TWSMEISA). Earlier R&D experience includes a 2022 R&D 100 Awards recognition.'),
             bi('稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。',
@@ -204,7 +204,7 @@ ADVISOR_SECTIONS = [
         ],
         'actions': [
             ('page', 'about', bi('關於魏得恩', 'About Wilbur')),
-            ('page', 'lab', bi('MIRAGE Lab', 'MIRAGE Lab')),
+            ('page', 'lab', bi('M1RAGE Lab', 'M1RAGE Lab')),
             ('url', FACULTY_URL, bi('元智資工教師介紹', 'University faculty profile')),
         ],
     },

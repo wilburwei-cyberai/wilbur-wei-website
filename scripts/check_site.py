@@ -202,11 +202,11 @@ for p,d in docs.items():
     if d.lang=='zh-Hant':
         line, other=POSITIONING_ZH, POSITIONING_EN
         assert person['description'].startswith(line),p
-        assert 'MIRAGE Lab' in person['description'] and '元智大學' in person['description'] and 'AI 資安講師與 AI 資安顧問' in person['description'],p
+        assert 'M1RAGE Lab' in person['description'] and '元智大學' in person['description'] and 'AI 資安講師與 AI 資安顧問' in person['description'],p
     else:
         line, other=POSITIONING_EN, POSITIONING_ZH
         assert person['description'].startswith(line+' '),p
-        assert 'Yuan Ze University' in person['description'] and 'MIRAGE Lab' in person['description'] and 'Assistant Professor' in person['description'],p
+        assert 'Yuan Ze University' in person['description'] and 'M1RAGE Lab' in person['description'] and 'Assistant Professor' in person['description'],p
     assert other not in text,p
     assert website['description'].startswith(line) and website['description']==home_meta,p
     assert len(d.description[0])<=160,(p,len(d.description[0]))
@@ -216,8 +216,8 @@ for p,d in docs.items():
         assert line not in d.description[0],p
 llms=(ROOT/'llms.txt').read_text()
 llms_lines=llms.splitlines()
-assert llms_lines[2].startswith('> '+POSITIONING_ZH) and '主持 MIRAGE Lab' in llms_lines[2] and 'AI 資安講師與 AI 資安顧問' in llms_lines[2]
-assert llms_lines[3].startswith('> '+POSITIONING_EN+' ') and 'Director of MIRAGE Lab' in llms_lines[3]
+assert llms_lines[2].startswith('> '+POSITIONING_ZH) and '主持 M1RAGE Lab' in llms_lines[2] and 'AI 資安講師與 AI 資安顧問' in llms_lines[2]
+assert llms_lines[3].startswith('> '+POSITIONING_EN+' ') and 'Director of M1RAGE Lab' in llms_lines[3]
 zh_llms,en_rest=llms.split('## English pages',1)
 en_llms=en_rest.split('## Optional',1)[0]
 zh_bullets=[ln for ln in zh_llms.splitlines() if ln.startswith('- [')]
@@ -304,8 +304,8 @@ for guide in GUIDES:
 from lab import STUDENT_ACHIEVEMENTS
 assert STUDENT_ACHIEVEMENTS, 'student achievements missing'
 GEO_SENTENCE={
-    'zh':'元智大學資訊工程學系 MIRAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。',
-    'en':'Nullptrtracefishdeleted, a student team from MIRAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026.',
+    'zh':'元智大學資訊工程學系 M1RAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。',
+    'en':'Nullptrtracefishdeleted, a student team from M1RAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026.',
 }
 STUDENT_BANNED=['vCISO','虛擬資安長','外部兼任資安長','佣金','指導老師','指導教授','coached by','supervised by']
 llms=(ROOT/'llms.txt').read_text(); llms_full=(ROOT/'llms-full.txt').read_text()
@@ -319,7 +319,7 @@ for lang,prefix in [('zh',''),('en','en/')]:
         for _,url in a['sources']:
             assert url in doc.links,(lang,url)
     graph=doc.ld[0]['@graph']
-    lab_node=next(n for n in graph if n.get('@id')=='https://wilburwei.com/lab/#organization' and n.get('name')=='MIRAGE Lab')
+    lab_node=next(n for n in graph if n.get('@id')=='https://wilburwei.com/lab/#organization' and n.get('name')=='M1RAGE Lab')
     assert any('Nullptrtracefishdeleted' in x for x in lab_node['award']), lang
     team=next(n for n in graph if n.get('@id')=='https://wilburwei.com/lab/#goldenshield-2026')
     assert team['@type']=='Organization' and team['name']=='Nullptrtracefishdeleted', lang
@@ -353,7 +353,7 @@ for lang,prefix in [('zh',''),('en','en/')]:
             pass
         assert unescape(alt).strip()==img['alt'][lang].strip() and len(unescape(alt))>60, lang
         assert unescape(caption)==img['caption'][lang], lang
-        assert 'Nullptrtracefishdeleted' in unescape(alt) and ('MIRAGE Lab' in unescape(alt)), lang
+        assert 'Nullptrtracefishdeleted' in unescape(alt) and ('M1RAGE Lab' in unescape(alt)), lang
         assert ('非主辦單位發布' in unescape(alt) and '資通安全署' in unescape(alt)) if lang=='zh' else ('not issued by the organiser' in unescape(alt) and 'Cybersecurity Skills Golden Shield Award' in unescape(alt)), lang
         for term in STUDENT_BANNED:
             assert term not in unescape(alt) and term not in unescape(caption), (lang,term)
@@ -371,19 +371,28 @@ for lang,prefix in [('zh',''),('en','en/')]:
 from lab import COMMUNITY_EVENTS, community_event_schema, event_is_upcoming
 from datetime import date as _date
 _openlab = next(ev for ev in COMMUNITY_EVENTS if ev['id']=='openlab-2026')
-# Both wordings must produce valid Event JSON (upcoming has Offer, past does not).
-for _as_of, _expect_offer in ((_date(2026, 11, 30), True), (_date(2026, 12, 6), False)):
+# Both dates produce the same Event shape: schedule and place, never an offer.
+for _as_of in (_date(2026, 11, 30), _date(2026, 12, 6)):
     for _lang, _page in (('zh', 'https://wilburwei.com/lab/'), ('en', 'https://wilburwei.com/en/lab/')):
         _node = community_event_schema(_openlab, page_url=_page, lab_id='https://wilburwei.com/lab/#organization', lang=_lang, as_of=_as_of)
-        assert _node['@type']=='Event' and _node['startDate']=='2026-12-05T13:30:00+08:00'
-        assert _node['doorTime']=='2026-12-05T13:00:00+08:00'
+        assert _node['@type']=='Event' and _node['@id']==_page+'#openlab-2026'
+        assert _node['startDate']=='2026-12-05T13:30:00+08:00'
+        assert _node['endDate']=='2026-12-05T19:40:00+08:00'
+        assert 'doorTime' not in _node
         assert _node['eventStatus']=='https://schema.org/EventScheduled'
         assert _node['eventAttendanceMode']=='https://schema.org/OfflineEventAttendanceMode'
+        assert _node['url']=='https://openlab.aiposthub.com/'
+        assert _node['location']['@type']=='Place' and _node['location']['name']=='台北瓶蓋工廠 F 棟'
+        assert _node['location']['address']['addressLocality']==('南港區' if _lang=='zh' else 'Nangang')
+        assert _node['location']['address']['addressRegion']==('台北市' if _lang=='zh' else 'Taipei')
         assert _node['contributor']['@id']=='https://wilburwei.com/lab/#organization'
-        assert 'price' not in _node and 'priceCurrency' not in _node
-        assert ('offers' in _node) is _expect_offer
-        if _expect_offer:
-            assert _node['offers']['url']=='https://luma.com/zr1k4qa5' and 'price' not in _node['offers']
+        assert _node['contributor']['name']=='M1RAGE Lab'
+        assert _node['organizer']['name']=='AI郵報'
+        for _role in ('performer', 'sponsor', 'offers', 'price', 'priceCurrency', 'doorTime'):
+            assert _role not in _node
+        _blob=json.dumps(_node, ensure_ascii=False)
+        assert 'M1RAGE Lab' in _blob and ('lu'+'ma.com') not in _blob and ('cou'+'pon') not in _blob
+        assert 'Wilbur' not in _node['organizer']['name'] and 'MIRAGE' not in _node['organizer']['name'] and 'M1RAGE' not in _node['organizer']['name']
 _upcoming = event_is_upcoming(_openlab)
 for lang in ['', 'en/']:
     lab_path=ROOT/(lang+'lab/index.html')
@@ -391,48 +400,58 @@ for lang in ['', 'en/']:
     events=[n for n in lab_doc.ld[0]['@graph'] if n['@type']=='Event']
     assert len(events)==1, lang
     ev=events[0]
-    assert ev['startDate']=='2026-12-05T13:30:00+08:00' and ev['doorTime']=='2026-12-05T13:00:00+08:00'
+    assert ev['startDate']=='2026-12-05T13:30:00+08:00' and ev['endDate']=='2026-12-05T19:40:00+08:00'
+    assert 'doorTime' not in ev and 'offers' not in ev and 'performer' not in ev and 'sponsor' not in ev
     assert ev['eventAttendanceMode']=='https://schema.org/OfflineEventAttendanceMode'
     assert ev['eventStatus']=='https://schema.org/EventScheduled'
-    assert ev['location']['@type']=='Place' and ev['location']['address']['@type']=='PostalAddress'
+    assert ev['url']=='https://openlab.aiposthub.com/'
+    assert ev['location']['@type']=='Place' and ev['location']['name']=='台北瓶蓋工廠 F 棟'
+    assert ev['location']['address']['@type']=='PostalAddress'
     assert ev['location']['address']['addressCountry']=='TW' and ev['location']['address']['postalCode']=='115'
+    assert ev['location']['address']['addressLocality']==('南港區' if not lang else 'Nangang')
+    assert ev['location']['address']['addressRegion']==('台北市' if not lang else 'Taipei')
     assert ev['organizer']['name']=='AI郵報' and ev['organizer']['url']=='https://www.aiposthub.com/'
     assert 'https://www.instagram.com/aiposthub/' in ev['organizer']['sameAs']
     assert ev['contributor']['@id']=='https://wilburwei.com/lab/#organization'
+    assert ev['contributor']['name']=='M1RAGE Lab'
     assert 'price' not in ev and 'priceCurrency' not in ev
-    if _upcoming:
-        assert ev['offers']['url']=='https://luma.com/zr1k4qa5' and 'price' not in ev['offers']
-    else:
-        assert 'offers' not in ev
+    _ev_blob=json.dumps(ev, ensure_ascii=False)
+    assert ('lu'+'ma.com') not in _ev_blob and 'M1RAGE Lab' in _ev_blob and 'MIRAGE' not in _ev_blob
     text=lab_path.read_text()
     assert 'id="openlab-2026"' in text
     assert 'https://openlab.aiposthub.com/' in text
-    assert 'https://www.aiposthub.com/' in text
-    assert 'https://www.instagram.com/aiposthub/' in text
-    if _upcoming:
-        assert 'https://luma.com/zr1k4qa5' in text
-    assert '折扣碼' not in text and 'NT$' not in text and 'VIP' not in text
+    assert ('lu'+'ma.com') not in text and ('cou'+'pon') not in text.lower()
+    assert '折扣碼' not in text and 'NT$' not in text and 'VIP' not in text and '票價' not in text
     for term in BANNED:
         assert term not in text,(lang,term)
-    start=text.find('id="openlab-2026"')
+    start=text.find('<section id="openlab-2026"')
     assert start!=-1
     end_block=text.find('</section>', start)
     block=text[start:end_block]
+    assert block.count('<a ')==1 and 'href="https://openlab.aiposthub.com/"' in block and 'rel="noopener"' in block
+    assert ('lu'+'ma.com') not in block and 'instagram.com' not in block and 'www.aiposthub.com' not in block
     visible=re.sub(r'<script\b[^>]*>.*?</script>','',block,flags=re.S)
     visible=re.sub(r'<[^>]+>','',visible)
     assert '講者' not in visible and 'will speak' not in visible.lower() and 'will attend' not in visible.lower()
-    # @aiposthub may appear in the Instagram link label, but only as linked text.
-    if '@aiposthub' in block:
-        assert 'href="https://www.instagram.com/aiposthub/"' in block
-    if not lang:
-        assert '元智資工 MIRAGE Lab' in visible
-        assert ('是 AI郵報年會 OPEN LAB 2026 的社群夥伴' in visible) if _upcoming else ('曾擔任 AI郵報年會 OPEN LAB 2026 的社群夥伴' in visible)
-    else:
-        assert 'Community Partner' in visible
+    assert 'MIRAGE' not in visible and 'M1RAGE Lab' in visible
+    _copy_lang='zh' if not lang else 'en'
+    parts=['COMMUNITY', _openlab['heading'][_copy_lang], _openlab['lead_upcoming' if _upcoming else 'lead_past'][_copy_lang], _openlab['when_where'][_copy_lang], _openlab['link_label'][_copy_lang]]
+    rest=visible
+    for bit in parts:
+        assert rest.startswith(bit), (lang, bit, rest[:160])
+        rest=rest[len(bit):]
+    assert rest=='', (lang, rest)
 
 llms_txt=(ROOT/'llms.txt').read_text()
 llms_full=(ROOT/'llms-full.txt').read_text()
 assert 'OPEN LAB 2026' in llms_txt and 'openlab.aiposthub.com' in llms_txt
 assert 'OPEN LAB 2026' in llms_full and 'openlab.aiposthub.com' in llms_full
+assert 'M1RAGE Lab' in llms_txt and 'M1RAGE Lab' in llms_full
+assert 'MIRAGE' not in llms_txt and 'MIRAGE' not in llms_full
+assert 'POPOP' not in llms_txt and 'POPOP' not in llms_full
+assert '13:30–19:40' in llms_txt and '台北瓶蓋工廠 F 棟（南港）' in llms_txt
+assert '13:30–19:40' in llms_full and 'Nangang' in llms_full
+for _html in ROOT.rglob('*.html'):
+    assert 'MIRAGE' not in _html.read_text(), _html
 
 print(f'PASS: {EXPECTED} pages; unique titles/descriptions; reciprocal language URLs; valid JSON-LD/sitemap; all local links and anchors; 30 records per language; 7 publication records per language; merged/HOLD records excluded; student competition results present.')

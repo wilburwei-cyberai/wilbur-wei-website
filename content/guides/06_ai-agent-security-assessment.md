@@ -49,9 +49,9 @@ AI Agent 會依目標自己規劃步驟、呼叫工具。若它被接到不該�
 
 ## 魏得恩的相關經歷
 
-魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 MIRAGE Lab。實驗室既有研究涵蓋 AI Agent、紅隊攻防與零信任。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
+魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。實驗室既有研究涵蓋 AI Agent、紅隊攻防與零信任。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
 
-延伸閱讀：[關於魏得恩](/about/)、[MIRAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
+延伸閱讀：[關於魏得恩](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
 
 ## 常見問題
 
@@ -87,4 +87,4 @@ AI Agent 會依目標自己規劃步驟、呼叫工具。若它被接到不該�
 | [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | 是 | 目標被帶偏、工具被濫用，以及信件、網頁、文件中的指示；記憶被污染時的隔離與還原 |
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)（[AI RMF 1.0，NIST AI 100-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)） | 是 | 自願性框架；治理功能要求角色與責任清楚 |
 | [NIST AI 600-1：生成式人工智慧剖面](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)（2024 年 7 月 26 日） | 是 | 自信但錯誤的內容，以及資料外洩或未經授權的使用 |
-| 本站 [資安顧問怎麼選？](/guides/how-to-choose-advisor/)、[老闆不懂資安，該找誰？](/guides/who-to-call/)、[企業主資安幕僚](/advisor/)、[MIRAGE Lab](/lab/) | 是（內連） | 選人條件、分流、角色界限，以及實驗室研究方向 |
+| 本站 [資安顧問怎麼選？](/guides/how-to-choose-advisor/)、[老闆不懂資安，該找誰？](/guides/who-to-call/)、[企業主資安幕僚](/advisor/)、[M1RAGE Lab](/lab/) | 是（內連） | 選人條件、分流、角色界限，以及實驗室研究方向 |

@@ -52,15 +52,15 @@ const path=require('path');
     assert(await teaser.evaluate(img=>img.naturalWidth===692));
     await page.goto(`${base}/${lang}lab/`);
     const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
-    assert(graph.some(n=>n['@type']==='Organization' && n.name==='MIRAGE Lab'));
-    assert.equal(await page.locator('.lab-hero img').getAttribute('alt'),'MIRAGE Lab — 代理人紅隊攻防實境實驗室');
+    assert(graph.some(n=>n['@type']==='Organization' && n.name==='M1RAGE Lab'));
+    assert.equal(await page.locator('.lab-hero img').getAttribute('alt'),'M1RAGE Lab — 代理人紅隊攻防實境實驗室');
     assert.equal(await page.locator('.lab-advisor img').count(),1);
    }
    await page.close();
   }
   assert.equal(badges,116);
   assert.equal(errors.length,0,errors.join('\n'));
-  fs.writeFileSync(path.join(output,'v4-results.json'),JSON.stringify({compactStatusLabels:badges,checks:['Kamee 2026 internal corporate talk','two correctly attributed consulting links','homepage Zyell announcement','MIRAGE logo on homepage and lab page','lab entity in both languages','restored hero and three-role profile','achievement figures and R&D 100','SEMICON 2025 text-only record consistent with other talks','official faculty identity link'],errors},null,2));
-  console.log('PASS: 116 compact status labels; Kamee date; collaboration links; MIRAGE branding; restored profile/achievements; SEMICON 2025; faculty identity.');
+  fs.writeFileSync(path.join(output,'v4-results.json'),JSON.stringify({compactStatusLabels:badges,checks:['Kamee 2026 internal corporate talk','two correctly attributed consulting links','homepage Zyell announcement','M1RAGE logo on homepage and lab page','lab entity in both languages','restored hero and three-role profile','achievement figures and R&D 100','SEMICON 2025 text-only record consistent with other talks','official faculty identity link'],errors},null,2));
+  console.log('PASS: 116 compact status labels; Kamee date; collaboration links; M1RAGE branding; restored profile/achievements; SEMICON 2025; faculty identity.');
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

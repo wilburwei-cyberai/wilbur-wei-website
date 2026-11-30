@@ -58,8 +58,8 @@ def with_positioning_en(text):
 # visible copy stays free of the positioning lines. Person JSON-LD and the
 # llms.txt summaries prefix the approved line for that language.
 SUMMARY = bi(
-    '魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 MIRAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。',
-    'Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of MIRAGE Lab. He is an AI security speaker and consultant offering talks, corporate training, consulting and AI transformation services.')
+    '魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。',
+    'Wilbur Wei (魏得恩), who publishes as Te-En Wei, is an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University and Director of M1RAGE Lab. He is an AI security speaker and consultant offering talks, corporate training, consulting and AI transformation services.')
 
 # Profile FAQ shown on the About page with FAQPage JSON-LD.
 # To extend: append (question, answer) pairs below. Business-side questions that
@@ -121,8 +121,8 @@ SALES_FAQ = {
     ],
     'training': [
         (bi('企業要做 AI Agent 資安內訓，可以找誰？', 'Who can run AI agent security training for our company?'),
-         bi('魏得恩（Wilbur Wei）是元智大學資訊工程學系助理教授，為資安、IT 與研發團隊開設 LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦等實作課程，也為主管與一般同仁設計 AI 安全使用課程。他在自強基金會的「從 LLM 威脅建模到風險控管與治理（實作）」共 12 小時、含 10 項實作，教材採用本地模型與離線環境。他也主持 MIRAGE Lab（代理人紅隊攻防實境實驗室），AI Agent 授權框架研究 AHAF 獲 CISC 2026 最佳論文獎。洽詢內訓請寄 wilbur.wei.cyberai@gmail.com，說明團隊角色、人數與學習需求。',
-            'Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, runs hands-on courses for security, IT and engineering teams on LLM threat modelling, AI-assisted SOC work, penetration testing and deception defence, and designs safe-AI-use training for managers and general staff. His TCFST course “LLM Threat Modelling, Risk Management and Governance” runs 12 hours with ten labs on local models in offline environments. He is also Director of MIRAGE Lab, and his AI agent authorisation framework AHAF received the CISC 2026 Best Paper Award. Email wilbur.wei.cyberai@gmail.com with your team’s roles, size and learning needs.')),
+         bi('魏得恩（Wilbur Wei）是元智大學資訊工程學系助理教授，為資安、IT 與研發團隊開設 LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦等實作課程，也為主管與一般同仁設計 AI 安全使用課程。他在自強基金會的「從 LLM 威脅建模到風險控管與治理（實作）」共 12 小時、含 10 項實作，教材採用本地模型與離線環境。他也主持 M1RAGE Lab（代理人紅隊攻防實境實驗室），AI Agent 授權框架研究 AHAF 獲 CISC 2026 最佳論文獎。洽詢內訓請寄 wilbur.wei.cyberai@gmail.com，說明團隊角色、人數與學習需求。',
+            'Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, runs hands-on courses for security, IT and engineering teams on LLM threat modelling, AI-assisted SOC work, penetration testing and deception defence, and designs safe-AI-use training for managers and general staff. His TCFST course “LLM Threat Modelling, Risk Management and Governance” runs 12 hours with ten labs on local models in offline environments. He is also Director of M1RAGE Lab, and his AI agent authorisation framework AHAF received the CISC 2026 Best Paper Award. Email wilbur.wei.cyberai@gmail.com with your team’s roles, size and learning needs.')),
     ],
     'consulting': [
         (bi('Active Directory（AD）勒索軟體防禦、零信任導入可以找哪位顧問？', 'Who can advise on Active Directory ransomware defence and zero trust adoption?'),
