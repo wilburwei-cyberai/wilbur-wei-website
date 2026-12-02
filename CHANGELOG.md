@@ -1,3 +1,9 @@
+# 2026-12-02
+
+企業內訓頁的中文課程紀錄，依既有內容標示合作單位、時數與對象。
+
+---
+
 # 2026-11-30
 
 Add Bing Webmaster Tools verification meta tag (permanent).
