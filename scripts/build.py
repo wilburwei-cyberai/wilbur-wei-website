@@ -104,6 +104,65 @@ def record_card(c,r,compact=False):
 def record_list(c, ids):
     return ''.join(record_card(c,next(r for r in RECORDS if r['id']==id)) for id in ids)
 
+# Training cards only. Experience pages keep the single-line org · meta layout.
+# 「至少 3 小時」 is Wilbur's answer for these records, which have no hour count of their own.
+TRAINING_AT_LEAST_3 = {'B9', 'B10', 'B11', 'B8', 'B12', 'B14'}
+
+def training_record_list(c, ids):
+    return ''.join(training_course_card(c, next(r for r in RECORDS if r['id']==id)) for id in ids)
+
+def training_hours_and_note(c, r):
+    """Return (hours line or '', leftover meta note or ''). Hours are omitted when there is no source."""
+    meta = c.t(r['meta'])
+    zh = c.lang == 'zh'
+    if r['id'] in {'B1', 'B6', 'B7'}:
+        return (f'時數：{meta}' if zh else f'Hours: {meta}'), ''
+    if r['id'] == 'B2':
+        parts = meta.split('｜' if zh else ' · ')
+        if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+            hours = parts[0].strip()
+            return (f'時數：{hours}' if zh else f'Hours: {hours}'), parts[1].strip()
+        return '', meta
+    if r['id'] in TRAINING_AT_LEAST_3:
+        return ('時數：至少 3 小時' if zh else 'Hours: at least 3 hours'), meta
+    return '', meta
+
+def training_audience(c, r):
+    """B6 only. The phrase is already in that record's description."""
+    if r['id'] != 'B6':
+        return ''
+    if c.lang == 'zh':
+        desc = r['description']['zh']
+        if '面向' not in desc:
+            return ''
+        audience = desc.split('面向', 1)[1].split('。', 1)[0].strip()
+        return f'對象：{audience}' if audience else ''
+    desc = r['description']['en']
+    if ', for ' not in desc:
+        return ''
+    audience = desc.split(', for ', 1)[1].rstrip('.').strip()
+    return f'Audience: {audience}' if audience else ''
+
+def training_course_card(c, r):
+    """Labeled training card. Missing fields are omitted. Experience pages do not use this."""
+    label = STATUS[r['status']][c.lang]
+    title = e(c.t(r['title']))
+    badge = f'<span class="tag status-{r["status"]}">{e(label)}</span>'
+    year = str(r['year']) if r['year'] else ''
+    org = c.t(r['org'])
+    lines = [f'合作單位：{org}' if c.lang == 'zh' else f'Partner: {org}']
+    hours, note = training_hours_and_note(c, r)
+    if hours:
+        lines.append(hours)
+    if note:
+        lines.append(note)
+    audience = training_audience(c, r)
+    if audience:
+        lines.append(audience)
+    meta_html = '<div class="meta">' + '<br>'.join(e(line) for line in lines) + '</div>'
+    original = paragraph(r['title']['zh'], 'original-title') if c.lang == 'en' else ''
+    return f'<article class="record" id="{r["id"]}" data-record data-kind="{r["kind"]}"><div class="record-year">{year}</div><div><div class="tag-list">{badge}</div><h3>{title}</h3>{original}{meta_html}{paragraph(c.t(r["description"]))}</div></article>'
+
 def service_cards(c):
     cards=[]
     for i,(slug,title,subtitle,desc) in enumerate(SERVICES):
@@ -274,8 +333,9 @@ def training(c):
     result=page_hero(c,c.l('把安全判斷，練進團隊的工作裡。','Build security judgement into the team’s work.'),c.l('從管理者、一般同仁到技術團隊，依工作情境安排課綱與練習。先了解現有工具與學習目標，再討論時數、環境與交付方式。','For managers, general staff and technical teams. We shape the curriculum around work scenarios, existing tools and learning goals before deciding on duration and exercises.'),[('audiences',c.l('分眾課程','Audiences')),('courses',c.l('歷年課程','Course records')),('methods',c.l('教材方法','Courseware'))])
     audiences=[(bi('主管與管理團隊','Leaders and managers'),bi('AI 應用情境排序、流程效益評估、導入風險與治理決策。','AI use-case priorities, workflow value, adoption risks and governance decisions.')),(bi('一般同仁與跨部門團隊','General staff and cross-functional teams'),bi('文件整理、企業知識查詢與 AI 工作流，搭配資料判斷、查核與安全使用。','Document workflows, internal knowledge queries and AI-assisted work, with data handling, verification and safe use.')),(bi('資安、IT 與研發團隊','Security, IT and engineering teams'),bi('AI 工具串接與試點評估、LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦，依先備能力安排實作。','AI tool integration and pilot evaluation, LLM threat modelling, AI-assisted SOC work, penetration testing and deception labs matched to prerequisites.'))]
     result+=c.section(c.heading('AUDIENCES',c.l('先確認誰要學，再決定怎麼教。','Start with who is learning.'))+'<div class="grid-3">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in audiences)+'</div>',id='audiences')
-    result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄與 2026 年課程介紹。每筆保留進行狀態，方便參考主題與內容深度。','Past courses and 2026 course overviews at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
-    result+=c.section(c.heading('GOVERNMENT TRAINING',c.l('資安署相關授課經驗','Government training experience'))+record_list(c,['B12','B14'])+c.link('experience',c.l('查看授課與合作紀錄','View teaching and collaboration records')))
+    result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄。每筆保留進行狀態，方便參考主題與內容深度。','Past courses at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+training_record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
+    result+=c.section(c.heading('GOVERNMENT TRAINING',c.l('資安署相關授課經驗','Government training experience'))+training_record_list(c,['B12','B14'])+c.link('experience',c.l('查看授課與合作紀錄','View teaching and collaboration records')))
+    result+=c.section(c.heading('OTHER COURSES',c.l('其他課程紀錄','Other course records'))+training_record_list(c,['B2','B15','B3']),id='other-courses')
     result+=transformation_training(c)
     result+=c.section(c.heading('COURSEWARE',c.l('課綱之外，也準備好學習環境。','Prepare the learning environment, too.'))+paragraph(c.l('教材製作包含來源查核、學員環境實跑與情境練習設計。以合成資料或適合教學的案例支持練習，並依課程需求確認工具與版本。','Courseware development includes source verification, testing in the learner’s environment and scenario design. Exercises use synthetic data or suitable teaching cases, with tools and versions checked for each course.'))+c.link('teaching',c.l('閱讀教材與教學方法','Read the teaching approach')),id='methods',tinted=True)
     return result+faq(c,'training')
