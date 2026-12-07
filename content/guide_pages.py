@@ -33,6 +33,12 @@ SECTION_IDS = {
     '問資訊人員或廠商的清單': 'checklist',
     '找誰評估': 'who-assess',
     '魏得恩的相關經歷': 'background',
+    '員工把客戶資料貼進 AI 工具，風險在哪裡': 'data-risk',
+    '個資法與合約：只能點到為止的幾件事': 'law',
+    '免費版和公司付費版，差在哪裡': 'free-vs-business',
+    '員工用自己的私人 AI 帳號辦公事，有什麼風險': 'personal-accounts',
+    'AI 產生的內容，能不能直接當正式報告或對外文件': 'ai-output',
+    '老闆這週可以先做的幾件事': 'this-week',
     '常見問題': 'faq',
     '本頁來源': 'sources',
 }
@@ -259,8 +265,8 @@ def load_guides():
     guides = []
     for path in sorted(GUIDE_DIR.glob('*.md')):
         guides.append(Guide(parse_guide(path.read_text())))
-    if len(guides) != 6:
-        raise ValueError(f'expected 6 guides, found {len(guides)}')
+    if len(guides) != 7:
+        raise ValueError(f'expected 7 guides, found {len(guides)}')
     return guides
 
 
