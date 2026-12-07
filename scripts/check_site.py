@@ -18,7 +18,6 @@ EXPECTED=26+len(ZH_ONLY)
 SAME_AS=[
     'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
     'https://www.linkedin.com/in/wilbur-d-wei-4ab923128',
-    'https://github.com/wilburwei-cyberai',
     'https://wilburwei.com/lab/',
 ]
 
