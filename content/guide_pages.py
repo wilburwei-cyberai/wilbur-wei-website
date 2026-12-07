@@ -33,6 +33,8 @@ SECTION_IDS = {
     '問資訊人員或廠商的清單': 'checklist',
     '找誰評估': 'who-assess',
     '魏得恩的相關經歷': 'background',
+    '一張表看風險：會發生什麼、對公司的影響、上線前要確認什麼': 'risk-table',
+    '一張表看前 24 小時：做什麼、誰來做': 'first-day-table',
     '員工把客戶資料貼進 AI 工具，風險在哪裡': 'data-risk',
     '個資法與合約：只能點到為止的幾件事': 'law',
     '免費版和公司付費版，差在哪裡': 'free-vs-business',
@@ -213,6 +215,8 @@ def parse_guide(text):
         raise ValueError(f'{slug} description is {len(description)} characters')
     published_match = re.search(r'^- published：(\d{4}-\d{2}-\d{2})$', text, re.M)
     published = published_match.group(1) if published_match else PUBLISHED
+    modified_match = re.search(r'^- modified：(\d{4}-\d{2}-\d{2})$', text, re.M)
+    modified = modified_match.group(1) if modified_match else published
     body = text.split('\n---\n', 1)[1].strip()
     chunks = re.split(r'^## ', body, flags=re.M)
     intro = chunks[0].strip()
@@ -249,6 +253,7 @@ def parse_guide(text):
         'faq': faq,
         'note': note,
         'published': published,
+        'modified': modified,
         'urls': urls,
     }
 
@@ -296,7 +301,7 @@ def text_chunks(guide):
     return [re.sub(r'\s+', '', chunk) for chunk in chunks if chunk.strip()]
 
 
-def render_guide(c, guide, guides_label):
+def render_guide(c, guide, guides_label, byline_html=''):
     anchors = [(section['id'], section['title']) for section in guide.sections]
     crumbs = (
         f'<a href="{c.href()}">首頁</a> / '
@@ -310,7 +315,7 @@ def render_guide(c, guide, guides_label):
     hero = (
         '<section class="page-hero"><div class="wrap">'
         f'<div class="breadcrumbs">{crumbs}</div><span class="eyebrow">WILBUR WEI / GUIDE</span>'
-        f'<h1>{_e(guide.h1)}</h1>{paras}{nav}</div></section>'
+        f'<h1>{_e(guide.h1)}</h1>{paras}{byline_html}{nav}</div></section>'
     )
     body = ''
     for index, section in enumerate(guide.sections):

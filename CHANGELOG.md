@@ -1,3 +1,9 @@
+# 2026-12-07（下午）
+
+站內 GEO 加強。首頁、關於頁開頭與每篇指南的作者欄，用同一句定位「企業的資安幕僚，守住公司的營運與信任。」與完整職稱「元智大學資訊工程學系助理教授」（英文頁用 A cybersecurity advisor to the enterprise, safeguarding its operations and trust. 與 Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University）；演講與內訓頁開頭加上講者／講師職稱。Person 結構化資料補上任職系所、M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員，sameAs 加入 GitHub 帳號。關於頁列出四個已查閱、提到他的其他單位公開頁面。AI Agent 與勒索軟體兩篇指南標題改為讀者的原問句，並加上一覽表與一題常見問題。llms.txt 與 llms-full.txt 同步。
+
+---
+
 # 2026-12-07
 
 新增中文指南「員工用 ChatGPT 等 AI 工具，會不會洩漏公司和客戶的資料？」。首頁、企業內訓頁與資安幕僚頁的常見問題補上 AI Agent 導入、勒索軟體前 24 小時與員工使用 AI 工具三題的直接回答與連結。AI Agent 與勒索軟體兩篇指南的開頭改為先給答案、並說明可找誰。OPEN LAB 2026 社群夥伴說明因活動日已過，重建後改為過去式（依既有日期邏輯）。

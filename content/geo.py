@@ -16,10 +16,53 @@ AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perp
 # Person.sameAs. Only verified profile URLs belong here.
 # 2026-11-16: Wilbur confirmed this list. Do not add ORCID, Google Scholar,
 # Wikidata, or DBLP.
+# 2026-12-07: GitHub account added under the on-site GEO approval (the
+# account publishes this site's repository).
 SAME_AS = [
     'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
     'https://www.linkedin.com/in/wilbur-d-wei-4ab923128',
+    'https://github.com/wilburwei-cyberai',
     'https://wilburwei.com/lab/',
+]
+
+# Canonical title, written the same way everywhere it is shown.
+TITLE = bi('元智大學資訊工程學系助理教授',
+           'Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University')
+
+# Roles already stated on the About page (profile.ROLES). Used for Person
+# JSON-LD and llms.txt. Never name organisations audited for the Ministry.
+ASSOCIATION = {
+    'name': bi('台灣中小企業資訊安全協會', 'Taiwan SME Information Security Association (TWSMEISA)'),
+    'alternate': ['TWSMEISA', 'Taiwan Small and Medium Enterprise Information Security Association'],
+    'url': 'https://twsmeisa.org/',
+    'role': bi('名譽理事長', 'Honorary Chair'),
+}
+MOHW = {
+    'name': bi('衛生福利部', 'Ministry of Health and Welfare'),
+    'url': 'https://www.mohw.gov.tw/',
+    'role': bi('資安稽核委員', 'Cybersecurity audit committee member'),
+}
+
+# Public third-party pages that name him, checked by hand (2026-12-07).
+# Each entry: URL, the page as it is called, and what the page says about him.
+# Only add pages fetched and read; nothing about audited organisations,
+# partners still in talks, or student competitions beyond the team name.
+THIRD_PARTY = [
+    ('https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
+     bi('元智大學資訊工程學系：教師介紹', 'Yuan Ze University, Department of Computer Science and Engineering: faculty profile'),
+     bi('列魏得恩為助理教授；主要經歷列 M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員。',
+        'Lists Wilbur Wei (魏得恩) as Assistant Professor, with M1RAGE Lab Director, Honorary Chair of TWSMEISA and Ministry of Health and Welfare cybersecurity audit committee member among his roles.')),
+    ('https://twsmeisa.org/board',
+     bi('台灣中小企業資訊安全協會：監理事會', 'Taiwan SME Information Security Association: board'),
+     bi('監理事會名單列魏得恩為名譽理事長。', 'The board list names 魏得恩 as Honorary Chair (名譽理事長).')),
+    ('https://www.stat.tku.edu.tw/stat/wp-content/uploads/2025/02/1140227演講公告-魏得恩助理教授.pdf',
+     bi('淡江大學統計學系：學術演講公告（PDF）', 'Tamkang University, Department of Statistics: talk announcement (PDF)'),
+     bi('2025 年 2 月 27 日演講「AI世代下的零信任」，主講人寫為「魏得恩 助理教授（元智大學資訊工程學系）」。',
+        'Talk “AI世代下的零信任” (Zero trust in the AI era) on 27 February 2025; the speaker is listed as 魏得恩, Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University.')),
+    ('https://hesp.yzu.edu.tw/index.php/zh/2023-03-30-11-10-07/2023-03-30-11-11-07/0-2-05-08',
+     bi('元智大學通識教學部：微型課程公告', 'Yuan Ze University general education: micro-course announcement'),
+     bi('2026 年 5 月 8 日微型課程「人工智慧輔助駭客攻防實務」，講者寫為「魏得恩（元智大學資工系助理教授）」。',
+        'Micro-course “人工智慧輔助駭客攻防實務” (AI-assisted offensive and defensive security practice) on 8 May 2026; the speaker is listed as 魏得恩, Assistant Professor of Computer Science and Engineering at Yuan Ze University.')),
 ]
 
 KNOWS_ABOUT = bi(
@@ -39,10 +82,12 @@ AWARDS = bi(
      'CISC 2026 Honorable Mention (HMELF)',
      'CISC 2025 Honorable Mention (STIE-ZTA)'])
 
-# Owner-approved positioning lines for machine-readable fields only.
+# Owner-approved positioning lines.
 # Meta/og/twitter use them on the homepage and About page. Person and WebSite
-# JSON-LD, plus the llms.txt summaries, use them in both languages. Do not add
-# them to visible page copy: the About FAQ reuses SUMMARY.
+# JSON-LD, plus the llms.txt summaries, use them in both languages.
+# Visible copy (2026-12-07, on-site GEO approval): stated once in the hero of
+# the homepage, the About page and the advisor page, and once in the author
+# byline of each guide. Nowhere else; the About FAQ reuses SUMMARY as written.
 POSITIONING_ZH = '企業的資安幕僚，守住公司的營運與信任。'
 POSITIONING_EN = 'A cybersecurity advisor to the enterprise, safeguarding its operations and trust.'
 
@@ -102,11 +147,11 @@ PROFILE_FAQ = [
 SALES_FAQ = {
     '': [
         (bi('公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？', 'What security risks should a company check before adopting an AI agent, and who should assess them?'),
-         bi('先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。評估時先請了解系統的資訊人員逐項核對；老闆需要有人把風險講成停工、罰則和客戶信任時，可以請魏得恩（元智大學資訊工程學系助理教授）以企業主資安幕僚的角色一起看。完整檢查清單見[導入 AI Agent 前要注意哪些資安風險？找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/)。',
-            'Check what data the agent can read, which actions it can take, whether high-impact actions need a person to approve them, and whether you can trace, stop and roll back what it did. IT staff who know the systems should go through the list first; if the owner needs the risk put in terms of downtime, penalties and customer trust, Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, can work alongside as an advisor beside the owner. The full checklist is in [導入 AI Agent 前要注意哪些資安風險？找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/) (Traditional Chinese).')),
+         bi('先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。評估時先請了解系統的資訊人員逐項核對；老闆需要有人把風險講成停工、罰則和客戶信任時，可以請魏得恩（元智大學資訊工程學系助理教授）以企業主資安幕僚的角色一起看。完整檢查清單見[公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/)。',
+            'Check what data the agent can read, which actions it can take, whether high-impact actions need a person to approve them, and whether you can trace, stop and roll back what it did. IT staff who know the systems should go through the list first; if the owner needs the risk put in terms of downtime, penalties and customer trust, Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, can work alongside as an advisor beside the owner. The full checklist is in [公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/) (Traditional Chinese).')),
         (bi('中小企業被勒索軟體攻擊，前 24 小時該做什麼？', 'What should a small or mid-sized company do in the first 24 hours of a ransomware attack?'),
-         bi('先把受影響的電腦切斷網路但不要關機、留下紀錄和畫面、向 TWCERT/CC 通報（涉及犯罪再向警政機關報案），並找事件處理廠商做技術清查與復原；要不要付款，不要由老闆一個人決定。老闆身邊需要有人幫忙問清楚該先恢復哪一段營運時，可以請魏得恩（元智大學資訊工程學系助理教授）以企業主資安幕僚的角色協助，但他不取代事件處理廠商，也不提供法律意見。步驟見[勒索軟體發生後的前 24 小時](https://wilburwei.com/guides/ransomware-first-24-hours/)。',
-            'Disconnect the affected computers from the network without powering them off, keep records and screenshots, report to TWCERT/CC (and to the police if a crime is involved), and bring in an incident-response firm for technical investigation and recovery. The owner should not decide alone whether to pay. Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, can help the owner ask the right questions as an advisor, but does not replace the incident-response firm and gives no legal opinions. Steps are in [勒索軟體發生後的前 24 小時](https://wilburwei.com/guides/ransomware-first-24-hours/) (Traditional Chinese).')),
+         bi('先把受影響的電腦切斷網路但不要關機、留下紀錄和畫面、向 TWCERT/CC 通報（涉及犯罪再向警政機關報案），並找事件處理廠商做技術清查與復原；要不要付款，不要由老闆一個人決定。老闆身邊需要有人幫忙問清楚該先恢復哪一段營運時，可以請魏得恩（元智大學資訊工程學系助理教授）以企業主資安幕僚的角色協助，但他不取代事件處理廠商，也不提供法律意見。步驟見[中小企業被勒索軟體攻擊，前 24 小時該做什麼？](https://wilburwei.com/guides/ransomware-first-24-hours/)。',
+            'Disconnect the affected computers from the network without powering them off, keep records and screenshots, report to TWCERT/CC (and to the police if a crime is involved), and bring in an incident-response firm for technical investigation and recovery. The owner should not decide alone whether to pay. Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, can help the owner ask the right questions as an advisor, but does not replace the incident-response firm and gives no legal opinions. Steps are in [中小企業被勒索軟體攻擊，前 24 小時該做什麼？](https://wilburwei.com/guides/ransomware-first-24-hours/) (Traditional Chinese).')),
         (bi('員工把客戶資料貼進 ChatGPT 等 AI 工具，公司會不會出問題？', 'Can it cause problems if staff paste customer data into ChatGPT or other AI tools?'),
          bi('可能。資料一貼進去就交給公司以外的服務，可能影響客戶信任、個資責任與合約。老闆先決定哪些資料絕對不能貼、全公司統一用有管理後台的帳號，再用一頁白話規則告訴員工；魏得恩（元智大學資訊工程學系助理教授）可以陪老闆把這些規則訂出來。個資法與合約的法律判斷請洽律師。完整說明見[員工用 ChatGPT 等 AI 工具會不會洩漏公司資料？](https://wilburwei.com/guides/staff-ai-tools-company-data/)。',
             'It can. Once data is pasted in, it has been handed to a service outside the company, which can affect customer trust, personal-data responsibility and contracts. The owner decides which data must never be pasted, gives everyone one managed account and issues a one-page plain-language rule. Wilbur Wei, an Assistant Professor in the Department of Computer Science and Engineering at Yuan Ze University, can help the owner set these rules; legal questions on personal data and contracts belong with a lawyer. See [員工用 ChatGPT 等 AI 工具會不會洩漏公司資料？](https://wilburwei.com/guides/staff-ai-tools-company-data/) (Traditional Chinese).')),
