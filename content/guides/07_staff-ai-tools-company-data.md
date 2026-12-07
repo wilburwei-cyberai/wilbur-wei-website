@@ -73,7 +73,7 @@
 
 當老闆需要有人把「員工用 AI」說成客戶信任、法律責任和合約問題，幫忙排先後，或在規則上線前一起看一遍，可以請外面的資安幕僚協助。決定和責任仍在公司；個資與合約的法律判斷，請洽律師。
 
-角色說明見[企業主資安幕僚](/advisor/)。若不確定該先找誰，見[老闆不懂資安，該找誰？](/guides/who-to-call/)。導入 AI Agent 這類會自己動作的工具，另見[導入 AI Agent 前要注意哪些資安風險？找誰評估？](/guides/ai-agent-security-assessment/)。
+角色說明見[企業主資安幕僚](/advisor/)。若不確定該先找誰，見[老闆不懂資安，該找誰？](/guides/who-to-call/)。導入 AI Agent 這類會自己動作的工具，另見[公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？](/guides/ai-agent-security-assessment/)。
 
 ## 魏得恩的相關經歷
 

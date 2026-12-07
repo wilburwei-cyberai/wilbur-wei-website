@@ -20,7 +20,7 @@ from transformation import INTRO as TRANSFORMATION_INTRO, SCENARIOS, STEPS, ASKE
 from research_directions import INTRO as FUTURE_INTRO, DIRECTIONS as FUTURE_DIRECTIONS
 from research_projects import RESEARCH_PROJECTS
 from profile import FACULTY_URL, ROLES, METRICS, ACHIEVEMENT_INTRO, METRIC_CONTEXT, AWARD_DESCRIPTION
-from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ, SALES_FAQ, POSITIONING_EN, POSITIONING_ZH, with_positioning_en, with_positioning_zh
+from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ, SALES_FAQ, POSITIONING_EN, POSITIONING_ZH, with_positioning_en, with_positioning_zh, TITLE, ASSOCIATION, MOHW, THIRD_PARTY
 from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS, ADVISOR_SERVICE, GUIDE_FAQ, GUIDE_H1, GUIDE_LEAD, GUIDE_NOTE, GUIDE_SECTIONS, SOURCES
 from guide_pages import GUIDE_BY_SLUG, GUIDES, plain, render_guide, render_inline
 FAQ = {**FAQ, 'about': PROFILE_FAQ}
@@ -182,14 +182,24 @@ def faq(c,slug):
     return c.section(c.heading('QUESTIONS',title)+'<div class="faq">'+items+'</div>',id='faq')
 
 
-def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None):
+def byline(c, positioning=False, label=None):
+    """One-line author/speaker line: name, canonical title, lab role and,
+    on guides, the approved positioning line."""
+    who=f'<a href="{c.href("about")}">{c.l("魏得恩 Wilbur Wei","Wilbur Wei (魏得恩)")}</a>'
+    parts=[c.t(TITLE)+c.l('、M1RAGE Lab 主持人','; Director, M1RAGE Lab')]
+    if positioning:
+        parts.append(POSITIONING_ZH if c.lang=='zh' else POSITIONING_EN)
+    lead=label if label is not None else c.l('作者：','By ')
+    return f'<p class="identity byline">{e(lead)}{who}'+''.join(f'{c.l("｜"," · ")}{e(x)}' for x in parts)+'</p>'
+
+def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline_html=''):
     links = '<div class="anchor-nav">'+''.join(f'<a href="#{key}">{e(text)}</a>' for key,text in anchors or [])+'</div>'
     if crumbs is None:
         trail = f'<a href="{c.href()}">{c.l("首頁","Home")}</a> / {e(c.t(PAGES[c.slug]["label"]))}'
     else:
         trail = crumbs
     eye = eyebrow or f'WILBUR WEI / {c.slug.upper()}'
-    return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+paragraph(lead,'lead')+links+'</div></section>'
+    return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+paragraph(lead,'lead')+byline_html+links+'</div></section>'
 
 def profile_section(c, id='about'):
     role_cards=[]
@@ -225,7 +235,7 @@ def home(c):
     actions=c.button(c.l('邀請演講／顧問洽詢','Speaking / consulting inquiry'),'#contact')+c.button(c.l('了解服務項目','Explore services'),'#services',True)
     trust=[('10+',c.l('年產官學研資歷','years across industry, government and academia'),c.href('about')),('10+',c.l('政府與企業 AI 專案','government and enterprise AI projects'),c.href('consulting')),('7',c.l('筆論文發表紀錄｜2025–2026','publication records · 2025–2026'),c.href('research')),('R&D 100',c.l('2022 R&D 100 Awards','2022 R&D 100 Awards'),'#achievements')]
     proof='<div class="hero-trust">'+''.join(f'<a href="{href}" class="trust-item"><strong class="trust-value{ " trust-award" if value=="R&D 100" else ""}">{e(value)}</strong><span>{e(label)}</span></a>' for value,label,href in trust)+'</div>'
-    result=f'<section class="hero hero-profile" id="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜元智大學資工系助理教授・M1RAGE Lab','Wilbur Wei / Te-En Wei · Assistant Professor, Yuan Ze University · M1RAGE Lab'),'identity')+'<p class="lead">'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>{proof}</div></section>'
+    result=f'<section class="hero hero-profile" id="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜'+TITLE['zh']+'・M1RAGE Lab 主持人','Wilbur Wei (魏得恩) / Te-En Wei · '+TITLE['en']+' · Director, M1RAGE Lab'),'identity')+'<p class="lead">'+e(c.l(POSITIONING_ZH,POSITIONING_EN))+'<br>'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>{proof}</div></section>'
     result+=profile_section(c)
     owner_callout='<div class="callout"><h3>'+e(c.l('給還不熟悉資安的企業主','For business owners'))+'</h3>'+paragraph(c.l('公司如果沒有資安主管，或報告看不懂，可以先看這兩個說明。','If there is no security lead in-house, or the reports are hard to follow, start with these two pages.'))+'<div class="actions">'+c.button(c.l('企業主資安幕僚','Advisor beside the owner'),c.href('advisor'))+c.button(c.l('老闆不懂資安，該找誰？','Who to call'),c.href('guides/who-to-call'),True)+'</div></div>'
     result+=c.section(c.heading('WAYS TO WORK TOGETHER',c.l('從你的需求，開始合作。','Start with what your organisation needs.'))+service_cards(c)+owner_callout,id='services',tinted=True)
@@ -323,7 +333,7 @@ def lab(c):
     return result
 
 def speaking(c):
-    result=page_hero(c,c.l('讓受眾聽得懂，也知道如何行動。','Talks that connect understanding with action.'),c.l('為主管、產業公協會與教育機構，把 AI 應用機會、流程改善與使用風險轉成聽眾能判斷的情境。先確認受眾與活動目標，再選擇案例、深度與形式。','For leaders, industry associations and educators: explore AI opportunities, workflow improvements and risks through situations the audience can reason about. We start with the audience and the purpose of the event.'),[('talk-topics',c.l('演講方向','Topics')),('selected',c.l('代表紀錄','Selected records')),('faq',c.l('邀約問題','Questions'))])
+    result=page_hero(c,c.l('讓受眾聽得懂，也知道如何行動。','Talks that connect understanding with action.'),c.l('為主管、產業公協會與教育機構，把 AI 應用機會、流程改善與使用風險轉成聽眾能判斷的情境。先確認受眾與活動目標，再選擇案例、深度與形式。','For leaders, industry associations and educators: explore AI opportunities, workflow improvements and risks through situations the audience can reason about. We start with the audience and the purpose of the event.'),[('talk-topics',c.l('演講方向','Topics')),('selected',c.l('代表紀錄','Selected records')),('faq',c.l('邀約問題','Questions'))],byline_html=byline(c,label=c.l('講者：','Speaker: ')))
     result+=c.section(c.heading('TOPICS',c.l('可以從這些問題切入。','Questions we can explore together.'))+'<div class="grid-2">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in TOPICS)+'</div>',id='talk-topics')
     result+=c.section(c.heading('SELECTED TALKS',c.l('從製造業現場到校務決策。','From manufacturing operations to campus decisions.'),c.link('experience',c.l('所有演講與授課','All speaking & teaching')))+record_list(c,['A11','A1','A2','A3','A4','A9','A10']),id='selected',tinted=True)
     result+=c.section(c.heading('FORMAT',c.l('時長與互動，配合活動目的。','A format that fits the purpose.'))+paragraph(c.l('已有研討會短講、兩小時研習及三小時企業培訓紀錄。可以討論案例解說、問答與情境練習的配置；課程時數依活動與學習目標確認。','Past engagements include conference talks, two-hour seminars and three-hour corporate sessions. We can discuss the balance of examples, questions and scenario exercises.'))+c.button(c.l('提供活動需求','Send an event brief'),c.mail('speaking')))
@@ -332,7 +342,7 @@ def speaking(c):
     return result+faq(c,'speaking')
 
 def training(c):
-    result=page_hero(c,c.l('把安全判斷，練進團隊的工作裡。','Build security judgement into the team’s work.'),c.l('從管理者、一般同仁到技術團隊，依工作情境安排課綱與練習。先了解現有工具與學習目標，再討論時數、環境與交付方式。','For managers, general staff and technical teams. We shape the curriculum around work scenarios, existing tools and learning goals before deciding on duration and exercises.'),[('audiences',c.l('分眾課程','Audiences')),('courses',c.l('歷年課程','Course records')),('methods',c.l('教材方法','Courseware'))])
+    result=page_hero(c,c.l('把安全判斷，練進團隊的工作裡。','Build security judgement into the team’s work.'),c.l('從管理者、一般同仁到技術團隊，依工作情境安排課綱與練習。先了解現有工具與學習目標，再討論時數、環境與交付方式。','For managers, general staff and technical teams. We shape the curriculum around work scenarios, existing tools and learning goals before deciding on duration and exercises.'),[('audiences',c.l('分眾課程','Audiences')),('courses',c.l('歷年課程','Course records')),('methods',c.l('教材方法','Courseware'))],byline_html=byline(c,label=c.l('講師：','Instructor: ')))
     audiences=[(bi('主管與管理團隊','Leaders and managers'),bi('AI 應用情境排序、流程效益評估、導入風險與治理決策。','AI use-case priorities, workflow value, adoption risks and governance decisions.')),(bi('一般同仁與跨部門團隊','General staff and cross-functional teams'),bi('文件整理、企業知識查詢與 AI 工作流，搭配資料判斷、查核與安全使用。','Document workflows, internal knowledge queries and AI-assisted work, with data handling, verification and safe use.')),(bi('資安、IT 與研發團隊','Security, IT and engineering teams'),bi('AI 工具串接與試點評估、LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦，依先備能力安排實作。','AI tool integration and pilot evaluation, LLM threat modelling, AI-assisted SOC work, penetration testing and deception labs matched to prerequisites.'))]
     result+=c.section(c.heading('AUDIENCES',c.l('先確認誰要學，再決定怎麼教。','Start with who is learning.'))+'<div class="grid-3">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in audiences)+'</div>',id='audiences')
     result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄。每筆保留進行狀態，方便參考主題與內容深度。','Past courses at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+training_record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
@@ -419,12 +429,17 @@ def research(c):
     result+=c.section(paragraph(c.l('學術書目保留各版本的題名與作者順序。七筆發表紀錄包含 APT 情資研究的會議與期刊版本，兩者屬於同一研究脈絡，並非七項互不相關的研究。若需討論研究合作或取得進一步書目資訊，歡迎透過學術信箱聯絡。','Titles and author order follow each publication version. The seven records include the conference and journal versions of the APT intelligence study; these are related publications, not seven independent studies. For research collaboration or further bibliographic details, please use the academic email.'))+f'<a href="mailto:{ACADEMIC}">{ACADEMIC}</a>',tinted=True)
     return result
 
+def third_party_html(c):
+    items=''.join(f'<li><a href="{e(url,quote=True)}" rel="noopener" target="_blank">{e(c.t(name))}</a>{c.l("：",": ")}{e(c.t(says))}</li>' for url,name,says in THIRD_PARTY)
+    head=c.l('其他單位公開頁面怎麼寫（2026 年 12 月 7 日查閱）','How other organisations’ public pages describe him (checked 7 December 2026)')
+    return f'<h3 id="third-party">{e(head)}</h3><ul class="source-list">{items}</ul>'
+
 def about(c):
-    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l('元智大學資訊工程學系助理教授｜AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。','Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University. AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'))
+    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'))
     result+=profile_section(c,id='perspective')
     result+=achievements_section(c)
     result+=c.section(c.heading('ADVISORY BACKGROUND',c.l('顧問與合作經歷','Advisory and collaboration background'))+paragraph(c.l('顧問與合作經歷包含長茂科技（EverMore Tech.）、中華資安國際（CHT Security）及亞洲開發銀行（Asian Development Bank, ADB）。各項合作的範圍與角色依個別經歷而定；研究合作與演講紀錄另列於相關頁面。','Advisory and collaboration experience includes EverMore Tech., CHT Security and the Asian Development Bank (ADB). Roles and scope vary by engagement; research collaborations and speaking records are listed separately.'))+'<div class="actions">'+c.button(c.l('查看演講與授課','Speaking & teaching records'),c.href('experience'))+c.button(c.l('閱讀研究成果','Research publications'),c.href('research'),True)+'</div>')
-    result+=c.section(c.heading('BACKGROUND & SOURCES',c.l('進一步認識我的工作','Further reading'))+'<ul class="source-list">'+f'<li><a href="{CV}" rel="noopener" target="_blank">{c.l("演講與專業簡歷（Google Drive PDF）","Speaker and professional CV (Google Drive PDF)")}</a></li><li><a href="{NEWS}">{c.l("元智大學：與竣盟科技推動欺敵誘捕產學合作","Yuan Ze University: deception research collaboration with Billows Tech.")}</a></li><li><a href="{FACULTY_URL}">{c.l("元智大學資工系：魏得恩教師介紹","Yuan Ze University: Wilbur Wei faculty profile")}</a></li></ul>'+paragraph(c.l('歷年研發成果另包含 2022 R&D 100 Awards 獲獎經歷；近期共同研究論文獎詳見研究頁。','Earlier R&D experience includes a 2022 R&D 100 Awards recognition. Recent co-authored paper awards are listed on the research page.'),'notice'),tinted=True)
+    result+=c.section(c.heading('BACKGROUND & SOURCES',c.l('進一步認識我的工作','Further reading'))+'<ul class="source-list">'+f'<li><a href="{CV}" rel="noopener" target="_blank">{c.l("演講與專業簡歷（Google Drive PDF）","Speaker and professional CV (Google Drive PDF)")}</a></li><li><a href="{NEWS}">{c.l("元智大學：與竣盟科技推動欺敵誘捕產學合作","Yuan Ze University: deception research collaboration with Billows Tech.")}</a></li><li><a href="{FACULTY_URL}">{c.l("元智大學資工系：魏得恩教師介紹","Yuan Ze University: Wilbur Wei faculty profile")}</a></li></ul>'+third_party_html(c)+paragraph(c.l('歷年研發成果另包含 2022 R&D 100 Awards 獲獎經歷；近期共同研究論文獎詳見研究頁。','Earlier R&D experience includes a 2022 R&D 100 Awards recognition. Recent co-authored paper awards are listed on the research page.'),'notice'),tinted=True)
     result+=faq(c,'about')
     return result+lab_feature(c)
 
@@ -536,10 +551,10 @@ def who_to_call(c):
     crumbs=f'<a href="{c.href()}">{c.l("首頁","Home")}</a> / <a href="{c.href("guides")}">{e(c.t(PAGES["guides"]["label"]))}</a> / {e(c.t(PAGES[c.slug]["label"]))}'
     anchors=[('everyday',c.l('平常','Ordinary days')),('incident',c.l('出事','An incident')),('compliance',c.l('合規','Compliance')),('outside',c.l('找幕僚','An advisor')),('faq',c.l('常見問題','Questions'))]
     note=c.section(paragraph(c.t(GUIDE_NOTE),'status-note'),id='updated')
-    return page_hero(c,c.t(GUIDE_H1),c.t(GUIDE_LEAD),anchors,crumbs=crumbs,eyebrow='WILBUR WEI / GUIDE')+owner_blocks(c,GUIDE_SECTIONS)+note+faq(c,'guides/who-to-call')
+    return page_hero(c,c.t(GUIDE_H1),c.t(GUIDE_LEAD),anchors,crumbs=crumbs,eyebrow='WILBUR WEI / GUIDE',byline_html=byline(c,positioning=True))+owner_blocks(c,GUIDE_SECTIONS)+note+faq(c,'guides/who-to-call')
 
 def guide_article(c):
-    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']))
+    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']), byline(c, positioning=True))
 
 RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call}
 for _guide in GUIDES:
@@ -567,9 +582,22 @@ def schema(c):
     lang='zh-Hant' if c.lang=='zh' else 'en'
     lab_id=c.base+'lab/#organization'
     yzu={'@type':'CollegeOrUniversity','@id':'https://www.yzu.edu.tw/#organization','name':c.l('元智大學','Yuan Ze University'),'url':'https://www.yzu.edu.tw/'}
-    dept={'@type':'Organization','name':c.t(LAB_AFFILIATION),'url':'https://www.cse.yzu.edu.tw/','parentOrganization':yzu}
+    dept={'@type':'Organization','@id':'https://www.cse.yzu.edu.tw/#organization','name':c.t(LAB_AFFILIATION),'url':'https://www.cse.yzu.edu.tw/','parentOrganization':yzu}
     person_description=with_positioning_zh(c.t(SUMMARY)) if c.lang=='zh' else with_positioning_en(c.t(SUMMARY))
-    graph=[{'@type':'Person','@id':pid,'name':'魏得恩' if c.lang=='zh' else 'Wilbur Wei','alternateName':['Wilbur Wei','Te-En Wei','魏得恩'],'url':c.url('about'),'description':person_description,'jobTitle':c.l('元智大學資訊工程學系助理教授；AI 資安講師與顧問','Assistant Professor; AI security speaker and consultant'),'worksFor':yzu,'affiliation':[dept,{'@type':'Organization','@id':lab_id,'name':LAB_NAME,'alternateName':LAB_ZH,'url':c.url('lab')}],'knowsAbout':c.t(KNOWS_ABOUT),'award':c.t(AWARDS),'email':EMAIL,'sameAs':SAME_AS},
+    association={'@type':'Organization','@id':ASSOCIATION['url']+'#organization','name':c.t(ASSOCIATION['name']),'alternateName':ASSOCIATION['alternate'],'url':ASSOCIATION['url']}
+    mohw={'@type':'GovernmentOrganization','@id':MOHW['url']+'#organization','name':c.t(MOHW['name']),'url':MOHW['url']}
+    person={'@type':'Person','@id':pid,'name':'魏得恩' if c.lang=='zh' else 'Wilbur Wei','alternateName':['Wilbur Wei','Te-En Wei','魏得恩'],'url':c.url('about'),'description':person_description,
+            'jobTitle':c.t(TITLE),
+            'hasOccupation':[{'@type':'Occupation','name':c.l('助理教授','Assistant Professor')},{'@type':'Occupation','name':c.l('AI 資安講師與顧問','AI security speaker and consultant')}],
+            'worksFor':dept,
+            'affiliation':[{'@type':'OrganizationRole','roleName':c.l('主持人','Director'),'affiliation':{'@type':'Organization','@id':lab_id,'name':LAB_NAME,'alternateName':LAB_ZH,'url':c.url('lab')}},
+                           {'@type':'OrganizationRole','roleName':c.t(ASSOCIATION['role']),'affiliation':association}],
+            'memberOf':[{'@type':'OrganizationRole','roleName':c.t(ASSOCIATION['role']),'memberOf':association},
+                        {'@type':'OrganizationRole','roleName':c.t(MOHW['role']),'memberOf':mohw}],
+            'knowsAbout':c.t(KNOWS_ABOUT),'award':c.t(AWARDS),'email':EMAIL,'sameAs':SAME_AS}
+    if c.slug=='about':
+        person['subjectOf']=[{'@type':'WebPage','url':url,'name':c.t(name),'description':c.t(says)} for url,name,says in THIRD_PARTY]
+    graph=[person,
     {'@type':'WebSite','@id':c.base+'#website','url':c.base,'name':'Wilbur Wei · AI Security','alternateName':['魏得恩 Wilbur Wei','Wilbur Wei · 魏得恩'],'description':c.t(PAGES['']['description']),'inLanguage':['zh-Hant','en'],'publisher':{'@id':pid}},
     {'@type':'ProfilePage' if c.slug=='about' else 'WebPage','@id':c.url()+'#webpage','url':c.url(),'name':c.t(PAGES[c.slug]['title']),'description':c.t(PAGES[c.slug]['description']),'inLanguage':lang,'isPartOf':{'@id':c.base+'#website'},'about':{'@id':pid}}]
     if c.slug == 'about':
@@ -623,10 +651,12 @@ def schema(c):
     if c.slug.startswith('guides/'):
         if c.slug=='guides/who-to-call':
             headline, published = c.t(GUIDE_H1), '2026-11-15'
+            modified = published
         else:
             headline, published = GUIDE_BY_SLUG[c.slug].h1, GUIDE_BY_SLUG[c.slug].published
+            modified = GUIDE_BY_SLUG[c.slug].modified
         article_id=c.url()+'#article'
-        graph.append({'@type':'Article','@id':article_id,'headline':headline,'description':c.t(PAGES[c.slug]['description']),'inLanguage':lang,'url':c.url(),'mainEntityOfPage':{'@id':c.url()+'#webpage'},'author':{'@id':pid},'publisher':{'@id':pid},'datePublished':published,'dateModified':published})
+        graph.append({'@type':'Article','@id':article_id,'headline':headline,'description':c.t(PAGES[c.slug]['description']),'inLanguage':lang,'url':c.url(),'mainEntityOfPage':{'@id':c.url()+'#webpage'},'author':{'@id':pid},'publisher':{'@id':pid},'datePublished':published,'dateModified':modified})
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':article_id}
     if c.slug=='research':
         for p in PAPERS:
@@ -732,6 +762,10 @@ def llms_txt(base):
          '- 中文名：魏得恩；英文名：Wilbur Wei；學術署名：Te-En Wei',
          '- 職稱：元智大學資訊工程學系助理教授；M1RAGE Lab（'+LAB_ZH+'）主持；AI 資安講師與顧問',
          '- Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, M1RAGE Lab; AI security speaker and consultant',
+         '- 定位：'+POSITIONING_ZH+' / Positioning: '+POSITIONING_EN,
+         '- 其他角色：'+ASSOCIATION['name']['zh']+ASSOCIATION['role']['zh']+'；'+MOHW['name']['zh']+MOHW['role']['zh']+' / Other roles: '+ASSOCIATION['role']['en']+', '+ASSOCIATION['name']['en']+'; '+MOHW['role']['en']+', '+MOHW['name']['en'],
+         '- 個人頁面 / Profiles: '+', '.join(SAME_AS),
+         '- 其他單位公開頁面 / Third-party pages: '+'; '.join(f"{n['zh']} {u}" for u,n,_ in THIRD_PARTY),
          '- 專長 / Expertise: '+'、'.join(KNOWS_ABOUT['zh'])+' / '+', '.join(KNOWS_ABOUT['en']),
          '- 獎項 / Awards: '+'; '.join(AWARDS['en']),
          *[f'- M1RAGE Lab 學生競賽 / Student competition: {a["statement"]["zh"]} / {a["statement"]["en"]} ({base}lab/#{a["id"]})' for a in STUDENT_ACHIEVEMENTS],
@@ -759,7 +793,8 @@ def llms_full_txt(base):
     out=['# 魏得恩 Wilbur Wei — full profile / 完整資料','',f'Source: {base}  ·  llms.txt: {base}llms.txt','']
     for lang in ['zh','en']:
         c=Page('',lang,base)
-        out+=['## '+c.l('中文','English'),'','### '+c.l('簡介','Summary'),'',c.t(SUMMARY),'']
+        out+=['## '+c.l('中文','English'),'','### '+c.l('簡介','Summary'),'',c.l(POSITIONING_ZH,POSITIONING_EN),'',c.t(SUMMARY),'']
+        out+=['### '+c.l('其他單位公開頁面','Third-party pages'),'']+[f'- {c.t(n)}（{u}）：{c.t(w)}' if lang=='zh' else f'- {c.t(n)} ({u}): {c.t(w)}' for u,n,w in THIRD_PARTY]+['']
         out+=['### '+c.l('角色','Roles'),'']+[f'- {c.t(t)}：{c.t(d)}' if lang=='zh' else f'- {c.t(t)}: {c.t(d)}' for _,t,d in ROLES]+['']
         out+=['### '+c.l('服務','Services'),'']+[f'- {c.t(t)}（{c.url(s)}）：{c.t(d)}' if lang=='zh' else f'- {c.t(t)} ({c.url(s)}): {c.t(d)}' for s,t,_,d in SERVICES]+['']
         out+=['### '+c.l('演講與課程主題','Talk and training topics'),'']+[f'- {c.t(t)}：{c.t(d)}' if lang=='zh' else f'- {c.t(t)}: {c.t(d)}' for t,d in TOPICS]+['']

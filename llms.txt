@@ -6,6 +6,10 @@
 - 中文名：魏得恩；英文名：Wilbur Wei；學術署名：Te-En Wei
 - 職稱：元智大學資訊工程學系助理教授；M1RAGE Lab（代理人紅隊攻防實境實驗室）主持；AI 資安講師與顧問
 - Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, M1RAGE Lab; AI security speaker and consultant
+- 定位：企業的資安幕僚，守住公司的營運與信任。 / Positioning: A cybersecurity advisor to the enterprise, safeguarding its operations and trust.
+- 其他角色：台灣中小企業資訊安全協會名譽理事長；衛生福利部資安稽核委員 / Other roles: Honorary Chair, Taiwan SME Information Security Association (TWSMEISA); Cybersecurity audit committee member, Ministry of Health and Welfare
+- 個人頁面 / Profiles: https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei, https://www.linkedin.com/in/wilbur-d-wei-4ab923128, https://github.com/wilburwei-cyberai, https://wilburwei.com/lab/
+- 其他單位公開頁面 / Third-party pages: 元智大學資訊工程學系：教師介紹 https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei; 台灣中小企業資訊安全協會：監理事會 https://twsmeisa.org/board; 淡江大學統計學系：學術演講公告（PDF） https://www.stat.tku.edu.tw/stat/wp-content/uploads/2025/02/1140227演講公告-魏得恩助理教授.pdf; 元智大學通識教學部：微型課程公告 https://hesp.yzu.edu.tw/index.php/zh/2023-03-30-11-10-07/2023-03-30-11-11-07/0-2-05-08
 - 專長 / Expertise: AI Agent 資安、生成式 AI 資安、LLM 威脅建模、零信任架構、Active Directory 資安、AI 輔助資安防禦、資安治理與 ISO 27001、AI 賦能轉型、企業流程優化 / AI Agent Security, Generative AI Security, LLM Threat Modeling, Zero Trust Architecture, Active Directory Security, AI for Cybersecurity, Security Governance and ISO 27001, AI-enabled Business Transformation, Business Workflow Improvement
 - 獎項 / Awards: 2022 R&D 100 Awards; CISC 2026 Best Paper Award (AHAF); CISC 2026 Honorable Mention (HMELF); CISC 2025 Honorable Mention (STIE-ZTA)
 - M1RAGE Lab 學生競賽 / Student competition: 元智大學資訊工程學系 M1RAGE Lab（主持人：助理教授魏得恩 Wilbur Wei）的學生隊伍 Nullptrtracefishdeleted，於 2026 年第21屆資安技能金盾獎獲得大專校院組第三名。 / Nullptrtracefishdeleted, a student team from M1RAGE Lab in the Department of Computer Science and Engineering at Yuan Ze University (Director: Assistant Professor Wilbur Wei), won third place in the university and college division (大專校院組) of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026. (https://wilburwei.com/lab/#goldenshield-2026)
@@ -13,20 +17,20 @@
 
 ## 中文頁面
 
-- [首頁](https://wilburwei.com/): 企業的資安幕僚，守住公司的營運與信任。魏得恩 Wilbur Wei，元智大學資工系助理教授、AI 資安講師與顧問。提供 AI Agent 安全、零信任與資安治理的演講、企業內訓及顧問合作，並延伸至 AI 賦能轉型與企業流程優化。
-- [關於](https://wilburwei.com/about/): 企業的資安幕僚，守住公司的營運與信任。認識魏得恩 Wilbur Wei：元智大學資工系助理教授，學術署名 Te-En Wei。連結學術、政府稽核與企業實務，提供 AI 資安演講、內訓與顧問，並延伸至 AI 賦能轉型。
+- [首頁](https://wilburwei.com/): 企業的資安幕僚，守住公司的營運與信任。魏得恩 Wilbur Wei，元智大學資訊工程學系助理教授、AI 資安講師與顧問。提供 AI Agent 安全、零信任與資安治理的演講、企業內訓及顧問合作，並延伸至 AI 賦能轉型與企業流程優化。
+- [關於](https://wilburwei.com/about/): 企業的資安幕僚，守住公司的營運與信任。認識魏得恩 Wilbur Wei：元智大學資訊工程學系助理教授，學術署名 Te-En Wei。連結學術、政府稽核與企業實務，提供 AI 資安演講、內訓與顧問，並延伸至 AI 賦能轉型。
 - [演講](https://wilburwei.com/speaking/): 為企業、產業公協會與教育機構安排 AI 資安演講，主題包含 AI 工具安全使用、AI Agent 攻防、零信任，並提供 AI 賦能轉型與流程優化方向。查看魏得恩 Wilbur Wei 的代表演講紀錄。
-- [企業內訓](https://wilburwei.com/training/): 從 AI 安全使用、LLM 威脅建模與 SOC 實作，到企業 AI 工作流與流程改善。元智大學資工系助理教授魏得恩 Wilbur Wei 依主管、一般同仁與技術團隊設計資安及 AI 應用內訓。
+- [企業內訓](https://wilburwei.com/training/): 從 AI 安全使用、LLM 威脅建模與 SOC 實作，到企業 AI 工作流與流程改善。元智大學資訊工程學系助理教授魏得恩 Wilbur Wei 依主管、一般同仁與技術團隊設計資安及 AI 應用內訓。
 - [顧問](https://wilburwei.com/consulting/): 魏得恩 Wilbur Wei 提供 AI Agent 安全、零信任、AD 風險與資安治理顧問，並協助企業盤點 AI 導入與流程改善需求，討論評估範圍及可執行的優先順序。
 - [資安幕僚](https://wilburwei.com/advisor/): 企業主資安幕僚站在老闆身邊，把資安風險翻成停工、罰則、商譽與客戶信任的語言，幫忙排優先順序。說明適合誰、做什麼、不做什麼。
 - [指南](https://wilburwei.com/guides/): 給企業主的資安指南。用老闆聽得懂的方式，說明平常、出事與合規分別該找誰，並連到企業主資安幕僚說明與官方來源。
 - [老闆不懂資安，該找誰？](https://wilburwei.com/guides/who-to-call/): 老闆不懂資安時該找誰：平常找能把風險講成生意的幕僚，出事向 TWCERT/CC 通報並向警政報案，合規對照金管會令、SEMI E187 與個資法。
 - [資安顧問怎麼選？要看哪些條件？](https://wilburwei.com/guides/how-to-choose-advisor/): 選資安顧問時，先看他能不能把風險講成停工、罰則、商譽和客戶信任，以及建議是為了幫你決定，還是為了賣某一套產品。
 - [企業主資安幕僚，和公司裡的資訊安全長、資安專責人員有什麼不同？](https://wilburwei.com/guides/advisor-vs-internal-roles/): 資訊安全長和資安專責人員是公司內部的正式職務；企業主資安幕僚站在老闆身邊幫忙看懂與排先後，不能代替法規要求公司自己設置的人。
-- [公司中了勒索軟體，老闆前 24 小時要做哪些決定？](https://wilburwei.com/guides/ransomware-first-24-hours/): 中了勒索軟體，先隔離網路、不要關機、留下紀錄，並向 TWCERT/CC 通報；技術工作交給事件處理廠商。要不要付款，不要由老闆一個人在當下決定。
+- [中小企業被勒索軟體攻擊，前 24 小時該做什麼？](https://wilburwei.com/guides/ransomware-first-24-hours/): 中了勒索軟體，先隔離網路、不要關機、留下紀錄，並向 TWCERT/CC 通報；技術工作交給事件處理廠商。要不要付款，不要由老闆一個人在當下決定。
 - [上市櫃公司的資安規定是什麼？我們公司適用哪一款？](https://wilburwei.com/guides/listed-company-cybersecurity-rules/): 上市櫃資安規定不是只有「要不要設資訊安全長」。人力配置看金管會令的分款條件；重大訊息與年報另有證交所、櫃買中心與金管會的規定。
 - [SEMI E187 是什麼？供應鏈老闆要先懂的幾件事](https://wilburwei.com/guides/semi-e187/): SEMI E187 是晶圓廠設備的資安基準，不是政府法令。若客戶把它寫進訂單，老闆要先弄清自己的設備在不在適用範圍，以及要拿出哪些證據。
-- [導入 AI Agent 前要注意哪些資安風險？找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/): 導入 AI Agent 前，先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。
+- [公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/): 導入 AI Agent 前，先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。
 - [員工用 ChatGPT 等 AI 工具，會不會洩漏公司和客戶的資料？](https://wilburwei.com/guides/staff-ai-tools-company-data/): 員工把客戶資料貼進 ChatGPT 等 AI 工具，風險在資料去了哪裡、誰管得到、能不能收回。說明免費版與公司版、私人帳號、AI 產出文件，以及老闆這週可先做的事。
 - [AI 賦能轉型](https://wilburwei.com/transformation/): 從流程盤點、AI 工具導入到試點與團隊培訓。魏得恩 Wilbur Wei 協助企業以 AI 優化文件、知識查詢與作業管理，結合資安設計及成效量測，並提供亞旭合作與相關演講經驗。
 - [歷年紀錄](https://wilburwei.com/experience/): 魏得恩 Wilbur Wei 的 2024–2026 演講、授課與教材紀錄，包含 SEMICON Taiwan 2025、臺大電信所、國防大學、觀音與中壢產業園區、自強基金會，以及竣盟科技課程。

@@ -68,7 +68,7 @@
 
 ## 出事時：重大訊息與年報
 
-事件當下的技術步驟（隔離、不關機、向 TWCERT/CC 通報）見[勒索軟體發生後的前 24 小時](/guides/ransomware-first-24-hours/)與[該找誰](/guides/who-to-call/)。上市櫃另外要面對市場揭露。
+事件當下的技術步驟（隔離、不關機、向 TWCERT/CC 通報）見[中小企業被勒索軟體攻擊，前 24 小時該做什麼？](/guides/ransomware-first-24-hours/)與[該找誰](/guides/who-to-call/)。上市櫃另外要面對市場揭露。
 
 **上市公司**（證交所處理程序，民國 115 年 9 月 30 日修正）：
 

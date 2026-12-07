@@ -18,6 +18,7 @@ EXPECTED=26+len(ZH_ONLY)
 SAME_AS=[
     'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
     'https://www.linkedin.com/in/wilbur-d-wei-4ab923128',
+    'https://github.com/wilburwei-cyberai',
     'https://wilburwei.com/lab/',
 ]
 
@@ -182,7 +183,8 @@ for p,d in docs.items():
     if p.parent.name=='experience': assert not [n for n in graph if n['@type']=='Event' or 'startDate' in n]
 # Approved positioning lines. Meta/og/twitter carry them only on the homepage and
 # About page. Person and WebSite JSON-LD, and both llms.txt summaries, carry the
-# line for that language. Visible body copy stays free of both lines.
+# line for that language. Visible copy states it exactly once on the homepage,
+# About and advisor heroes and in each guide's author byline; nowhere else.
 POSITIONING_ZH='企業的資安幕僚，守住公司的營運與信任。'
 POSITIONING_EN='A cybersecurity advisor to the enterprise, safeguarding its operations and trust.'
 def _slug(path):
@@ -197,11 +199,12 @@ for p,d in docs.items():
     assert f'name="twitter:description" content="{d.description[0]}"' in text,p
     body=text.split('<body',1)[1]
     slug=_slug(p)
-    # The advisor page states the positioning line once, in the hero. Every
-    # other page keeps it out of visible copy.
-    if slug in ('advisor', 'en/advisor'):
-        expected = POSITIONING_ZH if slug=='advisor' else POSITIONING_EN
-        other_line = POSITIONING_EN if slug=='advisor' else POSITIONING_ZH
+    # Pages that state the positioning line once in visible copy.
+    zh_once={'', 'about', 'advisor', 'guides/who-to-call', *[g.slug for g in GUIDES]}
+    en_once={'en', 'en/about', 'en/advisor', 'en/guides/who-to-call'}
+    if slug in zh_once or slug in en_once:
+        expected = POSITIONING_ZH if slug in zh_once else POSITIONING_EN
+        other_line = POSITIONING_EN if slug in zh_once else POSITIONING_ZH
         assert body.count(expected)==1,(p, body.count(expected))
         assert other_line not in body,p
     else:
@@ -240,7 +243,36 @@ assert all(POSITIONING_ZH in ln for ln in zh_bullets[:2]) and all(POSITIONING_ZH
 assert all(POSITIONING_EN in ln for ln in en_bullets[:2]) and all(POSITIONING_EN not in ln for ln in en_bullets[2:])
 assert POSITIONING_ZH not in en_llms and POSITIONING_EN not in '\n'.join(zh_bullets)
 full=(ROOT/'llms-full.txt').read_text()
-assert POSITIONING_ZH not in full and POSITIONING_EN not in full
+assert full.count(POSITIONING_ZH)==1 and full.count(POSITIONING_EN)==1
+assert '- 定位：'+POSITIONING_ZH+' / Positioning: '+POSITIONING_EN in llms
+# Canonical title, roles and third-party pages (2026-12-07).
+from geo import TITLE, ASSOCIATION, MOHW, THIRD_PARTY
+for _p,_d in docs.items():
+    _person=next(n for n in _d.ld[0]['@graph'] if n['@type']=='Person')
+    _zh=_d.lang=='zh-Hant'
+    assert _person['jobTitle']==TITLE['zh' if _zh else 'en'],_p
+    assert _person['worksFor']['url']=='https://www.cse.yzu.edu.tw/' and _person['worksFor']['parentOrganization']['url']=='https://www.yzu.edu.tw/',_p
+    _roles={r['roleName']:(r.get('affiliation') or r.get('memberOf')) for r in _person['affiliation']+_person['memberOf']}
+    assert _roles[ASSOCIATION['role']['zh' if _zh else 'en']]['url']=='https://twsmeisa.org/',_p
+    assert _roles[MOHW['role']['zh' if _zh else 'en']]['url']=='https://www.mohw.gov.tw/',_p
+    assert _roles['主持人' if _zh else 'Director']['url'].endswith('/lab/'),_p
+    assert not any(x in json.dumps(_person) for x in ['orcid','scholar.google','wikidata','dblp']),_p
+for _slug in ['', 'about', 'speaking', 'training', 'guides/who-to-call', *[g.slug for g in GUIDES]]:
+    _t=(ROOT/(_slug+'/index.html' if _slug else 'index.html')).read_text().split('<body',1)[1]
+    assert TITLE['zh'] in _t,_slug
+for _slug in ['en', 'en/about', 'en/speaking', 'en/training', 'en/guides/who-to-call']:
+    _t=(ROOT/_slug/'index.html').read_text().split('<body',1)[1]
+    assert html_escape(TITLE['en'],quote=False) in _t,_slug
+for _slug in ['guides/who-to-call', 'en/guides/who-to-call', *[g.slug for g in GUIDES]]:
+    assert 'class="identity byline"' in (ROOT/_slug/'index.html').read_text(),_slug
+for _lang in ['', 'en/']:
+    _about=docs[ROOT/(_lang+'about/index.html')]
+    _person=next(n for n in _about.ld[0]['@graph'] if n['@type']=='Person')
+    assert [w['url'] for w in _person['subjectOf']]==[u for u,_,_ in THIRD_PARTY],_lang
+    for _u,_,_ in THIRD_PARTY:
+        assert _u in _about.links,(_lang,_u)
+for _u,_,_ in THIRD_PARTY:
+    assert _u in llms and _u in full,_u
 # B3 (MasterTalks) stays only where it already appears; not in llms files or Course JSON-LD.
 assert 'MasterTalks' not in (ROOT/'llms.txt').read_text()+(ROOT/'llms-full.txt').read_text()
 for lang in ['', 'en/']:
