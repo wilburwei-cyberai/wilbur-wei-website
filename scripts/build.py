@@ -173,7 +173,9 @@ def faq(c,slug):
     items = ''.join(f'<details><summary>{e(c.t(q))}</summary><p>{render_inline(c, c.t(a))}</p></details>' for q,a in FAQ[slug])
     if slug=='about':
         title = c.l('常見問題：認識魏得恩','Frequently asked questions about Wilbur Wei')
-    elif slug=='' or slug in ('advisor','guides/who-to-call'):
+    elif slug=='':
+        title = c.l('常見問題：老闆最常問的事','Frequently asked questions: what owners ask most')
+    elif slug in ('advisor','guides/who-to-call'):
         title = c.l('常見問題','Frequently asked questions')
     else:
         title = c.l('合作前，你可能想知道','Before we work together')

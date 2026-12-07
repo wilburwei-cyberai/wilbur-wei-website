@@ -274,7 +274,7 @@ for lang in ['', 'en/']:
     assert service['provider']['@id'].endswith('#person'),lang
     assert service['description'] and service['description'] in (ROOT/(lang+'advisor/index.html')).read_text()
     faq=next(n for n in graph if n['@type']=='FAQPage')
-    assert len(faq['mainEntity'])==6,lang
+    assert len(faq['mainEntity'])==8,lang
     guide=docs[ROOT/(lang+'guides/who-to-call/index.html')]
     ggraph=guide.ld[0]['@graph']
     article=next(n for n in ggraph if n['@type']=='Article')

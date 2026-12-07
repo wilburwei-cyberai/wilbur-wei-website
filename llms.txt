@@ -27,10 +27,11 @@
 - [上市櫃公司的資安規定是什麼？我們公司適用哪一款？](https://wilburwei.com/guides/listed-company-cybersecurity-rules/): 上市櫃資安規定不是只有「要不要設資訊安全長」。人力配置看金管會令的分款條件；重大訊息與年報另有證交所、櫃買中心與金管會的規定。
 - [SEMI E187 是什麼？供應鏈老闆要先懂的幾件事](https://wilburwei.com/guides/semi-e187/): SEMI E187 是晶圓廠設備的資安基準，不是政府法令。若客戶把它寫進訂單，老闆要先弄清自己的設備在不在適用範圍，以及要拿出哪些證據。
 - [導入 AI Agent 前要注意哪些資安風險？找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/): 導入 AI Agent 前，先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。
+- [員工用 ChatGPT 等 AI 工具，會不會洩漏公司和客戶的資料？](https://wilburwei.com/guides/staff-ai-tools-company-data/): 員工把客戶資料貼進 ChatGPT 等 AI 工具，風險在資料去了哪裡、誰管得到、能不能收回。說明免費版與公司版、私人帳號、AI 產出文件，以及老闆這週可先做的事。
 - [AI 賦能轉型](https://wilburwei.com/transformation/): 從流程盤點、AI 工具導入到試點與團隊培訓。魏得恩 Wilbur Wei 協助企業以 AI 優化文件、知識查詢與作業管理，結合資安設計及成效量測，並提供亞旭合作與相關演講經驗。
 - [歷年紀錄](https://wilburwei.com/experience/): 魏得恩 Wilbur Wei 的 2024–2026 演講、授課與教材紀錄，包含 SEMICON Taiwan 2025、臺大電信所、國防大學、觀音與中壢產業園區、自強基金會，以及竣盟科技課程。
 - [研究](https://wilburwei.com/research/): 魏得恩 Te-En Wei（Wilbur Wei）的研究計畫與成果：FY115 國科會 LLM 驅動紅隊代理平台計畫、七筆論文發表紀錄與三項論文獎，以及通訊與硬體資安的未來研究規劃。
-- [M1RAGE Lab](https://wilburwei.com/lab/): 元智大學資工系 M1RAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI Agent、紅隊攻防與零信任，規劃拓展至無人機、機器人通訊資安與 PUF 應用。 元智資工 M1RAGE Lab 為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。https://openlab.aiposthub.com/
+- [M1RAGE Lab](https://wilburwei.com/lab/): 元智大學資工系 M1RAGE Lab 代理人紅隊攻防實境實驗室，由魏得恩 Wilbur Wei 主持。既有研究涵蓋 AI Agent、紅隊攻防與零信任，規劃拓展至無人機、機器人通訊資安與 PUF 應用。 元智資工 M1RAGE Lab 曾為「AI郵報年會 OPEN LAB 2026」社群夥伴（Community Partner）。12/5（六）13:30–19:40，台北瓶蓋工廠 F 棟（南港）。https://openlab.aiposthub.com/
 - [教學方法](https://wilburwei.com/teaching/): 魏得恩 Wilbur Wei 的教材設計方法：查核來源、從學員環境實跑、以情境練習連結概念與決策，並結合 AI 協作與人工定稿。
 
 ## English pages
@@ -46,7 +47,7 @@
 - [AI Transformation](https://wilburwei.com/en/transformation/): AI transformation with Wilbur Wei: workflow assessment, AI adoption planning, pilot guidance and team training, with security design and evaluation built in.
 - [Experience](https://wilburwei.com/en/experience/): Wilbur Wei’s 2024–2026 talks, teaching and courseware, including SEMICON Taiwan 2025, NTU, National Defense University, Zhongli Industrial Park and TCFST.
 - [Research](https://wilburwei.com/en/research/): Research by Te-En Wei (Wilbur Wei): an FY115 NSTC LLM-driven red team agent project, seven publication records, three paper awards and planned research.
-- [M1RAGE Lab](https://wilburwei.com/en/lab/): M1RAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research. M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering is a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/
+- [M1RAGE Lab](https://wilburwei.com/en/lab/): M1RAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research. M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/
 - [Teaching Approach](https://wilburwei.com/en/teaching/): How Wilbur Wei designs security courseware: source verification, learner-environment testing, scenario exercises, AI-assisted drafting and human review.
 
 ## Optional
