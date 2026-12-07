@@ -1,3 +1,9 @@
+# 2026-12-07（稍晚）
+
+Person.sameAs 與 llms.txt 個人頁面清單拿掉 GitHub 帳號。該帳號發布本站 repository，但個人檔案沒有姓名或簡介，Wilbur 確認不會補上。其餘頁面內容不變。
+
+---
+
 # 2026-12-07（下午）
 
 站內 GEO 加強。首頁、關於頁開頭與每篇指南的作者欄，用同一句定位「企業的資安幕僚，守住公司的營運與信任。」與完整職稱「元智大學資訊工程學系助理教授」（英文頁用 A cybersecurity advisor to the enterprise, safeguarding its operations and trust. 與 Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University）；演講與內訓頁開頭加上講者／講師職稱。Person 結構化資料補上任職系所、M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員，sameAs 加入 GitHub 帳號。關於頁列出四個已查閱、提到他的其他單位公開頁面。AI Agent 與勒索軟體兩篇指南標題改為讀者的原問句，並加上一覽表與一題常見問題。llms.txt 與 llms-full.txt 同步。

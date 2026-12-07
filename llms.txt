@@ -8,7 +8,7 @@
 - Title: Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University; Director, M1RAGE Lab; AI security speaker and consultant
 - 定位：企業的資安幕僚，守住公司的營運與信任。 / Positioning: A cybersecurity advisor to the enterprise, safeguarding its operations and trust.
 - 其他角色：台灣中小企業資訊安全協會名譽理事長；衛生福利部資安稽核委員 / Other roles: Honorary Chair, Taiwan SME Information Security Association (TWSMEISA); Cybersecurity audit committee member, Ministry of Health and Welfare
-- 個人頁面 / Profiles: https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei, https://www.linkedin.com/in/wilbur-d-wei-4ab923128, https://github.com/wilburwei-cyberai, https://wilburwei.com/lab/
+- 個人頁面 / Profiles: https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei, https://www.linkedin.com/in/wilbur-d-wei-4ab923128, https://wilburwei.com/lab/
 - 其他單位公開頁面 / Third-party pages: 元智大學資訊工程學系：教師介紹 https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei; 台灣中小企業資訊安全協會：監理事會 https://twsmeisa.org/board; 淡江大學統計學系：學術演講公告（PDF） https://www.stat.tku.edu.tw/stat/wp-content/uploads/2025/02/1140227演講公告-魏得恩助理教授.pdf; 元智大學通識教學部：微型課程公告 https://hesp.yzu.edu.tw/index.php/zh/2023-03-30-11-10-07/2023-03-30-11-11-07/0-2-05-08
 - 專長 / Expertise: AI Agent 資安、生成式 AI 資安、LLM 威脅建模、零信任架構、Active Directory 資安、AI 輔助資安防禦、資安治理與 ISO 27001、AI 賦能轉型、企業流程優化 / AI Agent Security, Generative AI Security, LLM Threat Modeling, Zero Trust Architecture, Active Directory Security, AI for Cybersecurity, Security Governance and ISO 27001, AI-enabled Business Transformation, Business Workflow Improvement
 - 獎項 / Awards: 2022 R&D 100 Awards; CISC 2026 Best Paper Award (AHAF); CISC 2026 Honorable Mention (HMELF); CISC 2025 Honorable Mention (STIE-ZTA)

@@ -16,12 +16,12 @@ AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perp
 # Person.sameAs. Only verified profile URLs belong here.
 # 2026-11-16: Wilbur confirmed this list. Do not add ORCID, Google Scholar,
 # Wikidata, or DBLP.
-# 2026-12-07: GitHub account added under the on-site GEO approval (the
-# account publishes this site's repository).
+# 2026-12-07: a GitHub account URL was added then removed the same day:
+# the profile has no name or bio, and Wilbur will not fill it in. Do not
+# put it back in sameAs or llms.txt.
 SAME_AS = [
     'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
     'https://www.linkedin.com/in/wilbur-d-wei-4ab923128',
-    'https://github.com/wilburwei-cyberai',
     'https://wilburwei.com/lab/',
 ]
 
