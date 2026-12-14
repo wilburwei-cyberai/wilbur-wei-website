@@ -273,10 +273,11 @@ for _lang in ['', 'en/']:
         assert _u in _about.links,(_lang,_u)
 for _u,_,_ in THIRD_PARTY:
     assert _u in llms and _u in full,_u
-# B3 (MasterTalks, scheduled since 2026-12-14) stays only where it already appears; not in llms files or Course JSON-LD.
-assert 'MasterTalks' not in (ROOT/'llms.txt').read_text()+(ROOT/'llms-full.txt').read_text()
+# B3 (MasterTalks, scheduled 2027-01-15) is listed in llms-full and Course JSON-LD since 2026-12-14; no price or time slot.
+assert 'MasterTalks' in (ROOT/'llms-full.txt').read_text()
 for lang in ['', 'en/']:
-    assert not [n for n in docs[ROOT/(lang+'experience/index.html')].ld[0]['@graph'] if n.get('@id','').endswith('#B3')]
+    _b3=[n for n in docs[ROOT/(lang+'experience/index.html')].ld[0]['@graph'] if n.get('@id','').endswith('#B3')]
+    assert len(_b3)==1 and _b3[0]['@type']=='Course' and 'offers' not in _b3[0]
     about=docs[ROOT/(lang+'about/index.html')]
     assert any(n['@type']=='FAQPage' and len(n['mainEntity'])>=8 for n in about.ld[0]['@graph'])
 NEW_PAGES=['advisor/index.html','en/advisor/index.html','guides/index.html','en/guides/index.html','guides/who-to-call/index.html','en/guides/who-to-call/index.html']
