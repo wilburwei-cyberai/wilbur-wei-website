@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'content'))
 from guide_pages import GUIDES, plain, text_chunks
+from site_config import CF_ANALYTICS_TOKEN
 GUIDE_BY_SLUG_CHECK={g.slug for g in GUIDES}
 ZH_ONLY={guide.slug for guide in GUIDES}
 # 13 bilingual slugs × 2 languages, plus the Traditional Chinese-only guides.
@@ -544,5 +545,22 @@ for _lang in ['','en/']:
     assert [i['url'] for i in _il['itemListElement']]==_expect,_lang
     assert all(i['name'] for i in _il['itemListElement'])
 assert '<meta name="msvalidate.01" content="31714E4FB5E3DAE32C831C49966B973C">' in (ROOT/'index.html').read_text(),'Bing verification tag must stay on the homepage'
+
+# ---- Cloudflare Web Analytics beacon (content/site_config.py)
+_cf_token=CF_ANALYTICS_TOKEN.strip()
+_cf_pages=sorted(files)+[ROOT/'404.html']
+for _p in _cf_pages:
+    _t=_p.read_text()
+    _n=_t.count('cloudflareinsights.com/beacon.min.js')
+    if _cf_token:
+        if _p.name=='404.html' and _p.parent==ROOT:
+            assert _n==0,(_p,'404 page carries no beacon')
+            continue
+        assert _n==1,(_p,'expected exactly one Cloudflare beacon, found',_n)
+        _tag=('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+              "data-cf-beacon='" + '{"token": "' + _cf_token + '"}' + "'></script>")
+        assert _t.count(_tag+'</body>')==1,(_p,'beacon must be the configured token, right before </body>')
+    else:
+        assert _n==0 and 'cloudflareinsights' not in _t,(_p,'no analytics token is set, so no beacon may appear')
 
 print(f'PASS: {EXPECTED} pages; unique titles/descriptions; reciprocal language URLs; valid JSON-LD/sitemap; all local links and anchors; 30 records per language; 7 publication records per language; merged/HOLD records excluded; student competition results present.')
