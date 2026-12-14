@@ -1,3 +1,9 @@
+# 2026-12-14（第 2 批）
+
+新增三篇問句型中文指南（站內 GEO 第 2 批，對應週測基準題 G21、G11、G12）：「導入 AI Agent 前要注意哪些資安風險？找誰評估？」（/guides/who-assesses-ai-agent/，著重評估流程與分工，風險細節連回第 6 篇）、「怎麼預防勒索軟體？中小企業最低限度要做什麼？」（/guides/ransomware-prevention-basics/）、「網域控制站（AD）被入侵會怎樣？」（/guides/active-directory-compromise/）。三篇沿用既有指南格式：作者行、發布／最後更新日期、三點先看結論、表格與清單、常見問題（FAQPage）、本頁來源（OWASP、NIST、CISA、ASD 聯合指南、Microsoft、TWCERT/CC，均為公開頁）。相關指南內連更新，既有指南回連新篇；sitemap、指南首頁 ItemList、llms.txt、llms-full.txt 由建置自動帶入。Person、sameAs 不變。
+
+---
+
 # 2026-12-14
 
 站內 GEO 第 1 批。sitemap.xml 每個網址加上 lastmod：指南用文章的 dateModified，其餘頁面取各頁可見內容最後一次實際變動的日期（取值方式見 content/lastmod.py），不是建置日。全部指南在標題下顯示「發布日期／最後更新」（英文頁 Published / Last updated），與 Article 結構化資料的 datePublished／dateModified 一致。AI Agent 與勒索軟體兩篇指南在開頭加「先看結論」三點摘要，內容取自原文，兩篇最後更新日改為 2026-12-14。每篇指南文末加「相關指南」站內連結（中文連中文；英文版 who-to-call 目前沒有其他英文指南，連到英文資安幕僚頁與指南首頁）。指南首頁（中英文）加 ItemList 結構化資料。未新增指南，Person、sameAs、llms.txt 不變。

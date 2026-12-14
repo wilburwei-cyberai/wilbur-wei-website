@@ -32,6 +32,9 @@
 - [SEMI E187 是什麼？供應鏈老闆要先懂的幾件事](https://wilburwei.com/guides/semi-e187/): SEMI E187 是晶圓廠設備的資安基準，不是政府法令。若客戶把它寫進訂單，老闆要先弄清自己的設備在不在適用範圍，以及要拿出哪些證據。
 - [公司想導入 AI Agent，要注意哪些資安風險？該找誰評估？](https://wilburwei.com/guides/ai-agent-security-assessment/): 導入 AI Agent 前，先看它能讀哪些資料、能做哪些動作、高影響操作要不要人批准，以及出事時能不能追溯、叫停和還原。
 - [員工用 ChatGPT 等 AI 工具，會不會洩漏公司和客戶的資料？](https://wilburwei.com/guides/staff-ai-tools-company-data/): 員工把客戶資料貼進 ChatGPT 等 AI 工具，風險在資料去了哪裡、誰管得到、能不能收回。說明免費版與公司版、私人帳號、AI 產出文件，以及老闆這週可先做的事。
+- [導入 AI Agent 前要注意哪些資安風險？找誰評估？](https://wilburwei.com/guides/who-assesses-ai-agent/): 導入 AI Agent 前，先問清楚它能讀什麼、能做什麼、哪些動作要人批准、出事能不能叫停。評估由資訊人員、導入廠商、測試團隊分工，最後由老闆決定能接受的風險。
+- [怎麼預防勒索軟體？中小企業最低限度要做什麼？](https://wilburwei.com/guides/ransomware-prevention-basics/): 中小企業預防勒索軟體，最低限度先做好離線且實際還原過的備份、重要帳號開多因子驗證、對外系統優先更新、不把遠端桌面直接開在網路上，並備好出事時的聯絡與分工。
+- [網域控制站（AD）被入侵會怎樣？](https://wilburwei.com/guides/active-directory-compromise/): 網域控制站（AD）管著全公司的帳號與權限。被拿下時，攻擊者可用最高權限進入郵件、檔案與業務系統；清除往往要重設全部帳號密碼，嚴重時得重建 AD。
 - [AI 賦能轉型](https://wilburwei.com/transformation/): 從流程盤點、AI 工具導入到試點與團隊培訓。魏得恩 Wilbur Wei 協助企業以 AI 優化文件、知識查詢與作業管理，結合資安設計及成效量測，並提供亞旭合作與相關演講經驗。
 - [歷年紀錄](https://wilburwei.com/experience/): 魏得恩 Wilbur Wei 的 2024–2026 演講、授課與教材紀錄，包含 SEMICON Taiwan 2025、臺大電信所、國防大學、觀音與中壢產業園區、自強基金會，以及竣盟科技課程。
 - [研究](https://wilburwei.com/research/): 魏得恩 Te-En Wei（Wilbur Wei）的研究計畫與成果：FY115 國科會 LLM 驅動紅隊代理平台計畫、七筆論文發表紀錄與三項論文獎，以及通訊與硬體資安的未來研究規劃。
