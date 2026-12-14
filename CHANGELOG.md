@@ -1,3 +1,9 @@
+# 2026-12-14（MasterTalks 直播日期）
+
+MasterTalks 線上直播課程「AI Agent 資安課：管理資料、權限與事故風險」的直播日期已確定。企業內訓、歷年紀錄、教學方法頁（中英文共 6 頁）的該筆課程說明，由「開課時間待定」／“Date to be confirmed” 改為「2027 年 1 月 15 日」／“Live on January 15, 2027”。只更新日期，狀態標示維持「籌備中」，未新增費用、時段或連結。這 6 頁的 sitemap lastmod 改為 2026-12-14。llms.txt、llms-full.txt 與結構化資料原本就不含這筆籌備中課程，維持不變。
+
+---
+
 # 2026-12-14（第 2 批）
 
 新增三篇問句型中文指南（站內 GEO 第 2 批，對應週測基準題 G21、G11、G12）：「導入 AI Agent 前要注意哪些資安風險？找誰評估？」（/guides/who-assesses-ai-agent/，著重評估流程與分工，風險細節連回第 6 篇）、「怎麼預防勒索軟體？中小企業最低限度要做什麼？」（/guides/ransomware-prevention-basics/）、「網域控制站（AD）被入侵會怎樣？」（/guides/active-directory-compromise/）。三篇沿用既有指南格式：作者行、發布／最後更新日期、三點先看結論、表格與清單、常見問題（FAQPage）、本頁來源（OWASP、NIST、CISA、ASD 聯合指南、Microsoft、TWCERT/CC，均為公開頁）。相關指南內連更新，既有指南回連新篇；sitemap、指南首頁 ItemList、llms.txt、llms-full.txt 由建置自動帶入。Person、sameAs 不變。
