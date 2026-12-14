@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'content'))
 from guide_pages import GUIDES, plain, text_chunks
+GUIDE_BY_SLUG_CHECK={g.slug for g in GUIDES}
 ZH_ONLY={guide.slug for guide in GUIDES}
 # 13 bilingual slugs × 2 languages, plus the Traditional Chinese-only guides.
 EXPECTED=26+len(ZH_ONLY)
@@ -494,5 +495,53 @@ assert '13:30–19:40' in llms_txt and '台北瓶蓋工廠 F 棟（南港）' in
 assert '13:30–19:40' in llms_full and 'Nangang' in llms_full
 for _html in ROOT.rglob('*.html'):
     assert 'MIRAGE' not in _html.read_text(), _html
+
+
+# ---- GEO batch 1: lastmod, visible guide dates, summaries, related links, ItemList
+import datetime as _dt
+_lastmods={n.find('{*}loc').text:(n.find('{*}lastmod').text if n.find('{*}lastmod') is not None else None) for n in root.findall('{*}url')}
+assert all(_lastmods.values()),'every sitemap url needs a lastmod'
+for _u,_d in _lastmods.items():
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',_d),(_u,_d)
+    assert _dt.date.fromisoformat(_d)<=_dt.date.today()+_dt.timedelta(days=1),(_u,'lastmod in the future')
+assert len(set(_lastmods.values()))>=4,'lastmod values must come from page history, not one build date'
+def _article(path):
+    return next(n for n in docs[path].ld[0]['@graph'] if n['@type']=='Article')
+_guide_pages=[ROOT/(g.slug)/'index.html' for g in GUIDES]+[ROOT/'guides/who-to-call/index.html',ROOT/'en/guides/who-to-call/index.html']
+for _path in _guide_pages:
+    _art=_article(_path); _html=_path.read_text()
+    _pub,_mod=_art['datePublished'],_art['dateModified']
+    assert f'<time datetime="{_pub}">{_pub}</time>' in _html and f'<time datetime="{_mod}">{_mod}</time>' in _html,_path
+    _label=('Published: ' if '/en/' in str(_path) else '發布日期：')
+    assert _label in _html,_path
+    _top=_html.split('<h1>',1)[1][:1200]
+    assert _top.count('class="identity byline">')==1 and _html.count('class="identity byline">')==1,(_path,'one author line, at the top')
+    assert ('作者：<a href="../../about/">魏得恩（Wilbur Wei）</a>' in _top) or ('By <a href="../../about/">Wilbur Wei</a>, Assistant Professor' in _top),_path
+    assert _top.index('class="identity byline">')<_top.index('guide-dates'),_path
+    _url=_art['url']; assert _lastmods[_url]==_mod,(_path,'sitemap lastmod differs from dateModified')
+for _g in GUIDES:
+    _html=(ROOT/_g.slug/'index.html').read_text()
+    assert _html.count('guide-summary')==(1 if _g.summary else 0),_g.slug
+    assert _html.count('id="related"')==1,_g.slug
+    _rel=_html.split('id="related"',1)[1].split('</section>',1)[0]
+    _targets=re.findall(r'href="\.\./([a-z0-9-]+)/"',_rel)
+    assert 2<=len(_targets)<=3 and len(set(_targets))==len(_targets),(_g.slug,_targets)
+    for _t in _targets:
+        assert _t=='who-to-call' or ('guides/'+_t) in GUIDE_BY_SLUG_CHECK,(_g.slug,_t)
+        assert _t!=_g.slug.split('/')[-1],(_g.slug,'links to itself')
+for _slug in ['guides/ai-agent-security-assessment','guides/ransomware-first-24-hours']:
+    _g=next(x for x in GUIDES if x.slug==_slug); assert len(_g.summary)==3,_slug
+    _html=(ROOT/_slug/'index.html').read_text()
+    assert _html.index('guide-summary')<_html.index('class="lead"'),_slug
+for _lang in ['','en/']:
+    _gi=docs[ROOT/(_lang+'guides/index.html')]
+    _il=next(n for n in _gi.ld[0]['@graph'] if n['@type']=='ItemList')
+    assert [i['position'] for i in _il['itemListElement']]==list(range(1,len(_il['itemListElement'])+1))
+    assert _il['numberOfItems']==len(_il['itemListElement'])
+    _text=(ROOT/(_lang+'guides/index.html')).read_text()
+    _expect=(['https://wilburwei.com/guides/who-to-call/']+['https://wilburwei.com/'+g.slug+'/' for g in GUIDES]) if _lang=='' else ['https://wilburwei.com/en/guides/who-to-call/']
+    assert [i['url'] for i in _il['itemListElement']]==_expect,_lang
+    assert all(i['name'] for i in _il['itemListElement'])
+assert '<meta name="msvalidate.01" content="31714E4FB5E3DAE32C831C49966B973C">' in (ROOT/'index.html').read_text(),'Bing verification tag must stay on the homepage'
 
 print(f'PASS: {EXPECTED} pages; unique titles/descriptions; reciprocal language URLs; valid JSON-LD/sitemap; all local links and anchors; 30 records per language; 7 publication records per language; merged/HOLD records excluded; student competition results present.')

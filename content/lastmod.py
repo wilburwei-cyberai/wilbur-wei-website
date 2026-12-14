@@ -1,0 +1,44 @@
+"""Sitemap <lastmod> values.
+
+Rule: a page's lastmod is the date its visible content last changed, not the
+date it was rebuilt. Guide articles use the dateModified in their Article
+schema (see guide_pages.py and WHO_TO_CALL_* in scripts/build.py); the guides
+index uses the newest guide date. The other pages use the dates below.
+
+How the dates below were taken (2026-12-14): for each built page, the git
+history of wilburwei-cyberai/wilbur-wei-website was walked commit by commit and
+the page's visible body text (head, scripts, styles, header, footer and nav
+removed) was compared with its parent commit. The date is the newest commit
+that changed that text. Commits that only touched markup, JSON-LD, meta tags or
+asset links do not count. transformation/ pages have had no visible change
+since the v4 upload (2026-09-29).
+
+Update an entry when you change a page's visible content. Never set every
+entry to the build date.
+"""
+
+PAGE_LASTMOD = {
+    ('', 'zh'): '2026-12-07',
+    ('', 'en'): '2026-12-07',
+    ('about', 'zh'): '2026-12-07',
+    ('about', 'en'): '2026-12-07',
+    ('speaking', 'zh'): '2026-12-07',
+    ('speaking', 'en'): '2026-12-07',
+    ('training', 'zh'): '2026-12-07',
+    ('training', 'en'): '2026-12-07',
+    ('consulting', 'zh'): '2026-12-07',
+    ('consulting', 'en'): '2026-12-07',
+    ('advisor', 'zh'): '2026-12-07',
+    ('advisor', 'en'): '2026-12-07',
+    ('lab', 'zh'): '2026-12-07',
+    ('lab', 'en'): '2026-12-07',
+    ('experience', 'zh'): '2026-12-03',
+    ('experience', 'en'): '2026-12-03',
+    ('teaching', 'zh'): '2026-12-03',
+    ('teaching', 'en'): '2026-12-03',
+    ('research', 'zh'): '2026-11-30',
+    ('research', 'en'): '2026-11-30',
+    ('transformation', 'zh'): '2026-09-29',
+    ('transformation', 'en'): '2026-09-29',
+    ('guides', 'en'): '2026-11-15',
+}
