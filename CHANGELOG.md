@@ -1,3 +1,9 @@
+# 2026-12-14（加入 Cloudflare Web Analytics）
+
+站主決定加入 Cloudflare Web Analytics 流量分析（手動安裝，網站流量未經 Cloudflare 代理）。site token 設定在 content/site_config.py，build 會在 36 頁的 </body> 前加上 beacon 程式碼，404 頁不加。這個 token 是公開的網站識別碼，不是密鑰。內容與 sitemap lastmod 未變動。
+
+---
+
 # 2026-12-14（MasterTalks 課名更新並納入 AI 說明）
 
 站主決定：MasterTalks 線上直播課程（2027-01-15，已排定）課名改為 MasterTalks 12/10 提議的「AI資安課：公司導入 AI Agent後，如何管理資料、權限與事故風險」，英文為 “AI Security Course: Managing Data, Permissions and Incident Risk After Adopting AI Agents”；刪除課程說明中的「課程名稱暫定，內容籌備中。」／“Working title; course in preparation.”。這筆課程依網站既有已排定紀錄的規則納入 llms-full.txt 與 Course 結構化資料（不含費用或時段）。

@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import posixpath
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
@@ -24,6 +25,7 @@ from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ,
 from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS, ADVISOR_SERVICE, GUIDE_FAQ, GUIDE_H1, GUIDE_LEAD, GUIDE_NOTE, GUIDE_SECTIONS, SOURCES
 from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
 from lastmod import PAGE_LASTMOD
+from site_config import CF_ANALYTICS_TOKEN
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
 WHO_TO_CALL_PUBLISHED = '2026-11-15'
 WHO_TO_CALL_MODIFIED = '2026-11-15'
@@ -728,6 +730,20 @@ def page_lastmod(slug,lang):
         return max([WHO_TO_CALL_MODIFIED,*[guide.modified for guide in GUIDES]])
     return PAGE_LASTMOD[(slug,lang)]
 
+def analytics_beacon():
+    """Cloudflare Web Analytics snippet placed before </body>, or '' when no token is set.
+
+    Format follows the Cloudflare Web Analytics docs (manual embed, type="module"
+    since 2026-07-13): https://developers.cloudflare.com/web-analytics/faq/
+    """
+    token=CF_ANALYTICS_TOKEN.strip()
+    if not token:
+        return ''
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',token):
+        raise ValueError('CF_ANALYTICS_TOKEN must be the site token only (letters, digits, _ or -)')
+    return ('\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+            "data-cf-beacon='" + '{"token": "' + token + '"}' + "'></script>")
+
 def render(c):
     meta=PAGES[c.slug]
     lang='zh-Hant' if c.lang=='zh' else 'en'
@@ -788,7 +804,7 @@ def render(c):
 <main id="main">{body}{contact(c)}</main>
 {inquiry_dialog(c)}
 <footer class="site-footer"><div class="wrap footer-inner"><div>© 2026 Wilbur Wei · 魏得恩</div><div class="footer-links">{c.link('advisor',c.l('企業主資安幕僚','Advisor beside the owner'),css='')}{c.link('guides/who-to-call',c.l('老闆不懂資安，該找誰？','Who to call'),css='')}{c.link('teaching',c.l('教材與教學方法','Teaching approach'),css='')}{c.link('research',c.l('學術署名 Te-En Wei','Publishing as Te-En Wei'),css='')}<a href="{CV}" target="_blank" rel="noopener">{c.l('簡歷 PDF','CV · PDF')}</a></div></div></footer>
-</body></html>
+{analytics_beacon()}</body></html>
 '''
 
 def robots_txt(base):
