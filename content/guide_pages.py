@@ -10,6 +10,19 @@ from pathlib import Path
 GUIDE_DIR = Path(__file__).resolve().parent / 'guides'
 PUBLISHED = '2026-11-16'
 
+# Related guides shown at the foot of each guide. Chinese pages link to
+# Chinese pages; every target is a guide that exists in this build.
+RELATED = {
+    'guides/who-to-call': ['guides/ransomware-first-24-hours', 'guides/ai-agent-security-assessment', 'guides/how-to-choose-advisor'],
+    'guides/how-to-choose-advisor': ['guides/advisor-vs-internal-roles', 'guides/who-to-call', 'guides/ai-agent-security-assessment'],
+    'guides/advisor-vs-internal-roles': ['guides/how-to-choose-advisor', 'guides/who-to-call', 'guides/listed-company-cybersecurity-rules'],
+    'guides/ransomware-first-24-hours': ['guides/who-to-call', 'guides/listed-company-cybersecurity-rules', 'guides/advisor-vs-internal-roles'],
+    'guides/listed-company-cybersecurity-rules': ['guides/ransomware-first-24-hours', 'guides/advisor-vs-internal-roles', 'guides/who-to-call'],
+    'guides/semi-e187': ['guides/who-to-call', 'guides/listed-company-cybersecurity-rules', 'guides/how-to-choose-advisor'],
+    'guides/ai-agent-security-assessment': ['guides/staff-ai-tools-company-data', 'guides/who-to-call', 'guides/how-to-choose-advisor'],
+    'guides/staff-ai-tools-company-data': ['guides/ai-agent-security-assessment', 'guides/who-to-call', 'guides/how-to-choose-advisor'],
+}
+
 # Stable anchors. Shared headings reuse one id; each page still has unique ids.
 SECTION_IDS = {
     '先想清楚：你要解決的是哪一種事': 'situation',
@@ -217,6 +230,9 @@ def parse_guide(text):
     published = published_match.group(1) if published_match else PUBLISHED
     modified_match = re.search(r'^- modified：(\d{4}-\d{2}-\d{2})$', text, re.M)
     modified = modified_match.group(1) if modified_match else published
+    summary = re.findall(r'^- 先看結論：(.+)$', text, re.M)
+    if len(summary) not in (0, 3):
+        raise ValueError(f'{slug} needs exactly 3 summary points, found {len(summary)}')
     body = text.split('\n---\n', 1)[1].strip()
     chunks = re.split(r'^## ', body, flags=re.M)
     intro = chunks[0].strip()
@@ -254,6 +270,7 @@ def parse_guide(text):
         'note': note,
         'published': published,
         'modified': modified,
+        'summary': [point.strip() for point in summary],
         'urls': urls,
     }
 
@@ -301,7 +318,32 @@ def text_chunks(guide):
     return [re.sub(r'\s+', '', chunk) for chunk in chunks if chunk.strip()]
 
 
-def render_guide(c, guide, guides_label, byline_html=''):
+def date_line(c, published, modified):
+    """Visible publish/update dates; the values are the ones in the Article schema."""
+    def stamp(value):
+        return f'<time datetime="{value}">{value}</time>'
+    if c.lang == 'zh':
+        inner = f'發布日期：{stamp(published)}｜最後更新：{stamp(modified)}'
+    else:
+        inner = f'Published: {stamp(published)} · Last updated: {stamp(modified)}'
+    return f'<p class="identity byline guide-dates">{inner}</p>'
+
+
+def summary_html(c, points):
+    if not points:
+        return ''
+    items = ''.join(f'<li>{render_inline(c, point)}</li>' for point in points)
+    return f'<div class="callout guide-summary"><p><strong>先看結論</strong></p><ul>{items}</ul></div>'
+
+
+def related_html(c, title, items, tinted=False):
+    """items: list of (href, label). A closing section of internal links."""
+    links = ''.join(f'<li><a href="{_e(href, quote=True)}">{_e(label)}</a></li>' for href, label in items)
+    inner = c.heading('RELATED', title) + f'<ul>{links}</ul>'
+    return c.section(inner, id='related', tinted=tinted, css='guide')
+
+
+def render_guide(c, guide, guides_label, byline_html='', related=None):
     anchors = [(section['id'], section['title']) for section in guide.sections]
     crumbs = (
         f'<a href="{c.href()}">首頁</a> / '
@@ -315,7 +357,8 @@ def render_guide(c, guide, guides_label, byline_html=''):
     hero = (
         '<section class="page-hero"><div class="wrap">'
         f'<div class="breadcrumbs">{crumbs}</div><span class="eyebrow">WILBUR WEI / GUIDE</span>'
-        f'<h1>{_e(guide.h1)}</h1>{paras}{byline_html}{nav}</div></section>'
+        f'<h1>{_e(guide.h1)}</h1>{byline_html}{date_line(c, guide.published, guide.modified)}'
+        f'{summary_html(c, guide.summary)}{paras}{nav}</div></section>'
     )
     body = ''
     for index, section in enumerate(guide.sections):
@@ -335,4 +378,6 @@ def render_guide(c, guide, guides_label, byline_html=''):
         # The note sits between FAQ and sources, so tint from the following section.
         tinted = (index + (1 if section['id'] == 'sources' else 0)) % 2 == 1
         body += c.section(inner, id=section['id'], tinted=tinted, css='guide')
+    if related:
+        body += related_html(c, related[0], related[1], tinted=(len(guide.sections) + 1) % 2 == 1)
     return hero + body

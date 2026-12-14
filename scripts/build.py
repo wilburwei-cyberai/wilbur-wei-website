@@ -22,7 +22,11 @@ from research_projects import RESEARCH_PROJECTS
 from profile import FACULTY_URL, ROLES, METRICS, ACHIEVEMENT_INTRO, METRIC_CONTEXT, AWARD_DESCRIPTION
 from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ, SALES_FAQ, POSITIONING_EN, POSITIONING_ZH, with_positioning_en, with_positioning_zh, TITLE, ASSOCIATION, MOHW, THIRD_PARTY
 from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS, ADVISOR_SERVICE, GUIDE_FAQ, GUIDE_H1, GUIDE_LEAD, GUIDE_NOTE, GUIDE_SECTIONS, SOURCES
-from guide_pages import GUIDE_BY_SLUG, GUIDES, plain, render_guide, render_inline
+from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
+from lastmod import PAGE_LASTMOD
+# The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
+WHO_TO_CALL_PUBLISHED = '2026-11-15'
+WHO_TO_CALL_MODIFIED = '2026-11-15'
 FAQ = {**FAQ, 'about': PROFILE_FAQ}
 FAQ = {slug: FAQ.get(slug, []) + SALES_FAQ.get(slug, []) for slug in dict.fromkeys([*FAQ, *SALES_FAQ])}
 FAQ['advisor'] = ADVISOR_FAQ
@@ -182,6 +186,16 @@ def faq(c,slug):
     return c.section(c.heading('QUESTIONS',title)+'<div class="faq">'+items+'</div>',id='faq')
 
 
+def guide_byline(c):
+    """Author line at the top of a guide, under the title and beside the dates.
+    Same wording as the site's existing title and positioning line; the name links to the About page."""
+    who=f'<a href="{c.href("about")}">{c.l("魏得恩（Wilbur Wei）","Wilbur Wei")}</a>'
+    if c.lang=='zh':
+        inner=f'作者：{who}｜{e(c.t(TITLE))}・M1RAGE Lab 主持人｜{e(POSITIONING_ZH)}'
+    else:
+        inner=f'By {who}, {e(c.t(TITLE))} · Director, M1RAGE Lab · {e(POSITIONING_EN)}'
+    return f'<p class="identity byline">{inner}</p>'
+
 def byline(c, positioning=False, label=None):
     """One-line author/speaker line: name, canonical title, lab role and,
     on guides, the approved positioning line."""
@@ -192,14 +206,14 @@ def byline(c, positioning=False, label=None):
     lead=label if label is not None else c.l('作者：','By ')
     return f'<p class="identity byline">{e(lead)}{who}'+''.join(f'{c.l("｜"," · ")}{e(x)}' for x in parts)+'</p>'
 
-def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline_html=''):
+def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline_html='', after_title=''):
     links = '<div class="anchor-nav">'+''.join(f'<a href="#{key}">{e(text)}</a>' for key,text in anchors or [])+'</div>'
     if crumbs is None:
         trail = f'<a href="{c.href()}">{c.l("首頁","Home")}</a> / {e(c.t(PAGES[c.slug]["label"]))}'
     else:
         trail = crumbs
     eye = eyebrow or f'WILBUR WEI / {c.slug.upper()}'
-    return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+paragraph(lead,'lead')+byline_html+links+'</div></section>'
+    return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+after_title+paragraph(lead,'lead')+byline_html+links+'</div></section>'
 
 def profile_section(c, id='about'):
     role_cards=[]
@@ -551,10 +565,16 @@ def who_to_call(c):
     crumbs=f'<a href="{c.href()}">{c.l("首頁","Home")}</a> / <a href="{c.href("guides")}">{e(c.t(PAGES["guides"]["label"]))}</a> / {e(c.t(PAGES[c.slug]["label"]))}'
     anchors=[('everyday',c.l('平常','Ordinary days')),('incident',c.l('出事','An incident')),('compliance',c.l('合規','Compliance')),('outside',c.l('找幕僚','An advisor')),('faq',c.l('常見問題','Questions'))]
     note=c.section(paragraph(c.t(GUIDE_NOTE),'status-note'),id='updated')
-    return page_hero(c,c.t(GUIDE_H1),c.t(GUIDE_LEAD),anchors,crumbs=crumbs,eyebrow='WILBUR WEI / GUIDE',byline_html=byline(c,positioning=True))+owner_blocks(c,GUIDE_SECTIONS)+note+faq(c,'guides/who-to-call')
+    if c.lang=='zh':
+        related=related_html(c,'相關指南',[(c.href(s),GUIDE_BY_SLUG[s].h1) for s in RELATED['guides/who-to-call']])
+    else:
+        # There is no English guide besides this one, so English readers get the English advisor page and the guides index.
+        related=related_html(c,'Related reading',[(c.href('advisor'),'Advisor beside the owner'),(c.href('guides'),'All guides for business owners')])
+    return page_hero(c,c.t(GUIDE_H1),c.t(GUIDE_LEAD),anchors,crumbs=crumbs,eyebrow='WILBUR WEI / GUIDE',after_title=guide_byline(c)+date_line(c,WHO_TO_CALL_PUBLISHED,WHO_TO_CALL_MODIFIED))+owner_blocks(c,GUIDE_SECTIONS)+note+faq(c,'guides/who-to-call')+related
 
 def guide_article(c):
-    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']), byline(c, positioning=True))
+    related=('相關指南',[(c.href(s),(GUIDE_BY_SLUG[s].h1 if s in GUIDE_BY_SLUG else c.t(GUIDE_H1))) for s in RELATED[c.slug]])
+    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']), guide_byline(c), related=related)
 
 RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call}
 for _guide in GUIDES:
@@ -626,6 +646,9 @@ def schema(c):
                                     'caption':c.t(img['caption']),'description':c.t(img['alt'])}
         for ev in COMMUNITY_EVENTS:
             graph.append(community_event_schema(ev, page_url=c.url('lab'), lab_id=lab_id, lang=c.lang))
+    if c.slug=='guides':
+        graph.append(guides_item_list(c))
+        next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#guide-list'}
     if c.slug.startswith('guides/'):
         graph.append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':c.l('首頁','Home'),'item':c.url('')},
@@ -650,8 +673,8 @@ def schema(c):
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':service_id}
     if c.slug.startswith('guides/'):
         if c.slug=='guides/who-to-call':
-            headline, published = c.t(GUIDE_H1), '2026-11-15'
-            modified = published
+            headline, published = c.t(GUIDE_H1), WHO_TO_CALL_PUBLISHED
+            modified = WHO_TO_CALL_MODIFIED
         else:
             headline, published = GUIDE_BY_SLUG[c.slug].h1, GUIDE_BY_SLUG[c.slug].published
             modified = GUIDE_BY_SLUG[c.slug].modified
@@ -681,6 +704,29 @@ def schema(c):
                               'provider':{'@type':'Organization','name':c.t(r['org'])},
                               'hasCourseInstance':{'@type':'CourseInstance','instructor':{'@id':pid}}})
     return {'@context':'https://schema.org','@graph':graph}
+
+def guide_index_entries(c):
+    """(slug, name) in the order the guides index shows them."""
+    entries=[('guides/who-to-call',c.t(GUIDE_H1))]
+    if c.lang=='zh':
+        entries+=[(guide.slug,guide.h1) for guide in GUIDES]
+    return entries
+
+def guides_item_list(c):
+    return {'@type':'ItemList','@id':c.url()+'#guide-list','name':c.l('給企業主的資安指南','Guides for business owners'),'itemListOrder':'https://schema.org/ItemListOrderAscending',
+            'numberOfItems':len(guide_index_entries(c)),
+            'itemListElement':[{'@type':'ListItem','position':i,'url':c.url(slug),'name':name} for i,(slug,name) in enumerate(guide_index_entries(c),1)]}
+
+def guide_lastmod(slug):
+    if slug=='guides/who-to-call': return WHO_TO_CALL_MODIFIED
+    if slug in GUIDE_BY_SLUG: return GUIDE_BY_SLUG[slug].modified
+    raise KeyError(slug)
+
+def page_lastmod(slug,lang):
+    if slug.startswith('guides/'): return guide_lastmod(slug)
+    if slug=='guides' and lang=='zh':
+        return max([WHO_TO_CALL_MODIFIED,*[guide.modified for guide in GUIDES]])
+    return PAGE_LASTMOD[(slug,lang)]
 
 def render(c):
     meta=PAGES[c.slug]
@@ -854,7 +900,7 @@ def build(base):
             if lang=='en' and slug in ZH_ONLY:
                 continue
             c=Page(slug,lang,base)
-            node=ET.SubElement(tree,ns+'url');ET.SubElement(node,ns+'loc').text=c.url()
+            node=ET.SubElement(tree,ns+'url');ET.SubElement(node,ns+'loc').text=c.url();ET.SubElement(node,ns+'lastmod').text=page_lastmod(slug,lang)
             alternates=[('zh-Hant','zh'),('x-default','zh')] if slug in ZH_ONLY else [('zh-Hant','zh'),('en','en'),('x-default','zh')]
             for hl,l in alternates:
                 ET.SubElement(node,xns+'link',{'rel':'alternate','hreflang':hl,'href':c.url(lang=l)})

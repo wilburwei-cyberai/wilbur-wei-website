@@ -1,3 +1,9 @@
+# 2026-12-14
+
+站內 GEO 第 1 批。sitemap.xml 每個網址加上 lastmod：指南用文章的 dateModified，其餘頁面取各頁可見內容最後一次實際變動的日期（取值方式見 content/lastmod.py），不是建置日。全部指南在標題下顯示「發布日期／最後更新」（英文頁 Published / Last updated），與 Article 結構化資料的 datePublished／dateModified 一致。AI Agent 與勒索軟體兩篇指南在開頭加「先看結論」三點摘要，內容取自原文，兩篇最後更新日改為 2026-12-14。每篇指南文末加「相關指南」站內連結（中文連中文；英文版 who-to-call 目前沒有其他英文指南，連到英文資安幕僚頁與指南首頁）。指南首頁（中英文）加 ItemList 結構化資料。未新增指南，Person、sameAs、llms.txt 不變。
+
+---
+
 # 2026-12-07（稍晚）
 
 Person.sameAs 與 llms.txt 個人頁面清單拿掉 GitHub 帳號。該帳號發布本站 repository，但個人檔案沒有姓名或簡介，Wilbur 確認不會補上。其餘頁面內容不變。
