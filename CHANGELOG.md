@@ -1,3 +1,9 @@
+# 2026-12-14（MasterTalks 課名更新並納入 AI 說明）
+
+站主決定：MasterTalks 線上直播課程（2027-01-15，已排定）課名改為 MasterTalks 12/10 提議的「AI資安課：公司導入 AI Agent後，如何管理資料、權限與事故風險」，英文為 “AI Security Course: Managing Data, Permissions and Incident Risk After Adopting AI Agents”；刪除課程說明中的「課程名稱暫定，內容籌備中。」／“Working title; course in preparation.”。這筆課程依網站既有已排定紀錄的規則納入 llms-full.txt 與 Course 結構化資料（不含費用或時段）。
+
+---
+
 # 2026-12-14（MasterTalks 狀態改為已排定）
 
 站主決定將 MasterTalks 線上直播課程（2027-01-15）的狀態標示由「籌備中」／“In preparation” 改為「已排定」／“Scheduled”（沿用網站既有標籤），企業內訓、歷年紀錄、教學方法頁中英文共 6 頁。llms.txt、llms-full.txt 與 Course 結構化資料仍不收錄這筆課程（build 以 id 排除），維持原狀。這 6 頁的 sitemap lastmod 已是 2026-12-14。

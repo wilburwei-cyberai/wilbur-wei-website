@@ -84,6 +84,7 @@ URL: https://wilburwei.com/lab/
 - [過往紀錄] 2026｜AI 工具安全使用｜咖米股份有限公司｜企業內部演講
 - [過往紀錄] 2026｜從 LLM 威脅建模到風險控管與治理（實作）｜自強基金會｜2 次・共 12 小時
 - [過往紀錄] 2026｜AI 資安應用實務：事中應變｜中華軟體公會｜3 小時｜2 本 Colab 實作教材
+- [已排定] 2026｜AI資安課：公司導入 AI Agent後，如何管理資料、權限與事故風險｜MasterTalks｜線上直播課程｜2027 年 1 月 15 日
 - [教材開發] 2026｜資料結構教材改版｜元智大學資訊工程學系｜大學課程教材
 - [過往紀錄] 2026｜AI 賦能安全營運中心（SOC）智能化應用實務（實作）｜自強基金會｜2 次・共 12 小時
 - [過往紀錄] 2026｜駭客滲透攻擊與 Honeypot 誘捕防禦攻防實務（實作）｜自強基金會｜2 次・共 12 小時
@@ -501,6 +502,7 @@ M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineer
 - [Past engagement] 2026 · Safe Use of AI Tools · Kamee Inc. · Internal corporate talk
 - [Past engagement] 2026 · LLM Threat Modelling, Risk Management and Governance · Tze-Chiang Foundation of Science & Technology · 2 sessions · 12 hours
 - [Past engagement] 2026 · AI for Cybersecurity: Incident Response · Information Service Industry Association of R.O.C. (CISA) · 3 hours · 2 Colab lab notebooks
+- [Scheduled] 2026 · AI Security Course: Managing Data, Permissions and Incident Risk After Adopting AI Agents · MasterTalks · Live online course · Live on January 15, 2027
 - [Courseware] 2026 · Data Structures Courseware · Department of Computer Science and Engineering, Yuan Ze University · University courseware
 - [Past engagement] 2026 · AI-Enabled Security Operations Centre: Practical Applications · Tze-Chiang Foundation of Science & Technology · 2 sessions · 12 hours
 - [Past engagement] 2026 · Penetration Attacks and Honeypot Deception Defence · Tze-Chiang Foundation of Science & Technology · 2 sessions · 12 hours
