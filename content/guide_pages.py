@@ -13,14 +13,17 @@ PUBLISHED = '2026-11-16'
 # Related guides shown at the foot of each guide. Chinese pages link to
 # Chinese pages; every target is a guide that exists in this build.
 RELATED = {
-    'guides/who-to-call': ['guides/ransomware-first-24-hours', 'guides/ai-agent-security-assessment', 'guides/how-to-choose-advisor'],
-    'guides/how-to-choose-advisor': ['guides/advisor-vs-internal-roles', 'guides/who-to-call', 'guides/ai-agent-security-assessment'],
+    'guides/who-to-call': ['guides/ransomware-first-24-hours', 'guides/ransomware-prevention-basics', 'guides/ai-agent-security-assessment'],
+    'guides/how-to-choose-advisor': ['guides/advisor-vs-internal-roles', 'guides/who-to-call', 'guides/who-assesses-ai-agent'],
     'guides/advisor-vs-internal-roles': ['guides/how-to-choose-advisor', 'guides/who-to-call', 'guides/listed-company-cybersecurity-rules'],
-    'guides/ransomware-first-24-hours': ['guides/who-to-call', 'guides/listed-company-cybersecurity-rules', 'guides/advisor-vs-internal-roles'],
+    'guides/ransomware-first-24-hours': ['guides/ransomware-prevention-basics', 'guides/active-directory-compromise', 'guides/who-to-call'],
     'guides/listed-company-cybersecurity-rules': ['guides/ransomware-first-24-hours', 'guides/advisor-vs-internal-roles', 'guides/who-to-call'],
     'guides/semi-e187': ['guides/who-to-call', 'guides/listed-company-cybersecurity-rules', 'guides/how-to-choose-advisor'],
-    'guides/ai-agent-security-assessment': ['guides/staff-ai-tools-company-data', 'guides/who-to-call', 'guides/how-to-choose-advisor'],
-    'guides/staff-ai-tools-company-data': ['guides/ai-agent-security-assessment', 'guides/who-to-call', 'guides/how-to-choose-advisor'],
+    'guides/ai-agent-security-assessment': ['guides/who-assesses-ai-agent', 'guides/staff-ai-tools-company-data', 'guides/how-to-choose-advisor'],
+    'guides/staff-ai-tools-company-data': ['guides/ai-agent-security-assessment', 'guides/who-assesses-ai-agent', 'guides/who-to-call'],
+    'guides/who-assesses-ai-agent': ['guides/ai-agent-security-assessment', 'guides/staff-ai-tools-company-data', 'guides/how-to-choose-advisor'],
+    'guides/ransomware-prevention-basics': ['guides/ransomware-first-24-hours', 'guides/active-directory-compromise', 'guides/who-to-call'],
+    'guides/active-directory-compromise': ['guides/ransomware-prevention-basics', 'guides/ransomware-first-24-hours', 'guides/who-to-call'],
 }
 
 # Stable anchors. Shared headings reuse one id; each page still has unique ids.
@@ -54,6 +57,16 @@ SECTION_IDS = {
     '員工用自己的私人 AI 帳號辦公事，有什麼風險': 'personal-accounts',
     'AI 產生的內容，能不能直接當正式報告或對外文件': 'ai-output',
     '老闆這週可以先做的幾件事': 'this-week',
+    '上線前要先弄清楚的四個問題': 'four-questions',
+    '評估怎麼進行：從試點到上線': 'assessment-steps',
+    '評估結果至少要回答的問題': 'report-checklist',
+    '最低限度先做的幾件事': 'minimum',
+    '為什麼網域帳號（AD）也要一起看': 'why-ad',
+    '找誰協助': 'who-help',
+    'AD 是什麼，為什麼攻擊者鎖定它': 'what-ad',
+    '被拿下時會發生什麼': 'impact',
+    '為什麼清除和復原特別費工': 'recovery',
+    '平時先做的幾件事': 'prevent',
     '常見問題': 'faq',
     '本頁來源': 'sources',
 }
@@ -287,8 +300,8 @@ def load_guides():
     guides = []
     for path in sorted(GUIDE_DIR.glob('*.md')):
         guides.append(Guide(parse_guide(path.read_text())))
-    if len(guides) != 7:
-        raise ValueError(f'expected 7 guides, found {len(guides)}')
+    if len(guides) != 10:
+        raise ValueError(f'expected 10 guides, found {len(guides)}')
     return guides
 
 
