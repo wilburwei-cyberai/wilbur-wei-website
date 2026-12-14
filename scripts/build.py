@@ -699,7 +699,7 @@ def schema(c):
     if c.slug=='experience':
         # Courses only: no exact dates are published, so no Event/startDate is emitted.
         for r in RECORDS:
-            if r['kind'] in ('course','series') and r['status']!='preparation':
+            if r['kind'] in ('course','series') and r['status']!='preparation' and r['id']!='B3':  # B3 (MasterTalks) kept out of Course JSON-LD
                 graph.append({'@type':'Course','@id':c.url()+'#'+r['id'],'url':c.url()+'#'+r['id'],'name':c.t(r['title']),'description':c.t(r['description']),
                               'provider':{'@type':'Organization','name':c.t(r['org'])},
                               'hasCourseInstance':{'@type':'CourseInstance','instructor':{'@id':pid}}})
@@ -859,7 +859,7 @@ def llms_full_txt(base):
             authors=author_separator(c,p['authors']).join(author_name(c,a) for a in p['authors'])
             out.append(f'- {paper_title(c,p)} — {authors}. {c.t(p["venue"])}. {c.t(p["description"])}')
         out+=['','### '+c.l('演講、授課與教材紀錄','Speaking, teaching and courseware records')+f' ({c.url("experience")})','']
-        for r in sorted((r for r in RECORDS if r['status']!='preparation'),key=lambda r:-(r['year'] or 0)):
+        for r in sorted((r for r in RECORDS if r['status']!='preparation' and r['id']!='B3'),key=lambda r:-(r['year'] or 0)):
             out.append(f'- [{STATUS[r["status"]][lang]}] {r["year"]}｜{c.t(r["title"])}｜{c.t(r["org"])}｜{c.t(r["meta"])}' if lang=='zh' else f'- [{STATUS[r["status"]][lang]}] {r["year"]} · {c.t(r["title"])} · {c.t(r["org"])} · {c.t(r["meta"])}')
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']

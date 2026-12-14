@@ -1,3 +1,9 @@
+# 2026-12-14（MasterTalks 狀態改為已排定）
+
+站主決定將 MasterTalks 線上直播課程（2027-01-15）的狀態標示由「籌備中」／“In preparation” 改為「已排定」／“Scheduled”（沿用網站既有標籤），企業內訓、歷年紀錄、教學方法頁中英文共 6 頁。llms.txt、llms-full.txt 與 Course 結構化資料仍不收錄這筆課程（build 以 id 排除），維持原狀。這 6 頁的 sitemap lastmod 已是 2026-12-14。
+
+---
+
 # 2026-12-14（MasterTalks 直播日期）
 
 MasterTalks 線上直播課程「AI Agent 資安課：管理資料、權限與事故風險」的直播日期已確定。企業內訓、歷年紀錄、教學方法頁（中英文共 6 頁）的該筆課程說明，由「開課時間待定」／“Date to be confirmed” 改為「2027 年 1 月 15 日」／“Live on January 15, 2027”。只更新日期，狀態標示維持「籌備中」，未新增費用、時段或連結。這 6 頁的 sitemap lastmod 改為 2026-12-14。llms.txt、llms-full.txt 與結構化資料原本就不含這筆籌備中課程，維持不變。

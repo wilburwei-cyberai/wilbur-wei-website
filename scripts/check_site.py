@@ -273,7 +273,7 @@ for _lang in ['', 'en/']:
         assert _u in _about.links,(_lang,_u)
 for _u,_,_ in THIRD_PARTY:
     assert _u in llms and _u in full,_u
-# B3 (MasterTalks) stays only where it already appears; not in llms files or Course JSON-LD.
+# B3 (MasterTalks, scheduled since 2026-12-14) stays only where it already appears; not in llms files or Course JSON-LD.
 assert 'MasterTalks' not in (ROOT/'llms.txt').read_text()+(ROOT/'llms-full.txt').read_text()
 for lang in ['', 'en/']:
     assert not [n for n in docs[ROOT/(lang+'experience/index.html')].ld[0]['@graph'] if n.get('@id','').endswith('#B3')]
