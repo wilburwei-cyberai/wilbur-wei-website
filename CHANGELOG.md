@@ -1,3 +1,9 @@
+# 2026-12-14（IndexNow）
+
+新增 IndexNow 金鑰檔與自動通知工作流程。
+
+---
+
 # 2026-12-14（加入 Cloudflare Web Analytics）
 
 站主決定加入 Cloudflare Web Analytics 流量分析（手動安裝，網站流量未經 Cloudflare 代理）。site token 設定在 content/site_config.py，build 會在 36 頁的 </body> 前加上 beacon 程式碼，404 頁不加。這個 token 是公開的網站識別碼，不是密鑰。內容與 sitemap lastmod 未變動。

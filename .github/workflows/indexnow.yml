@@ -1,0 +1,190 @@
+# Notify IndexNow (https://www.indexnow.org/documentation) after main is published.
+#
+# GitHub Pages serves this repository as static files: legacy source branch
+# main, path /. .nojekyll is present and there is no _config.yml, so Jekyll
+# does not run and does not exclude files. The key file committed at the
+# repository root is therefore served at
+# https://wilburwei.com/df33d01a5c3806da7471650b8975607b.txt.
+
+name: IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Submit every URL in sitemap.xml
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EVENT_NAME: ${{ github.event_name }}
+      BEFORE: ${{ github.event.before }}
+      SHA: ${{ github.sha }}
+      FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full == true }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so a multi-commit push can diff github.event.before.
+          fetch-depth: 0
+
+      - name: Collect URLs
+        id: collect
+        run: |
+          set -euo pipefail
+          urls="${RUNNER_TEMP}/indexnow-urls.txt"
+          probe="${RUNNER_TEMP}/indexnow-probe.txt"
+          diff_list="${RUNNER_TEMP}/indexnow-diff.txt"
+          old_sitemap="${RUNNER_TEMP}/sitemap-old.xml"
+          : > "${urls}"
+          : > "${probe}"
+
+          full_lc="$(printf '%s' "${FULL}" | tr '[:upper:]' '[:lower:]')"
+          if [[ "${full_lc}" == "true" ]]; then
+            echo "Manual run with full=true: every <loc> in sitemap.xml."
+            python3 scripts/indexnow.py map --full --sitemap sitemap.xml --probe-out "${probe}" > "${urls}"
+          elif [[ "${EVENT_NAME}" != "push" ]]; then
+            echo "Manual run with full=false. No URLs to submit."
+          elif [[ -z "${BEFORE}" || "${BEFORE}" =~ ^0+$ ]]; then
+            echo "github.event.before (${BEFORE:-empty}) is all zeros."
+            echo "There is no previous commit to diff. No URLs to submit."
+          else
+            if ! git rev-parse --verify --quiet "${BEFORE}^{commit}" >/dev/null; then
+              echo "Previous commit ${BEFORE} is not in this clone. Fetching it."
+              git fetch --no-tags origin "${BEFORE}"
+            fi
+            if ! git rev-parse --verify --quiet "${SHA}^{commit}" >/dev/null; then
+              echo "Commit ${SHA} is not available." >&2
+              exit 1
+            fi
+            git -c core.quotepath=false diff --name-status --no-renames "${BEFORE}" "${SHA}" > "${diff_list}"
+            echo "Changed files:"
+            cat "${diff_list}"
+            args=(python3 scripts/indexnow.py map --diff "${diff_list}" --probe-out "${probe}")
+            # Lastmod URLs are included only when this push changed sitemap.xml.
+            if grep -Eq $'^[A-Z][0-9]*\tsitemap\.xml$' "${diff_list}"; then
+              if [[ -f sitemap.xml ]]; then
+                args+=(--new-sitemap sitemap.xml)
+                if git cat-file -e "${BEFORE}:sitemap.xml" 2>/dev/null; then
+                  git show "${BEFORE}:sitemap.xml" > "${old_sitemap}"
+                  args+=(--old-sitemap "${old_sitemap}")
+                fi
+              fi
+            fi
+            "${args[@]}" > "${urls}"
+          fi
+
+          if [[ ! -s "${urls}" ]]; then
+            echo "submit=false" >> "${GITHUB_OUTPUT}"
+            echo "No URLs to submit. IndexNow will not be called."
+            exit 0
+          fi
+          count="$(wc -l < "${urls}" | tr -d ' ')"
+          if (( count > 10000 )); then
+            echo "Refusing ${count} URLs; IndexNow allows at most 10000." >&2
+            exit 1
+          fi
+          echo "submit=true" >> "${GITHUB_OUTPUT}"
+          echo "count=${count}" >> "${GITHUB_OUTPUT}"
+          echo "Will submit ${count} URL(s):"
+          cat "${urls}"
+
+      - name: Wait for GitHub Pages
+        if: steps.collect.outputs.submit == 'true'
+        run: |
+          set -euo pipefail
+          key_url="$(python3 scripts/indexnow.py key-url)"
+          probe="${RUNNER_TEMP}/indexnow-probe.txt"
+          key_body="${RUNNER_TEMP}/indexnow-key-body"
+          probe_url=""
+          need_page=0
+          if [[ "${EVENT_NAME}" == "push" && -s "${probe}" ]]; then
+            need_page=1
+            probe_url="$(head -n 1 "${probe}")"
+          fi
+          echo "Waiting until ${key_url} returns the key (up to 10 minutes)."
+          if [[ "${need_page}" == "1" ]]; then
+            echo "Also waiting until ${probe_url} returns HTTP 200."
+          elif [[ "${EVENT_NAME}" == "push" ]]; then
+            echo "No live changed URL to probe. The key file is the deploy check."
+          fi
+
+          deadline=$((SECONDS + 600))
+          key_code="none"
+          page_code="n/a"
+          while (( SECONDS < deadline )); do
+            key_code="$(curl -sS -o "${key_body}" -w "%{http_code}" --max-time 20 "${key_url}" || true)"
+            key_ok=0
+            if [[ "${key_code}" == "200" ]] && python3 scripts/indexnow.py key-matches "${key_body}"; then
+              key_ok=1
+            fi
+            page_ok=1
+            if [[ "${need_page}" == "1" ]]; then
+              page_code="$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "${probe_url}" || true)"
+              page_ok=0
+              if [[ "${page_code}" == "200" ]]; then
+                page_ok=1
+              fi
+            fi
+            if [[ "${key_ok}" == "1" && "${page_ok}" == "1" ]]; then
+              echo "GitHub Pages is serving the IndexNow key."
+              exit 0
+            fi
+            remain=$((deadline - SECONDS))
+            if (( remain <= 0 )); then
+              break
+            fi
+            echo "Not ready (key HTTP ${key_code:-none}, page HTTP ${page_code:-n/a}); ${remain}s left."
+            if (( remain > 15 )); then
+              sleep 15
+            else
+              sleep "${remain}"
+            fi
+          done
+          echo "Timed out after 10 minutes waiting for GitHub Pages." >&2
+          if [[ -f "${key_body}" ]]; then
+            echo "Last key response (first 200 bytes):" >&2
+            python3 -c 'import pathlib,sys; sys.stdout.buffer.write(pathlib.Path(sys.argv[1]).read_bytes()[:200])' "${key_body}" >&2 || true
+            echo >&2
+          fi
+          exit 1
+
+      - name: Submit to IndexNow
+        if: steps.collect.outputs.submit == 'true'
+        run: |
+          set -euo pipefail
+          urls="${RUNNER_TEMP}/indexnow-urls.txt"
+          payload="${RUNNER_TEMP}/indexnow.json"
+          response="${RUNNER_TEMP}/indexnow-response.txt"
+          python3 scripts/indexnow.py payload --urls "${urls}" > "${payload}"
+          code="$(curl -sS -o "${response}" -w "%{http_code}" --max-time 60 \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @"${payload}" || true)"
+          echo "IndexNow HTTP status: ${code:-none}"
+          echo "URL list:"
+          cat "${urls}"
+          if [[ "${code}" == "200" || "${code}" == "202" ]]; then
+            echo "IndexNow accepted the submission."
+            exit 0
+          fi
+          echo "IndexNow submission failed." >&2
+          echo "Response body:" >&2
+          if [[ -f "${response}" ]]; then
+            cat "${response}" >&2
+          fi
+          echo >&2
+          exit 1
