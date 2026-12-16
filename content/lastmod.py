@@ -20,8 +20,8 @@ entry to the build date.
 PAGE_LASTMOD = {
     ('', 'zh'): '2026-12-07',
     ('', 'en'): '2026-12-07',
-    ('about', 'zh'): '2026-12-07',
-    ('about', 'en'): '2026-12-07',
+    ('about', 'zh'): '2026-12-16',
+    ('about', 'en'): '2026-12-16',
     ('speaking', 'zh'): '2026-12-07',
     ('speaking', 'en'): '2026-12-07',
     ('training', 'zh'): '2026-12-14',

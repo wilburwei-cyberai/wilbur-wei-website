@@ -43,7 +43,7 @@ MOHW = {
     'role': bi('資安稽核委員', 'Cybersecurity audit committee member'),
 }
 
-# Public third-party pages that name him, checked by hand (2026-12-07).
+# Public third-party pages that name him, checked by hand (2026-12-07); board entry rechecked 2026-12-16.
 # Each entry: URL, the page as it is called, and what the page says about him.
 # Only add pages fetched and read; nothing about audited organisations,
 # partners still in talks, or student competitions beyond the team name.
@@ -54,7 +54,7 @@ THIRD_PARTY = [
         'Lists Wilbur Wei (魏得恩) as Assistant Professor, with M1RAGE Lab Director, Honorary Chair of TWSMEISA and Ministry of Health and Welfare cybersecurity audit committee member among his roles.')),
     ('https://twsmeisa.org/board',
      bi('台灣中小企業資訊安全協會：監理事會', 'Taiwan SME Information Security Association: board'),
-     bi('監理事會名單列魏得恩為名譽理事長。', 'The board list names 魏得恩 as Honorary Chair (名譽理事長).')),
+     bi('監理事會名單寫「魏得恩 Wilbur Wei」，職稱為「名譽理事長（元智大學資訊工程學系助理教授）」，並附「個人網站」連結至本站。（2026 年 12 月 16 日查閱）', 'The board list names him “魏得恩 Wilbur Wei” as “名譽理事長（元智大學資訊工程學系助理教授）” (Honorary Chair; Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University) and links to this site as his personal website (checked 16 December 2026).')),
     ('https://www.stat.tku.edu.tw/stat/wp-content/uploads/2025/02/1140227演講公告-魏得恩助理教授.pdf',
      bi('淡江大學統計學系：學術演講公告（PDF）', 'Tamkang University, Department of Statistics: talk announcement (PDF)'),
      bi('2025 年 2 月 27 日演講「AI世代下的零信任」，主講人寫為「魏得恩 助理教授（元智大學資訊工程學系）」。',
