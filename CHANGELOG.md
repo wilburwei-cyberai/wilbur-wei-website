@@ -1,3 +1,9 @@
+# 2026-12-17（照片 GEO）
+
+形象照、2022 R&D 100 Awards 團隊合影、2026 資安技能金盾獎頒獎照，以及四張自強基金會上課照，補上含全名與情境的替代文字。除形象照外，檔名改為含 wilbur-wei 的描述性名稱。Person 的 image 改為形象照的 ImageObject。有放這些照片的頁面加入 ImageObject（絕對網址、圖說、照片提供或既有來源、寬高，about 連到 Person）。R&D 100 與金盾獎照片連到既有獎項資料。sitemap 加上 image 命名空間與 image:loc。關於頁形象照加上可見圖說。首頁形象照維持沒有圖說，也不使用 lazy。robots.txt 仍允許全站。
+
+---
+
 # 2026-12-17（線上課程換成 Muse 匯出原版）
 
 /courses/skill-basics/ 與 /courses/skillspector/ 改為直接使用 Muse 匯出的單檔 HTML，不再用模板重寫。網址不變。入門課裡原本連到 muse.ai 的 SkillSpector 連結改為 /courses/skillspector/。兩頁加上與原本相同的 title、description、canonical、og、twitter、hreflang 與 Course JSON-LD，並在角落放回網站的小連結。課程正文維持原檔。列表、sitemap、導覽與 llms 描述不變。
