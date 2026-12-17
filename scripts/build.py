@@ -28,7 +28,7 @@ from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
 WHO_TO_CALL_PUBLISHED = '2026-11-15'
-WHO_TO_CALL_MODIFIED = '2026-11-15'
+WHO_TO_CALL_MODIFIED = '2026-12-17'
 FAQ = {**FAQ, 'about': PROFILE_FAQ}
 FAQ = {slug: FAQ.get(slug, []) + SALES_FAQ.get(slug, []) for slug in dict.fromkeys([*FAQ, *SALES_FAQ])}
 FAQ['advisor'] = ADVISOR_FAQ
@@ -189,13 +189,13 @@ def faq(c,slug):
 
 
 def guide_byline(c):
-    """Author line at the top of a guide, under the title and beside the dates.
+    """Name and role under a guide title, beside the dates. No author label.
     Same wording as the site's existing title and positioning line; the name links to the About page."""
     who=f'<a href="{c.href("about")}">{c.l("魏得恩（Wilbur Wei）","Wilbur Wei")}</a>'
     if c.lang=='zh':
-        inner=f'作者：{who}｜{e(c.t(TITLE))}・M1RAGE Lab 主持人｜{e(POSITIONING_ZH)}'
+        inner=f'{who}｜{e(c.t(TITLE))}・M1RAGE Lab 主持人｜{e(POSITIONING_ZH)}'
     else:
-        inner=f'By {who}, {e(c.t(TITLE))} · Director, M1RAGE Lab · {e(POSITIONING_EN)}'
+        inner=f'{who}, {e(c.t(TITLE))} · Director, M1RAGE Lab · {e(POSITIONING_EN)}'
     return f'<p class="identity byline">{inner}</p>'
 
 def byline(c, positioning=False, label=None):
@@ -349,7 +349,7 @@ def lab(c):
     return result
 
 def speaking(c):
-    result=page_hero(c,c.l('讓受眾聽得懂，也知道如何行動。','Talks that connect understanding with action.'),c.l('為主管、產業公協會與教育機構，把 AI 應用機會、流程改善與使用風險轉成聽眾能判斷的情境。先確認受眾與活動目標，再選擇案例、深度與形式。','For leaders, industry associations and educators: explore AI opportunities, workflow improvements and risks through situations the audience can reason about. We start with the audience and the purpose of the event.'),[('talk-topics',c.l('演講方向','Topics')),('selected',c.l('代表紀錄','Selected records')),('faq',c.l('邀約問題','Questions'))],byline_html=byline(c,label=c.l('講者：','Speaker: ')))
+    result=page_hero(c,c.l('讓受眾聽得懂，也知道如何行動。','Talks that connect understanding with action.'),c.l('為主管、產業公協會與教育機構，把 AI 應用機會、流程改善與使用風險轉成聽眾能判斷的情境。先確認受眾與活動目標，再選擇案例、深度與形式。','For leaders, industry associations and educators: explore AI opportunities, workflow improvements and risks through situations the audience can reason about. We start with the audience and the purpose of the event.'),[('talk-topics',c.l('演講方向','Topics')),('selected',c.l('代表紀錄','Selected records')),('faq',c.l('邀約問題','Questions'))],byline_html=byline(c,label=''))
     result+=c.section(c.heading('TOPICS',c.l('可以從這些問題切入。','Questions we can explore together.'))+'<div class="grid-2">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in TOPICS)+'</div>',id='talk-topics')
     result+=c.section(c.heading('SELECTED TALKS',c.l('從製造業現場到校務決策。','From manufacturing operations to campus decisions.'),c.link('experience',c.l('所有演講與授課','All speaking & teaching')))+record_list(c,['A11','A1','A2','A3','A4','A9','A10']),id='selected',tinted=True)
     result+=c.section(c.heading('FORMAT',c.l('時長與互動，配合活動目的。','A format that fits the purpose.'))+paragraph(c.l('已有研討會短講、兩小時研習及三小時企業培訓紀錄。可以討論案例解說、問答與情境練習的配置；課程時數依活動與學習目標確認。','Past engagements include conference talks, two-hour seminars and three-hour corporate sessions. We can discuss the balance of examples, questions and scenario exercises.'))+c.button(c.l('提供活動需求','Send an event brief'),c.mail('speaking')))
@@ -358,7 +358,7 @@ def speaking(c):
     return result+faq(c,'speaking')
 
 def training(c):
-    result=page_hero(c,c.l('把安全判斷，練進團隊的工作裡。','Build security judgement into the team’s work.'),c.l('從管理者、一般同仁到技術團隊，依工作情境安排課綱與練習。先了解現有工具與學習目標，再討論時數、環境與交付方式。','For managers, general staff and technical teams. We shape the curriculum around work scenarios, existing tools and learning goals before deciding on duration and exercises.'),[('audiences',c.l('分眾課程','Audiences')),('courses',c.l('歷年課程','Course records')),('methods',c.l('教材方法','Courseware'))],byline_html=byline(c,label=c.l('講師：','Instructor: ')))
+    result=page_hero(c,c.l('把安全判斷，練進團隊的工作裡。','Build security judgement into the team’s work.'),c.l('從管理者、一般同仁到技術團隊，依工作情境安排課綱與練習。先了解現有工具與學習目標，再討論時數、環境與交付方式。','For managers, general staff and technical teams. We shape the curriculum around work scenarios, existing tools and learning goals before deciding on duration and exercises.'),[('audiences',c.l('分眾課程','Audiences')),('courses',c.l('歷年課程','Course records')),('methods',c.l('教材方法','Courseware'))],byline_html=byline(c,label=''))
     audiences=[(bi('主管與管理團隊','Leaders and managers'),bi('AI 應用情境排序、流程效益評估、導入風險與治理決策。','AI use-case priorities, workflow value, adoption risks and governance decisions.')),(bi('一般同仁與跨部門團隊','General staff and cross-functional teams'),bi('文件整理、企業知識查詢與 AI 工作流，搭配資料判斷、查核與安全使用。','Document workflows, internal knowledge queries and AI-assisted work, with data handling, verification and safe use.')),(bi('資安、IT 與研發團隊','Security, IT and engineering teams'),bi('AI 工具串接與試點評估、LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦，依先備能力安排實作。','AI tool integration and pilot evaluation, LLM threat modelling, AI-assisted SOC work, penetration testing and deception labs matched to prerequisites.'))]
     result+=c.section(c.heading('AUDIENCES',c.l('先確認誰要學，再決定怎麼教。','Start with who is learning.'))+'<div class="grid-3">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in audiences)+'</div>',id='audiences')
     result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄。每筆保留進行狀態，方便參考主題與內容深度。','Past courses at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+training_record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
@@ -424,7 +424,7 @@ def research_projects(c):
     return c.section(c.heading('RESEARCH PROJECTS',c.l('國科會研究計畫','NSTC research projects'))+''.join(entries),id='projects')
 
 def research(c):
-    result=page_hero(c,c.l('從 AI 資安，延伸至通訊與硬體的信任。','From AI security to trust in communications and hardware.'),c.l('魏得恩／Te-En Wei（Wilbur Wei）的研究計畫與共同研究成果。既有成果涵蓋 AI Agent、零信任與風險評估；接下來規劃深耕無人機與機器人通訊資安，以及 PUF 硬體資安應用。','Research projects and co-authored publications by Te-En Wei (Wilbur Wei). Published work covers AI agents, zero trust and risk assessment. Future directions include drone and robot communication security, and PUF hardware security applications.'),[('projects',c.l('研究計畫','Projects')),('emerging-directions',c.l('未來研究方向','Future directions')),('awards',c.l('論文獎','Paper awards')),('publications',c.l('論文書目','Publications'))])
+    result=page_hero(c,c.l('從 AI 資安，延伸至通訊與硬體的信任。','From AI security to trust in communications and hardware.'),c.l('我的研究計畫與共同研究成果。既有成果涵蓋 AI Agent、零信任與風險評估；接下來規劃深耕無人機與機器人通訊資安，以及 PUF 硬體資安應用。','My research projects and co-authored publications. Published work covers AI agents, zero trust and risk assessment. Future directions include drone and robot communication security, and PUF hardware security applications.'),[('projects',c.l('研究計畫','Projects')),('emerging-directions',c.l('未來研究方向','Future directions')),('awards',c.l('論文獎','Paper awards')),('publications',c.l('論文書目','Publications'))])
     result+=f'<div class="lab-related"><div class="wrap"><span>{c.l("元智大學資訊工程學系 · M1RAGE Lab", "Yuan Ze University · M1RAGE Lab")}</span>{c.link("lab",c.l("認識實驗室與研究方向","Meet the lab"))}</div></div>'
     result+=research_projects(c)
     result+=future_research(c)
