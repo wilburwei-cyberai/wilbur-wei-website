@@ -270,6 +270,41 @@ def award_photos_section(c):
     # APO-35: speaking photos will be added here once Wilbur provides them. No placeholder image is shown.
     return c.section(head+'<div class="award-photos">'+figs+'</div>',id='award-photos',tinted=True)
 
+# APO-36 training photos: 自強基金會 computer-lab classes, supplied by Wilbur on 2026-12-17 (credit 「照片提供：魏得恩」, no link).
+# Source files 08, 09, 12 and 06 in /workspace/geo/photos_src/ctci_training_wilbur_provided/. Captions use only what the photos show; no dates or course names.
+TRAINING_PHOTOS=[
+    dict(file='ctci-training-ollama-demo.webp', width=1600, height=1200,
+         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室手持麥克風授課，身後投影畫面是 Ubuntu 虛擬機終端機執行 ollama pull gemma3:4b，前方學員背對鏡頭坐在電腦前',
+                'Wilbur Wei, Assistant Professor, Yuan Ze University, holding a microphone while teaching in a computer classroom at TCFST; the projected screen shows a terminal running ollama pull gemma3:4b, and participants sit at their computers with their backs to the camera'),
+         caption=bi('我在自強基金會的電腦教室示範用 ollama 下載並執行本地模型 gemma3:4b。',
+                    'I demonstrate how to download and run the local model gemma3:4b with Ollama in a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST).')),
+    dict(file='ctci-training-llm-defense-slide.webp', width=1600, height=1200,
+         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室前方講解，投影片標題為「LLM 作為防禦工具與其風險」，學員背對鏡頭坐在各自的電腦前',
+                'Wilbur Wei teaching at the front of a computer classroom at TCFST, with the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) on the screen and participants seated at their computers'),
+         caption=bi('我在自強基金會的電腦教室講解投影片「LLM 作為防禦工具與其風險」。',
+                    'I go through the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) with a class at TCFST.')),
+    dict(file='ctci-training-llm-usage-patterns-slide.webp', width=1600, height=1200,
+         alt=bi('魏得恩 Wilbur Wei 站在自強基金會電腦教室前方，投影片標題為「六大 LLM 使用模式（跨場景）」，學員坐在電腦前，桌上有講義',
+                'Wilbur Wei standing at the front of a computer classroom at TCFST beside the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios), with participants at their computers and handouts on the desks'),
+         caption=bi('我在自強基金會說明投影片「六大 LLM 使用模式（跨場景）」，學員在座位上跟著操作。',
+                    'I explain the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios) at TCFST while participants work at their computers.')),
+    dict(file='ctci-training-hands-on-lab.webp', width=1477, height=1108,
+         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室前方俯身查看學員的電腦畫面，其他學員背對鏡頭在各自的電腦前實作',
+                'Wilbur Wei leaning over to look at a participant’s screen at the front of a computer classroom at TCFST, while other participants work at their own computers'),
+         caption=bi('實作時間，我走到學員座位旁，一起看操作畫面。',
+                    'During the hands-on part of the class, I go over to a participant’s desk to look at their work together.')),
+]
+
+def training_photos_section(c):
+    credit=c.l('照片提供：魏得恩','Photo: courtesy of Wilbur Wei')
+    figs=''
+    for ph in TRAINING_PHOTOS:
+        figs+=(f'<figure class="training-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
+               f'<figcaption><span class="training-photo-caption">{e(c.t(ph["caption"]))}</span> '
+               f'<span class="training-photo-credit">{e(credit)}</span></figcaption></figure>')
+    head=c.heading(c.l('上課照片 / CLASSROOM PHOTOS','CLASSROOM PHOTOS'),c.l('我在自強基金會的上課照片','Photos from my classes at TCFST'))
+    return c.section(head+'<div class="training-photos">'+figs+'</div>',id='training-photos')
+
 def profile_section(c, id='about'):
     role_cards=[]
     for i,(kind,title,desc) in enumerate(ROLES,1):
@@ -415,6 +450,7 @@ def training(c):
     audiences=[(bi('主管與管理團隊','Leaders and managers'),bi('AI 應用情境排序、流程效益評估、導入風險與治理決策。','AI use-case priorities, workflow value, adoption risks and governance decisions.')),(bi('一般同仁與跨部門團隊','General staff and cross-functional teams'),bi('文件整理、企業知識查詢與 AI 工作流，搭配資料判斷、查核與安全使用。','Document workflows, internal knowledge queries and AI-assisted work, with data handling, verification and safe use.')),(bi('資安、IT 與研發團隊','Security, IT and engineering teams'),bi('AI 工具串接與試點評估、LLM 威脅建模、AI 輔助 SOC、滲透與誘捕防禦，依先備能力安排實作。','AI tool integration and pilot evaluation, LLM threat modelling, AI-assisted SOC work, penetration testing and deception labs matched to prerequisites.'))]
     result+=c.section(c.heading('AUDIENCES',c.l('先確認誰要學，再決定怎麼教。','Start with who is learning.'))+'<div class="grid-3">'+''.join(f'<article class="card"><h3>{e(c.t(t))}</h3>{paragraph(c.t(d))}</article>' for t,d in audiences)+'</div>',id='audiences')
     result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄。每筆保留進行狀態，方便參考主題與內容深度。','Past courses at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+training_record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
+    result+=training_photos_section(c)
     result+=c.section(c.heading('GOVERNMENT TRAINING',c.l('資安署相關授課經驗','Government training experience'))+training_record_list(c,['B12','B14'])+c.link('experience',c.l('查看授課與合作紀錄','View teaching and collaboration records')))
     result+=c.section(c.heading('OTHER COURSES',c.l('其他課程紀錄','Other course records'))+training_record_list(c,['B2','B15','B3']),id='other-courses')
     if c.lang=='zh':
