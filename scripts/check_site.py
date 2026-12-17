@@ -13,10 +13,13 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'content'))
 from guide_pages import GUIDES, plain, text_chunks
 from site_config import CF_ANALYTICS_TOKEN
+from courses import GUIDE_LINKS, catalog_slugs
 GUIDE_BY_SLUG_CHECK={g.slug for g in GUIDES}
 ZH_ONLY={guide.slug for guide in GUIDES}
-# 13 bilingual slugs × 2 languages, plus the Traditional Chinese-only guides.
-EXPECTED=26+len(ZH_ONLY)
+ZH_ONLY_COURSES=set(catalog_slugs())
+ZH_ONLY_ALL=ZH_ONLY|ZH_ONLY_COURSES
+# 13 bilingual slugs × 2 languages, plus Traditional Chinese-only guides and courses.
+EXPECTED=26+len(ZH_ONLY_ALL)
 SAME_AS=[
     'https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei',
     'https://www.linkedin.com/in/wilbur-d-wei-4ab923128',
@@ -64,10 +67,14 @@ for p,d in docs.items():
     assert not d.duplicate_ids,(p,d.duplicate_ids)
     assert len(d.canonical)==1 and len(d.description)==1,(p,'metadata')
     zh_only=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY
-    if zh_only:
+    zh_course=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY_COURSES
+    if zh_only or zh_course:
         assert set(d.alternates)=={'zh-Hant','x-default'},p
         assert d.alternates['x-default']==d.canonical[0],p
-        assert any(href.rstrip('/').endswith('en/guides') for href in d.links),(p,'language switcher')
+        if zh_only:
+            assert any(href.rstrip('/').endswith('en/guides') for href in d.links),(p,'language switcher')
+        else:
+            assert any(href.rstrip('/').endswith('/en') for href in d.links),(p,'course language switcher')
         assert not any('/en/'+page_slug(p) in href for href in d.links),p
     else:
         assert set(d.alternates)=={'zh-Hant','en','x-default'},p
@@ -84,7 +91,7 @@ for p,d in docs.items():
             target=docs.get(dest)
             if not target:target=Document();target.feed(dest.read_text())
             assert unquote(u.fragment) in target.ids,(p,href,'missing anchor')
-    if zh_only:
+    if zh_only or zh_course:
         continue
     partner=(ROOT/('en' if d.lang=='zh-Hant' else '')/p.relative_to(ROOT/('en' if d.lang=='en' else '')).parent/'index.html').resolve()
     other=docs[partner]
@@ -168,7 +175,7 @@ for name in ['llms.txt','llms-full.txt']:
     assert base in text and '魏得恩' in text and 'Te-En Wei' in text and 'Director' in text or name=='llms-full.txt', name
     assert '2022 R&D 100 Awards' in text, name
 assert all(url in (ROOT/'llms.txt').read_text() for url in {d.canonical[0] for d in docs.values()} if '/teaching/' not in url or True)
-assert len(root.findall('{*}url/{http://www.w3.org/1999/xhtml}link'))==(EXPECTED-len(ZH_ONLY))*3+len(ZH_ONLY)*2
+assert len(root.findall('{*}url/{http://www.w3.org/1999/xhtml}link'))==(EXPECTED-len(ZH_ONLY_ALL))*3+len(ZH_ONLY_ALL)*2
 for p,d in docs.items():
     graph=d.ld[0]['@graph']
     person=next(n for n in graph if n['@type']=='Person')
@@ -236,7 +243,7 @@ zh_llms,en_rest=llms.split('## English pages',1)
 en_llms=en_rest.split('## Optional',1)[0]
 zh_bullets=[ln for ln in zh_llms.splitlines() if ln.startswith('- [')]
 en_bullets=[ln for ln in en_llms.splitlines() if ln.startswith('- [')]
-assert len(zh_bullets)==13+len(GUIDES) and len(en_bullets)==13
+assert len(zh_bullets)==13+len(GUIDES)+len(ZH_ONLY_COURSES) and len(en_bullets)==13
 for _guide in GUIDES:
     _url='https://wilburwei.com/'+_guide.slug+'/'
     assert _url in zh_llms and _url not in en_llms, _guide.slug
@@ -528,11 +535,17 @@ for _g in GUIDES:
     assert _html.count('guide-summary')==(1 if _g.summary else 0),_g.slug
     assert _html.count('id="related"')==1,_g.slug
     _rel=_html.split('id="related"',1)[1].split('</section>',1)[0]
-    _targets=re.findall(r'href="\.\./([a-z0-9-]+)/"',_rel)
+    _hrefs=re.findall(r'href="([^"]+)"',_rel)
+    _targets=[re.fullmatch(r'\.\./([a-z0-9-]+)/',_h).group(1) for _h in _hrefs if re.fullmatch(r'\.\./([a-z0-9-]+)/',_h)]
+    _extra=[_h for _h in _hrefs if not re.fullmatch(r'\.\./([a-z0-9-]+)/',_h)]
     assert 2<=len(_targets)<=3 and len(set(_targets))==len(_targets),(_g.slug,_targets)
     for _t in _targets:
         assert _t=='who-to-call' or ('guides/'+_t) in GUIDE_BY_SLUG_CHECK,(_g.slug,_t)
         assert _t!=_g.slug.split('/')[-1],(_g.slug,'links to itself')
+    if _g.slug in GUIDE_LINKS:
+        assert _extra==['../../courses/skillspector/'],(_g.slug,_extra)
+    else:
+        assert _extra==[],(_g.slug,_extra)
 for _slug in ['guides/ai-agent-security-assessment','guides/ransomware-first-24-hours']:
     _g=next(x for x in GUIDES if x.slug==_slug); assert len(_g.summary)==3,_slug
     _html=(ROOT/_slug/'index.html').read_text()
@@ -547,6 +560,60 @@ for _lang in ['','en/']:
     assert [i['url'] for i in _il['itemListElement']]==_expect,_lang
     assert all(i['name'] for i in _il['itemListElement'])
 assert '<meta name="msvalidate.01" content="31714E4FB5E3DAE32C831C49966B973C">' in (ROOT/'index.html').read_text(),'Bing verification tag must stay on the homepage'
+
+# Online courses are Traditional Chinese only. English nav does not link to them.
+assert not (ROOT/'en/courses').exists()
+_course_index=(ROOT/'courses/index.html').read_text()
+_course=(ROOT/'courses/skillspector/index.html').read_text()
+assert '線上課程' in _course_index and 'href="skillspector/"' in _course_index
+assert 'CollectionPage' in _course_index and '#course-list' in _course_index
+assert '"@type": "Course"' in _course or '"@type":"Course"' in _course
+assert 'https://github.com/NVIDIA/SkillSpector' in _course
+assert 'https://www.apache.org/licenses/LICENSE-2.0' in _course
+assert '2026-12-17 讀取' in _course
+assert '指令與數字以官方文件最新版為準' in _course
+from courses import CATALOG_NOTE, COURSE_NOTE
+_course_main=_course.split('<main',1)[1].split('</main>',1)[0]
+_index_main=_course_index.split('<main',1)[1].split('</main>',1)[0]
+assert CATALOG_NOTE in _index_main and '這裡收錄魏得恩整理' not in _index_main
+assert '課程整理：' not in _index_main and '課程本體' not in _index_main
+assert COURSE_NOTE in _course_main and '內容改寫自 NVIDIA 官方開源專案' in _course_main
+assert '魏得恩整理' not in _course_main and '課程本體' not in _course_main
+assert '魏得恩' in _course and '元智大學資訊工程學系助理教授' in _course
+assert '魏得恩' in _course_index and '元智大學資訊工程學系助理教授' in _course_index
+assert 'muse.ai' not in _course_index.lower() and 'muse.ai' not in _course.lower()
+_llms=(ROOT/'llms.txt').read_text()
+_llms_full=(ROOT/'llms-full.txt').read_text()
+assert CATALOG_NOTE in _llms and COURSE_NOTE in _llms and '魏得恩整理' in _llms
+assert CATALOG_NOTE in _llms_full and COURSE_NOTE in _llms_full and '魏得恩整理' in _llms_full
+assert '課程本體' not in _llms and '課程本體' not in _llms_full
+assert 'muse.ai' not in _llms.lower() and 'muse.ai' not in _llms_full.lower()
+assert '魏得恩整理' not in (ROOT/'courses/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
+assert '魏得恩整理' not in (ROOT/'courses/skillspector/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
+_basics=(ROOT/'courses/skill-basics/index.html').read_text()
+_basics_main=_basics.split('<main',1)[1].split('</main>',1)[0]
+assert _basics_main.count('data-anatomy="')==6
+assert _basics_main.count('data-trigger')==4
+assert _basics_main.count('data-spotter')==4
+assert all(token in _basics_main for token in ('id="sb-name"','id="sb-description"','id="sb-steps"','id="sb-output"'))
+assert _basics_main.count('data-redflag ')==6
+assert _basics_main.count('data-quiz ')==18
+assert _basics_main.count('data-check type')==12 or _basics_main.count('data-check type="checkbox"')==12
+assert '重新整理後會回到最初的狀態' in _basics_main
+assert 'muse.ai' not in _basics.lower() and 'localStorage' not in _basics
+for _banned in ('—','–','－','―'):
+    assert _banned not in _basics_main
+assert 'https://wilburwei.com/courses/skill-basics/' in (ROOT/'llms.txt').read_text()
+for _banned in ('—','–','－','―'):
+    assert _banned not in _course.split('<main',1)[1].split('</main>',1)[0],_banned
+    assert _banned not in _course_index.split('<main',1)[1].split('</main>',1)[0],_banned
+assert 'href="../../en/"' in _course and 'View the English homepage' in _course
+assert '線上課程' in (ROOT/'index.html').read_text().split('<nav',1)[1].split('</nav>',1)[0]
+assert '線上課程' not in (ROOT/'en/index.html').read_text().split('<nav',1)[1].split('</nav>',1)[0]
+assert 'id="online-courses"' in (ROOT/'training/index.html').read_text()
+assert 'id="online-courses"' not in (ROOT/'en/training/index.html').read_text()
+assert 'https://wilburwei.com/courses/skillspector/' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/' in (ROOT/'llms-full.txt').read_text()
 
 # ---- Cloudflare Web Analytics beacon (content/site_config.py)
 _cf_token=CF_ANALYTICS_TOKEN.strip()

@@ -255,6 +255,24 @@ PAGES['guides/who-to-call'] = {
         'Who to call if cybersecurity is unclear: an advisor day to day, TWCERT/CC and police in an incident, plus rules for listed firms, SEMI E187 and personal data.'),
 }
 
+# Traditional Chinese online courses. English pages are intentionally not generated.
+# The catalog lives in content/courses.py so a new course is a list entry plus a page.
+PAGES['courses/skill-basics'] = {
+    'label': {'zh': 'Skill 入門線上課程'},
+    'title': {'zh': 'Skill 入門線上課程：搞懂 AI Agent Skill 是什麼、怎麼用、怎麼挑｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'Skill 入門繁體中文線上課程：從 skill 是什麼、長什麼樣、怎麼使用、怎麼挑，到自己做第一個簡單 skill，最後說明為什麼安裝前要先安檢。元智大學資訊工程學系助理教授魏得恩的線上課程。'},
+}
+PAGES['courses'] = {
+    'label': {'zh': '線上課程'},
+    'title': {'zh': '線上課程｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'GitHub 上有很多好用的資安工具，但不熟 GitHub 的人常常卡在第一步。所以我用 Muse 把這些工具整理成繁體中文線上課程，從安裝到實際操作一步一步帶，讓沒碰過 GitHub 的人也能上手。'},
+}
+PAGES['courses/skillspector'] = {
+    'label': {'zh': 'SkillSpector 線上課程'},
+    'title': {'zh': 'SkillSpector 線上課程：安裝 AI Agent Skill 前的安全檢查｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'NVIDIA 開源的 SkillSpector 怎麼用。繁體中文線上課程，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'},
+}
+
 # Traditional Chinese guides. English pages are intentionally not generated.
 from guide_pages import GUIDES
 for _guide in GUIDES:

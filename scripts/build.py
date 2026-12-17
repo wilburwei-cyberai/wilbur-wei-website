@@ -26,6 +26,9 @@ from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS,
 from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
 from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
+from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, catalog_slugs
+from skillspector_course import COURSE_FAQ, course_nodes, render_skillspector
+from skill_basics_course import FAQ as SKILL_BASICS_FAQ, render_skill_basics, skill_basics_nodes
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
 WHO_TO_CALL_PUBLISHED = '2026-11-15'
 WHO_TO_CALL_MODIFIED = '2026-12-17'
@@ -36,6 +39,11 @@ FAQ['guides/who-to-call'] = GUIDE_FAQ
 # New guides are Traditional Chinese only. FAQ answers in JSON-LD are the
 # approved wording; links stay in the visible page.
 ZH_ONLY = {guide.slug for guide in GUIDES}
+# Online courses have no English pages. The language switch opens the English
+# homepage, not the English guides index used by ZH_ONLY.
+ZH_ONLY_COURSES = set(catalog_slugs())
+FAQ['courses/skillspector'] = COURSE_FAQ
+FAQ['courses/skill-basics'] = SKILL_BASICS_FAQ
 for _guide in GUIDES:
     FAQ[_guide.slug] = [({'zh': question}, {'zh': plain(answer)}) for question, answer in _guide.faq]
 PAPERS = json.loads((ROOT / 'content/publications.json').read_text())
@@ -364,6 +372,8 @@ def training(c):
     result+=c.section(c.heading('COURSE RECORDS',c.l('自強基金會｜2024–2026','TCFST | 2024–2026'))+paragraph(c.l('以下為自強基金會課程紀錄。每筆保留進行狀態，方便參考主題與內容深度。','Past courses at Tze-Chiang Foundation of Science & Technology. Each entry retains its status.'))+training_record_list(c,['B1','B6','B7','B9','B10','B11','B8']),id='courses',tinted=True)
     result+=c.section(c.heading('GOVERNMENT TRAINING',c.l('資安署相關授課經驗','Government training experience'))+training_record_list(c,['B12','B14'])+c.link('experience',c.l('查看授課與合作紀錄','View teaching and collaboration records')))
     result+=c.section(c.heading('OTHER COURSES',c.l('其他課程紀錄','Other course records'))+training_record_list(c,['B2','B15','B3']),id='other-courses')
+    if c.lang=='zh':
+        result+=c.section(c.heading('ONLINE COURSES','線上課程')+paragraph('公開的線上課程放在線上課程專區，可以自行閱讀。建議先上入門，再上 SkillSpector。')+c.link('courses','前往線上課程專區')+c.link('courses/skill-basics','Skill 入門線上課程')+c.link('courses/skillspector','SkillSpector 線上課程：安裝 AI agent skill 前的安全檢查'),id='online-courses')
     result+=transformation_training(c)
     result+=c.section(c.heading('COURSEWARE',c.l('課綱之外，也準備好學習環境。','Prepare the learning environment, too.'))+paragraph(c.l('教材製作包含來源查核、學員環境實跑與情境練習設計。以合成資料或適合教學的案例支持練習，並依課程需求確認工具與版本。','Courseware development includes source verification, testing in the learner’s environment and scenario design. Exercises use synthetic data or suitable teaching cases, with tools and versions checked for each course.'))+c.link('teaching',c.l('閱讀教材與教學方法','Read the teaching approach')),id='methods',tinted=True)
     return result+faq(c,'training')
@@ -575,10 +585,20 @@ def who_to_call(c):
     return page_hero(c,c.t(GUIDE_H1),c.t(GUIDE_LEAD),anchors,crumbs=crumbs,eyebrow='WILBUR WEI / GUIDE',after_title=guide_byline(c)+date_line(c,WHO_TO_CALL_PUBLISHED,WHO_TO_CALL_MODIFIED))+owner_blocks(c,GUIDE_SECTIONS)+note+faq(c,'guides/who-to-call')+related
 
 def guide_article(c):
-    related=('相關指南',[(c.href(s),(GUIDE_BY_SLUG[s].h1 if s in GUIDE_BY_SLUG else c.t(GUIDE_H1))) for s in RELATED[c.slug]])
-    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']), guide_byline(c), related=related)
+    items=[(c.href(s),(GUIDE_BY_SLUG[s].h1 if s in GUIDE_BY_SLUG else c.t(GUIDE_H1))) for s in RELATED[c.slug]]
+    title='相關指南'
+    if c.slug in GUIDE_LINKS:
+        items.append((c.href('courses/skillspector'), 'SkillSpector 線上課程'))
+        title='相關延伸閱讀'
+    return render_guide(c, GUIDE_BY_SLUG[c.slug], c.t(PAGES['guides']['label']), guide_byline(c), related=(title, items))
 
-RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call}
+def courses_index(c):
+    cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
+    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
+    body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
+    return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
+
+RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index,'courses/skillspector':render_skillspector,'courses/skill-basics':render_skill_basics}
 for _guide in GUIDES:
     RENDERERS[_guide.slug] = guide_article
 
@@ -651,10 +671,26 @@ def schema(c):
     if c.slug=='guides':
         graph.append(guides_item_list(c))
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#guide-list'}
+    if c.slug=='courses':
+        graph.append({'@type':'ItemList','@id':c.url()+'#course-list','name':'線上課程','itemListOrder':'https://schema.org/ItemListOrderAscending','numberOfItems':len(COURSES),'itemListElement':[{'@type':'ListItem','position':i,'url':c.url(course['slug']),'name':course['title']} for i,course in enumerate(COURSES,1)]})
+        page=next(node for node in graph if node['@type']=='WebPage')
+        page['@type']='CollectionPage'
+        page['mainEntity']={'@id':c.url()+'#course-list'}
+    if c.slug=='courses/skillspector':
+        graph.extend(course_nodes(c, pid))
+        next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
+    if c.slug=='courses/skill-basics':
+        graph.extend(skill_basics_nodes(c, pid))
+        next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
     if c.slug.startswith('guides/'):
         graph.append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':c.l('首頁','Home'),'item':c.url('')},
             {'@type':'ListItem','position':2,'name':c.t(PAGES['guides']['label']),'item':c.url('guides')},
+            {'@type':'ListItem','position':3,'name':c.t(PAGES[c.slug]['label']),'item':c.url()}]})
+    elif c.slug.startswith('courses/'):
+        graph.append({'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'首頁','item':c.url('')},
+            {'@type':'ListItem','position':2,'name':c.t(PAGES['courses']['label']),'item':c.url('courses')},
             {'@type':'ListItem','position':3,'name':c.t(PAGES[c.slug]['label']),'item':c.url()}]})
     elif c.slug:
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':c.l('首頁','Home'),'item':c.url('')},{'@type':'ListItem','position':2,'name':c.t(PAGES[c.slug]['label']),'item':c.url()}]})
@@ -747,13 +783,20 @@ def analytics_beacon():
 def render(c):
     meta=PAGES[c.slug]
     lang='zh-Hant' if c.lang=='zh' else 'en'
-    nav=''.join(f'<a href="{c.href(slug)}"'+(' aria-current="page"' if c.slug==slug else '')+f'>{e(c.t(PAGES[slug]["label"]))}</a>' for slug in ['speaking','training','consulting','advisor','guides','transformation','experience','research','lab','about'])
+    nav_slugs=['speaking','training','courses','consulting','advisor','guides','transformation','experience','research','lab','about']
+    if c.lang=='en':
+        nav_slugs=[slug for slug in nav_slugs if slug not in ZH_ONLY_COURSES]
+    nav=''.join(f'<a href="{c.href(slug)}"'+(' aria-current="page"' if c.slug==slug else '')+f'>{e(c.t(PAGES[slug]["label"]))}</a>' for slug in nav_slugs)
     # Zh-only guides have no English page. The switcher opens the English
     # guides index instead of a missing translation, and hreflang does not
-    # claim an en alternate.
-    if c.slug in ZH_ONLY:
-        language = c.href('guides', 'en')
-        language_label = 'View the English guides'
+    # claim an en alternate. Online courses do the same with the English homepage.
+    if c.slug in ZH_ONLY or c.slug in ZH_ONLY_COURSES:
+        if c.slug in ZH_ONLY_COURSES:
+            language = c.href('', 'en')
+            language_label = 'View the English homepage'
+        else:
+            language = c.href('guides', 'en')
+            language_label = 'View the English guides'
         alternates=''.join(f'<link rel="alternate" hreflang="{hl}" href="{e(c.url())}">' for hl in ('zh-Hant', 'x-default'))
         locale_alt = ''
     else:
@@ -762,6 +805,20 @@ def render(c):
         alternates=''.join(f'<link rel="alternate" hreflang="{hl}" href="{e(c.url(lang=l))}">' for hl,l in [('zh-Hant','zh'),('en','en'),('x-default','zh')])
         locale_alt=f'<meta property="og:locale:alternate" content="{c.l("en_US","zh_TW")}">\n'
     body=RENDERERS[c.slug](c)
+    course_assets=f'<script defer src="{c.asset("site.js")}"></script>\n'
+    if c.slug=='courses/skillspector':
+        course_assets=(
+            f'<link rel="stylesheet" href="{c.asset("course.css")}">\n'
+            f'<script defer src="{c.asset("site.js")}"></script>\n'
+            f'<script defer src="{c.asset("course.js")}"></script>\n'
+        )
+    elif c.slug=='courses/skill-basics':
+        course_assets=(
+            f'<link rel="stylesheet" href="{c.asset("course.css")}">\n'
+            f'<script defer src="{c.asset("site.js")}"></script>\n'
+            f'<script defer src="{c.asset("skill-basics.js")}"></script>\n'
+        )
+    body_class=' '.join(part for part in ['lab-page' if c.slug=='lab' else '', 'course-page' if c.slug in ('courses/skillspector','courses/skill-basics') else ''] if part)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -795,10 +852,9 @@ def render(c):
 <link rel="stylesheet" href="{FONTS_CSS}">
 <link rel="stylesheet" href="{c.asset('site.css')}">
 <link rel="stylesheet" href="{c.asset('lab.css')}">
-<script defer src="{c.asset('site.js')}"></script>
-<script type="application/ld+json">{json.dumps(schema(c),ensure_ascii=False).replace('</','<\\/')}</script>
+{course_assets}<script type="application/ld+json">{json.dumps(schema(c),ensure_ascii=False).replace('</','<\\/')}</script>
 </head>
-<body{' class="lab-page"' if c.slug == 'lab' else ''}>
+<body{f' class="{body_class}"' if body_class else ''}>
 <a class="skip" href="#main">{c.l('跳到主要內容','Skip to main content')}</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="{c.href()}"><strong>Wilbur Wei</strong><span>AI SECURITY · 魏得恩</span></a><button class="nav-toggle" type="button" aria-label="{c.l('切換導覽選單','Toggle navigation')}" aria-controls="site-nav" aria-expanded="false" hidden>☰</button><nav class="nav-links" id="site-nav" aria-label="{c.l('主要導覽','Main navigation')}">{nav}<a class="nav-contact" href="#contact">{c.l('聯絡','Contact')}</a><a class="language" href="{language}" lang="{c.l('en','zh-Hant')}" hreflang="{c.l('en','zh-Hant')}" aria-label="{e(language_label)}">{c.l('EN','繁中')}</a></nav></div></header>
 <main id="main">{body}{contact(c)}</main>
@@ -838,11 +894,17 @@ def llms_txt(base):
         if lang=='zh':
             insert=slugs.index('guides/who-to-call')+1
             slugs[insert:insert]=[guide.slug for guide in GUIDES]
+            training_at=slugs.index('training')+1
+            slugs[training_at:training_at]=catalog_slugs()
         return slugs
     def llms_line(c, s):
         desc=c.t(PAGES[s]['description'])
         if s=='lab':
             desc=desc+' '+community_llms_suffix(c.lang)
+        if s=='courses':
+            desc='魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
+        elif s=='courses/skillspector':
+            desc='NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'+COURSE_NOTE
         return f"- [{c.t(PAGES[s]['label'])}]({c.url(s)}): {desc}"
     out+=[llms_line(zh,s) for s in llms_slugs('zh')]
     out+=['','## English pages','']
@@ -877,6 +939,16 @@ def llms_full_txt(base):
         out+=['','### '+c.l('演講、授課與教材紀錄','Speaking, teaching and courseware records')+f' ({c.url("experience")})','']
         for r in sorted((r for r in RECORDS if r['status']!='preparation'),key=lambda r:-(r['year'] or 0)):
             out.append(f'- [{STATUS[r["status"]][lang]}] {r["year"]}｜{c.t(r["title"])}｜{c.t(r["org"])}｜{c.t(r["meta"])}' if lang=='zh' else f'- [{STATUS[r["status"]][lang]}] {r["year"]} · {c.t(r["title"])} · {c.t(r["org"])} · {c.t(r["meta"])}')
+        if lang=='zh':
+            out+=['### 線上課程','',
+                  CATALOG_NOTE,
+                  COURSE_NOTE,
+                  'SkillSpector 是 NVIDIA 開源的 AI agent skill 安全掃描器，以 Apache License 2.0 授權：https://github.com/NVIDIA/SkillSpector',
+                  'SkillSpector 線上課程由魏得恩整理，改寫自該專案 README（2026-12-17 讀取）。指令與數字以官方文件最新版為準。',
+                  'Skill 入門線上課程由魏得恩製作，從 skill 是什麼講到怎麼使用、怎麼挑、自己做第一個，以及為什麼安裝前要安檢。路徑與指令查證於 2026-12-17。',
+                  f'專區：{base}courses/',
+                  f'入門課：{base}courses/skill-basics/',
+                  f'課程：{base}courses/skillspector/','']
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']
         if lang=='zh':
@@ -899,7 +971,7 @@ def build(base):
     urls=[]
     for lang in ['zh','en']:
         for slug in PAGES:
-            if lang=='en' and slug in ZH_ONLY:
+            if lang=='en' and slug in ZH_ONLY | ZH_ONLY_COURSES:
                 continue
             c=Page(slug,lang,base)
             dst=ROOT/directory(slug,lang)/'index.html'
@@ -913,11 +985,11 @@ def build(base):
     tree=ET.Element(ns+'urlset')
     for lang in ['zh','en']:
         for slug in PAGES:
-            if lang=='en' and slug in ZH_ONLY:
+            if lang=='en' and slug in ZH_ONLY | ZH_ONLY_COURSES:
                 continue
             c=Page(slug,lang,base)
             node=ET.SubElement(tree,ns+'url');ET.SubElement(node,ns+'loc').text=c.url();ET.SubElement(node,ns+'lastmod').text=page_lastmod(slug,lang)
-            alternates=[('zh-Hant','zh'),('x-default','zh')] if slug in ZH_ONLY else [('zh-Hant','zh'),('en','en'),('x-default','zh')]
+            alternates=[('zh-Hant','zh'),('x-default','zh')] if slug in ZH_ONLY or slug in ZH_ONLY_COURSES else [('zh-Hant','zh'),('en','en'),('x-default','zh')]
             for hl,l in alternates:
                 ET.SubElement(node,xns+'link',{'rel':'alternate','hreflang':hl,'href':c.url(lang=l)})
     ET.ElementTree(tree).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
