@@ -798,6 +798,7 @@ def render_skillspector(c):
         f'<div class="breadcrumbs">{crumbs}</div>'
         '<span class="eyebrow">WILBUR WEI / ONLINE COURSE</span>'
         '<h1>SkillSpector 線上課程</h1>'
+        + f'<p>如果你還沒用過 skill，建議先上 <a href="{c.href("courses/skill-basics")}">Skill 入門線上課程</a>（6 課），再回來看這門課。</p>'
         + _p('AI agent skill 是給 Claude Code、Codex CLI、Gemini CLI 這類 AI 代理工具用的擴充包。裝上之後，代理會照 skill 的說明去讀檔案、執行指令或連線，所以安裝前先檢查內容，是一個值得養成的習慣。這門課帶你用 NVIDIA 開源的 SkillSpector，在安裝 skill 之前做安全檢查，並學會看懂掃描報告、做出安裝決定。')
         + _p(COURSE_NOTE)
         + callout + _attribution() + nav

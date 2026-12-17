@@ -590,6 +590,20 @@ assert '課程本體' not in _llms and '課程本體' not in _llms_full
 assert 'muse.ai' not in _llms.lower() and 'muse.ai' not in _llms_full.lower()
 assert '魏得恩整理' not in (ROOT/'courses/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
 assert '魏得恩整理' not in (ROOT/'courses/skillspector/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
+_basics=(ROOT/'courses/skill-basics/index.html').read_text()
+_basics_main=_basics.split('<main',1)[1].split('</main>',1)[0]
+assert _basics_main.count('data-anatomy="')==6
+assert _basics_main.count('data-trigger')==4
+assert _basics_main.count('data-spotter')==4
+assert all(token in _basics_main for token in ('id="sb-name"','id="sb-description"','id="sb-steps"','id="sb-output"'))
+assert _basics_main.count('data-redflag ')==6
+assert _basics_main.count('data-quiz ')==18
+assert _basics_main.count('data-check type')==12 or _basics_main.count('data-check type="checkbox"')==12
+assert '重新整理後會回到最初的狀態' in _basics_main
+assert 'muse.ai' not in _basics.lower() and 'localStorage' not in _basics
+for _banned in ('—','–','－','―'):
+    assert _banned not in _basics_main
+assert 'https://wilburwei.com/courses/skill-basics/' in (ROOT/'llms.txt').read_text()
 for _banned in ('—','–','－','―'):
     assert _banned not in _course.split('<main',1)[1].split('</main>',1)[0],_banned
     assert _banned not in _course_index.split('<main',1)[1].split('</main>',1)[0],_banned

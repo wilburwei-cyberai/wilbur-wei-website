@@ -28,6 +28,7 @@ from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
 from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, catalog_slugs
 from skillspector_course import COURSE_FAQ, course_nodes, render_skillspector
+from skill_basics_course import FAQ as SKILL_BASICS_FAQ, render_skill_basics, skill_basics_nodes
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
 WHO_TO_CALL_PUBLISHED = '2026-11-15'
 WHO_TO_CALL_MODIFIED = '2026-12-17'
@@ -42,6 +43,7 @@ ZH_ONLY = {guide.slug for guide in GUIDES}
 # homepage, not the English guides index used by ZH_ONLY.
 ZH_ONLY_COURSES = set(catalog_slugs())
 FAQ['courses/skillspector'] = COURSE_FAQ
+FAQ['courses/skill-basics'] = SKILL_BASICS_FAQ
 for _guide in GUIDES:
     FAQ[_guide.slug] = [({'zh': question}, {'zh': plain(answer)}) for question, answer in _guide.faq]
 PAPERS = json.loads((ROOT / 'content/publications.json').read_text())
@@ -371,7 +373,7 @@ def training(c):
     result+=c.section(c.heading('GOVERNMENT TRAINING',c.l('資安署相關授課經驗','Government training experience'))+training_record_list(c,['B12','B14'])+c.link('experience',c.l('查看授課與合作紀錄','View teaching and collaboration records')))
     result+=c.section(c.heading('OTHER COURSES',c.l('其他課程紀錄','Other course records'))+training_record_list(c,['B2','B15','B3']),id='other-courses')
     if c.lang=='zh':
-        result+=c.section(c.heading('ONLINE COURSES','線上課程')+paragraph('公開的線上課程放在線上課程專區，可以自行閱讀。這一區目前有 SkillSpector 線上課程，說明安裝 AI agent skill 之前的安全檢查。')+c.link('courses','前往線上課程專區')+c.link('courses/skillspector','SkillSpector 線上課程：安裝 AI agent skill 前的安全檢查'),id='online-courses')
+        result+=c.section(c.heading('ONLINE COURSES','線上課程')+paragraph('公開的線上課程放在線上課程專區，可以自行閱讀。建議先上入門，再上 SkillSpector。')+c.link('courses','前往線上課程專區')+c.link('courses/skill-basics','Skill 入門線上課程')+c.link('courses/skillspector','SkillSpector 線上課程：安裝 AI agent skill 前的安全檢查'),id='online-courses')
     result+=transformation_training(c)
     result+=c.section(c.heading('COURSEWARE',c.l('課綱之外，也準備好學習環境。','Prepare the learning environment, too.'))+paragraph(c.l('教材製作包含來源查核、學員環境實跑與情境練習設計。以合成資料或適合教學的案例支持練習，並依課程需求確認工具與版本。','Courseware development includes source verification, testing in the learner’s environment and scenario design. Exercises use synthetic data or suitable teaching cases, with tools and versions checked for each course.'))+c.link('teaching',c.l('閱讀教材與教學方法','Read the teaching approach')),id='methods',tinted=True)
     return result+faq(c,'training')
@@ -592,11 +594,11 @@ def guide_article(c):
 
 def courses_index(c):
     cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
-    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
+    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
     return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
-RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index,'courses/skillspector':render_skillspector}
+RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index,'courses/skillspector':render_skillspector,'courses/skill-basics':render_skill_basics}
 for _guide in GUIDES:
     RENDERERS[_guide.slug] = guide_article
 
@@ -676,6 +678,9 @@ def schema(c):
         page['mainEntity']={'@id':c.url()+'#course-list'}
     if c.slug=='courses/skillspector':
         graph.extend(course_nodes(c, pid))
+        next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
+    if c.slug=='courses/skill-basics':
+        graph.extend(skill_basics_nodes(c, pid))
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
     if c.slug.startswith('guides/'):
         graph.append({'@type':'BreadcrumbList','itemListElement':[
@@ -807,7 +812,13 @@ def render(c):
             f'<script defer src="{c.asset("site.js")}"></script>\n'
             f'<script defer src="{c.asset("course.js")}"></script>\n'
         )
-    body_class=' '.join(part for part in ['lab-page' if c.slug=='lab' else '', 'course-page' if c.slug=='courses/skillspector' else ''] if part)
+    elif c.slug=='courses/skill-basics':
+        course_assets=(
+            f'<link rel="stylesheet" href="{c.asset("course.css")}">\n'
+            f'<script defer src="{c.asset("site.js")}"></script>\n'
+            f'<script defer src="{c.asset("skill-basics.js")}"></script>\n'
+        )
+    body_class=' '.join(part for part in ['lab-page' if c.slug=='lab' else '', 'course-page' if c.slug in ('courses/skillspector','courses/skill-basics') else ''] if part)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -934,7 +945,9 @@ def llms_full_txt(base):
                   COURSE_NOTE,
                   'SkillSpector 是 NVIDIA 開源的 AI agent skill 安全掃描器，以 Apache License 2.0 授權：https://github.com/NVIDIA/SkillSpector',
                   'SkillSpector 線上課程由魏得恩整理，改寫自該專案 README（2026-12-17 讀取）。指令與數字以官方文件最新版為準。',
+                  'Skill 入門線上課程由魏得恩製作，從 skill 是什麼講到怎麼使用、怎麼挑、自己做第一個，以及為什麼安裝前要安檢。路徑與指令查證於 2026-12-17。',
                   f'專區：{base}courses/',
+                  f'入門課：{base}courses/skill-basics/',
                   f'課程：{base}courses/skillspector/','']
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']

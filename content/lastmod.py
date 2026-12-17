@@ -27,6 +27,7 @@ PAGE_LASTMOD = {
     ('training', 'zh'): '2026-12-17',
     ('training', 'en'): '2026-12-17',
     ('courses', 'zh'): '2026-12-17',
+    ('courses/skill-basics', 'zh'): '2026-12-17',
     ('courses/skillspector', 'zh'): '2026-12-17',
     ('consulting', 'zh'): '2026-12-17',
     ('consulting', 'en'): '2026-12-17',

@@ -18,6 +18,11 @@ COURSE_NOTE = '這門課是我用 Muse 把 GitHub 上的 SkillSpector 做成線�
 
 COURSES = [
     {
+        'slug': 'courses/skill-basics',
+        'title': 'Skill 入門線上課程',
+        'summary': '從 skill 是什麼、長什麼樣、怎麼使用、怎麼挑，到自己做第一個簡單 skill，最後說明為什麼安裝前要先安檢。',
+    },
+    {
         'slug': 'courses/skillspector',
         'title': 'SkillSpector 線上課程',
         'summary': '安裝 AI agent skill 之前，用 NVIDIA 開源的 SkillSpector 做安全檢查，並學會看懂報告與安裝決定。',

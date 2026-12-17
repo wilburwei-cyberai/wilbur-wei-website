@@ -257,6 +257,11 @@ PAGES['guides/who-to-call'] = {
 
 # Traditional Chinese online courses. English pages are intentionally not generated.
 # The catalog lives in content/courses.py so a new course is a list entry plus a page.
+PAGES['courses/skill-basics'] = {
+    'label': {'zh': 'Skill 入門線上課程'},
+    'title': {'zh': 'Skill 入門線上課程：搞懂 AI Agent Skill 是什麼、怎麼用、怎麼挑｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'Skill 入門繁體中文線上課程：從 skill 是什麼、長什麼樣、怎麼使用、怎麼挑，到自己做第一個簡單 skill，最後說明為什麼安裝前要先安檢。元智大學資訊工程學系助理教授魏得恩的線上課程。'},
+}
 PAGES['courses'] = {
     'label': {'zh': '線上課程'},
     'title': {'zh': '線上課程｜魏得恩 Wilbur Wei'},

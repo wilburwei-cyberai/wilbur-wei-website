@@ -1,3 +1,9 @@
+# 2026-12-17（Skill 入門線上課程）
+
+線上課程專區新增第二門課 /courses/skill-basics/。六課、結構探索器、兩組判斷練習、SKILL.md 產生器、紅旗圖鑑、18 題小測驗與 12 項清單都在同一頁。列表把入門課放在 SkillSpector 前面，並寫明建議先上入門。沒有 muse 連結。可見中文不用破折號。
+
+---
+
 # 2026-12-17（線上課程專區）
 
 新增繁體中文「線上課程」專區 /courses/，以及 SkillSpector 線上課程 /courses/skillspector/。課程說明 NVIDIA 開源的 AI agent skill 安全掃描器 SkillSpector。內容改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取，Apache License 2.0），並附 GitHub 與授權連結。專區首頁與課程頁用第一人稱說明這些課是用 Muse 把 GitHub 工具做成的，沒有連到 Muse。可見文字不寫「魏得恩整理」。中文導覽加入「線上課程」。英文站沒有對應頁，這些頁的語言切換連到英文首頁，hreflang 只列 zh-Hant 與 x-default。企業內訓頁與兩篇 AI Agent 指南加入內連。sitemap、llms.txt、llms-full.txt 由建置帶入。Person、sameAs 不變。
