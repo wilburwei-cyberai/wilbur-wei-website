@@ -21,9 +21,11 @@
 - [關於](https://wilburwei.com/about/): 企業的資安幕僚，守住公司的營運與信任。認識魏得恩 Wilbur Wei：元智大學資訊工程學系助理教授，學術署名 Te-En Wei。連結學術、政府稽核與企業實務，提供 AI 資安演講、內訓與顧問，並延伸至 AI 賦能轉型。
 - [演講](https://wilburwei.com/speaking/): 為企業、產業公協會與教育機構安排 AI 資安演講，主題包含 AI 工具安全使用、AI Agent 攻防、零信任，並提供 AI 賦能轉型與流程優化方向。查看魏得恩 Wilbur Wei 的代表演講紀錄。
 - [企業內訓](https://wilburwei.com/training/): 從 AI 安全使用、LLM 威脅建模與 SOC 實作，到企業 AI 工作流與流程改善。元智大學資訊工程學系助理教授魏得恩 Wilbur Wei 依主管、一般同仁與技術團隊設計資安及 AI 應用內訓。
-- [線上課程](https://wilburwei.com/courses/): 魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。GitHub 上有很多好用的資安工具，但不熟 GitHub 的人常常卡在第一步。所以我用 Muse 把這些工具整理成繁體中文線上課程，從安裝到實際操作一步一步帶，讓沒碰過 GitHub 的人也能上手。
+- [線上課程](https://wilburwei.com/courses/): 我整理的繁體中文線上課程。目前開設 Skill 入門、SkillSpector、Casbin Editor 與 OpenRefine。SkillSpector 教你在安裝 AI agent skill 之前做安全檢查。GitHub 上有很多好用的資安工具，但不熟 GitHub 的人常常卡在第一步。所以我用 Muse 把這些工具整理成繁體中文線上課程，從安裝到實際操作一步一步帶，讓沒碰過 GitHub 的人也能上手。
 - [Skill 入門線上課程](https://wilburwei.com/courses/skill-basics/): Skill 入門繁體中文線上課程：從 skill 是什麼、長什麼樣、怎麼使用、怎麼挑，到自己做第一個簡單 skill，最後說明為什麼安裝前要先安檢。元智大學資訊工程學系助理教授魏得恩的線上課程。
 - [SkillSpector 線上課程](https://wilburwei.com/courses/skillspector/): NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。這門課是我用 Muse 把 GitHub 上的 SkillSpector 做成線上課程，方便不熟 GitHub 的人也能上手使用。
+- [Casbin Editor 線上課程](https://wilburwei.com/courses/casbin-editor/): Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。
+- [OpenRefine 線上課程](https://wilburwei.com/courses/openrefine/): OpenRefine 繁體中文線上課程：把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 到對照、匯出與操作重用。元智大學資訊工程學系助理教授魏得恩的線上課程。
 - [顧問](https://wilburwei.com/consulting/): 魏得恩 Wilbur Wei 提供 AI Agent 安全、零信任、AD 風險與資安治理顧問，並協助企業盤點 AI 導入與流程改善需求，討論評估範圍及可執行的優先順序。
 - [資安幕僚](https://wilburwei.com/advisor/): 企業主資安幕僚站在老闆身邊，把資安風險翻成停工、罰則、商譽與客戶信任的語言，幫忙排優先順序。說明適合誰、做什麼、不做什麼。
 - [指南](https://wilburwei.com/guides/): 給企業主的資安指南。用老闆聽得懂的方式，說明平常、出事與合規分別該找誰，並連到企業主資安幕僚說明與官方來源。

@@ -28,7 +28,67 @@ COURSES = [
         'title': 'SkillSpector 線上課程',
         'summary': '安裝 AI agent skill 之前，用 NVIDIA 開源的 SkillSpector 做安全檢查，並學會看懂報告與安裝決定。',
     },
+    {
+        'slug': 'courses/casbin-editor',
+        'title': 'Casbin Editor 線上課程',
+        'summary': '我帶你在瀏覽器裡寫 Casbin 的授權模型與政策，從 PERM、policy、ACL、RBAC 走到 ABAC、matcher 函數與整合上線。',
+    },
+    {
+        'slug': 'courses/openrefine',
+        'title': 'OpenRefine 線上課程',
+        'summary': '我帶你用 OpenRefine 把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 走到對照、匯出與操作重用。',
+    },
 ]
+
+# JSON-LD for the single-file courses. teaches is each lesson title.
+RAW_COURSE_DETAILS = {
+    'courses/casbin-editor': {
+        'name': 'Casbin Editor 線上課程',
+        'description': '繁體中文線上課程，在瀏覽器撰寫 Casbin 授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。課程由元智大學資訊工程學系助理教授、M1RAGE Lab 主持人魏得恩製作。',
+        'teaches': [
+            'Casbin 與 Casbin Editor 是什麼、解決什麼授權問題',
+            'Model 概念：PERM 與 model.conf 結構',
+            'Policy 寫法：p、g 規則與 policy.csv',
+            '用 Editor 建立並測試 ACL／RBAC 範例',
+            'ABAC、matcher 與常用函數',
+            '匯出並整合到應用程式、常見錯誤與安全注意事項',
+        ],
+    },
+    'courses/openrefine': {
+        'name': 'OpenRefine 線上課程',
+        'description': '繁體中文線上課程，用 OpenRefine 把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 到對照、匯出與操作重用。課程由元智大學資訊工程學系助理教授、M1RAGE Lab 主持人魏得恩製作。',
+        'teaches': [
+            'OpenRefine 是什麼？安裝與啟動',
+            '匯入資料與建立專案',
+            '用 Facet 與 Filter 探索資料',
+            '用 Cluster 清理不一致的文字值',
+            '用 GREL 做欄位轉換',
+            'Reconciliation、匯出與操作歷史重用',
+        ],
+    },
+}
+
+
+def raw_course_nodes(c, pid):
+    detail = RAW_COURSE_DETAILS[c.slug]
+    url = c.url()
+    return [{
+        '@type': 'Course',
+        '@id': url + '#course',
+        'name': detail['name'],
+        'description': detail['description'],
+        'url': url,
+        'inLanguage': 'zh-Hant',
+        'provider': {'@id': pid},
+        'author': {'@id': pid},
+        'teaches': list(detail['teaches']),
+        'hasCourseInstance': {
+            '@type': 'CourseInstance',
+            'courseMode': 'online',
+            'inLanguage': 'zh-Hant',
+            'instructor': {'@id': pid},
+        },
+    }]
 
 # Guides that should offer this course in their related-reading list.
 GUIDE_LINKS = (

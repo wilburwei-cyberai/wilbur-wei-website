@@ -272,6 +272,16 @@ PAGES['courses/skillspector'] = {
     'title': {'zh': 'SkillSpector 線上課程：安裝 AI Agent Skill 前的安全檢查｜魏得恩 Wilbur Wei'},
     'description': {'zh': 'NVIDIA 開源的 SkillSpector 怎麼用。繁體中文線上課程，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'},
 }
+PAGES['courses/casbin-editor'] = {
+    'label': {'zh': 'Casbin Editor 線上課程'},
+    'title': {'zh': 'Casbin Editor 線上課程：用瀏覽器寫授權模型與政策｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。'},
+}
+PAGES['courses/openrefine'] = {
+    'label': {'zh': 'OpenRefine 線上課程'},
+    'title': {'zh': 'OpenRefine 線上課程：把髒資料整理成可用的資料｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'OpenRefine 繁體中文線上課程：把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 到對照、匯出與操作重用。元智大學資訊工程學系助理教授魏得恩的線上課程。'},
+}
 
 # Traditional Chinese guides. English pages are intentionally not generated.
 from guide_pages import GUIDES

@@ -20,7 +20,7 @@ ZH_ONLY={guide.slug for guide in GUIDES}
 ZH_ONLY_COURSES=set(catalog_slugs())
 ZH_ONLY_ALL=ZH_ONLY|ZH_ONLY_COURSES
 # Muse single-file courses are copied at build time. They are not the site template.
-RAW_COURSES={'courses/skill-basics','courses/skillspector'}
+RAW_COURSES={'courses/skill-basics','courses/skillspector','courses/casbin-editor','courses/openrefine'}
 def raw_course(path):
     rel=path.relative_to(ROOT).as_posix()
     return page_slug(path) in RAW_COURSES and not rel.startswith('en/')
@@ -660,14 +660,31 @@ assert 'SKILL.md 產生器' in _basics and 'id="builder-name"' in _basics
 assert 'muse' not in _basics.lower() and 'localStorage' not in _basics
 assert 'href="/courses/"' in _basics and '← 線上課程' in _basics and 'wilburwei.com' in _basics
 assert 'href="/courses/"' in _course and '← 線上課程' in _course and 'wilburwei.com' in _course
+assert '建議先上入門，再上 SkillSpector（8 課）。' in _course_index
+assert 'href="casbin-editor/"' in _course_index and 'href="openrefine/"' in _course_index
+_casbin=(ROOT/'courses/casbin-editor/index.html').read_text()
+_refine=(ROOT/'courses/openrefine/index.html').read_text()
+assert 'href="/courses/"' in _casbin and '← 線上課程' in _casbin and 'wilburwei.com' in _casbin
+assert 'href="/courses/"' in _refine and '← 線上課程' in _refine and 'wilburwei.com' in _refine
+assert '"@type": "Course"' in _casbin and 'M1RAGE Lab' in _casbin and '元智大學資訊工程學系助理教授' in _casbin
+assert '"@type": "Course"' in _refine and 'M1RAGE Lab' in _refine and '元智大學資訊工程學系助理教授' in _refine
+assert 'Casbin 與 Casbin Editor 是什麼、解決什麼授權問題' in _casbin
+assert 'OpenRefine 是什麼？安裝與啟動' in _refine
+assert 'muse' not in _casbin.lower() and 'muse' not in _refine.lower()
 _raw_sha={
     'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
     'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
+    'casbin-editor.html':'0e8f7ad01e537a0ecefbdbc483b9f4b59ca64cf3973fe4ef9d4a66aa394788a4',
+    'openrefine.html':'25e0fce375b52f396829084d72f9bda9115d572f857993fc61778fc549a4e532',
 }
 for _name,_expect in _raw_sha.items():
     _got=hashlib.sha256((ROOT/'content'/'courses_raw'/_name).read_bytes()).hexdigest()
     assert _got==_expect,(_name,'export bytes changed',_got)
 assert 'https://wilburwei.com/courses/skill-basics/' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/casbin-editor/' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/openrefine/' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/casbin-editor/' in (ROOT/'llms-full.txt').read_text()
+assert 'https://wilburwei.com/courses/openrefine/' in (ROOT/'llms-full.txt').read_text()
 # The export's dash punctuation is inside the course script. The main slice the
 # checker reads has none, so these pages stay under the same dash check.
 for _banned in ('—','–','－','―'):

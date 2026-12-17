@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>Casbin Editor 線上課程：用瀏覽器寫授權模型與政策｜魏得恩 Wilbur Wei</title>
+<meta name="description" content="Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<link rel="canonical" href="https://wilburwei.com/courses/casbin-editor/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wilburwei.com/courses/casbin-editor/">
+<link rel="alternate" hreflang="x-default" href="https://wilburwei.com/courses/casbin-editor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wilbur Wei · AI Security">
+<meta property="og:title" content="Casbin Editor 線上課程：用瀏覽器寫授權模型與政策｜魏得恩 Wilbur Wei">
+<meta property="og:description" content="Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<meta property="og:url" content="https://wilburwei.com/courses/casbin-editor/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://wilburwei.com/assets/social-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wilbur Wei — AI Security · Speaking · Training · Consulting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Casbin Editor 線上課程：用瀏覽器寫授權模型與政策｜魏得恩 Wilbur Wei">
+<meta name="twitter:description" content="Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<meta name="twitter:image" content="https://wilburwei.com/assets/social-card-v2.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://wilburwei.com/#person", "name": "魏得恩", "alternateName": ["Wilbur Wei", "Te-En Wei", "魏得恩"], "url": "https://wilburwei.com/about/", "description": "企業的資安幕僚，守住公司的營運與信任。魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。", "jobTitle": "元智大學資訊工程學系助理教授", "hasOccupation": [{"@type": "Occupation", "name": "助理教授"}, {"@type": "Occupation", "name": "AI 資安講師與顧問"}], "worksFor": {"@type": "Organization", "@id": "https://www.cse.yzu.edu.tw/#organization", "name": "元智大學資訊工程學系", "url": "https://www.cse.yzu.edu.tw/", "parentOrganization": {"@type": "CollegeOrUniversity", "@id": "https://www.yzu.edu.tw/#organization", "name": "元智大學", "url": "https://www.yzu.edu.tw/"}}, "affiliation": [{"@type": "OrganizationRole", "roleName": "主持人", "affiliation": {"@type": "Organization", "@id": "https://wilburwei.com/lab/#organization", "name": "M1RAGE Lab", "alternateName": "代理人紅隊攻防實境實驗室", "url": "https://wilburwei.com/lab/"}}, {"@type": "OrganizationRole", "roleName": "名譽理事長", "affiliation": {"@type": "Organization", "@id": "https://twsmeisa.org/#organization", "name": "台灣中小企業資訊安全協會", "alternateName": ["TWSMEISA", "Taiwan Small and Medium Enterprise Information Security Association"], "url": "https://twsmeisa.org/"}}], "memberOf": [{"@type": "OrganizationRole", "roleName": "名譽理事長", "memberOf": {"@type": "Organization", "@id": "https://twsmeisa.org/#organization", "name": "台灣中小企業資訊安全協會", "alternateName": ["TWSMEISA", "Taiwan Small and Medium Enterprise Information Security Association"], "url": "https://twsmeisa.org/"}}, {"@type": "OrganizationRole", "roleName": "資安稽核委員", "memberOf": {"@type": "GovernmentOrganization", "@id": "https://www.mohw.gov.tw/#organization", "name": "衛生福利部", "url": "https://www.mohw.gov.tw/"}}], "knowsAbout": ["AI Agent 資安", "生成式 AI 資安", "LLM 威脅建模", "零信任架構", "Active Directory 資安", "AI 輔助資安防禦", "資安治理與 ISO 27001", "AI 賦能轉型", "企業流程優化"], "award": ["2022 R&D 100 Awards（全球百大科技研發獎）", "CISC 2026 最佳論文獎（AHAF）", "CISC 2026 佳作論文獎（HMELF）", "CISC 2025 佳作論文獎（STIE-ZTA）"], "email": "wilbur.wei.cyberai@gmail.com", "sameAs": ["https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei", "https://www.linkedin.com/in/wilbur-d-wei-4ab923128", "https://wilburwei.com/lab/"]}, {"@type": "WebSite", "@id": "https://wilburwei.com/#website", "url": "https://wilburwei.com/", "name": "Wilbur Wei · AI Security", "alternateName": ["魏得恩 Wilbur Wei", "Wilbur Wei · 魏得恩"], "description": "企業的資安幕僚，守住公司的營運與信任。魏得恩 Wilbur Wei，元智大學資訊工程學系助理教授、AI 資安講師與顧問。提供 AI Agent 安全、零信任與資安治理的演講、企業內訓及顧問合作，並延伸至 AI 賦能轉型與企業流程優化。", "inLanguage": ["zh-Hant", "en"], "publisher": {"@id": "https://wilburwei.com/#person"}}, {"@type": "WebPage", "@id": "https://wilburwei.com/courses/casbin-editor/#webpage", "url": "https://wilburwei.com/courses/casbin-editor/", "name": "Casbin Editor 線上課程：用瀏覽器寫授權模型與政策｜魏得恩 Wilbur Wei", "description": "Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。", "inLanguage": "zh-Hant", "isPartOf": {"@id": "https://wilburwei.com/#website"}, "about": {"@id": "https://wilburwei.com/#person"}, "mainEntity": {"@id": "https://wilburwei.com/courses/casbin-editor/#course"}}, {"@type": "Course", "@id": "https://wilburwei.com/courses/casbin-editor/#course", "name": "Casbin Editor 線上課程", "description": "繁體中文線上課程，在瀏覽器撰寫 Casbin 授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。課程由元智大學資訊工程學系助理教授、M1RAGE Lab 主持人魏得恩製作。", "url": "https://wilburwei.com/courses/casbin-editor/", "inLanguage": "zh-Hant", "provider": {"@id": "https://wilburwei.com/#person"}, "author": {"@id": "https://wilburwei.com/#person"}, "teaches": ["Casbin 與 Casbin Editor 是什麼、解決什麼授權問題", "Model 概念：PERM 與 model.conf 結構", "Policy 寫法：p、g 規則與 policy.csv", "用 Editor 建立並測試 ACL／RBAC 範例", "ABAC、matcher 與常用函數", "匯出並整合到應用程式、常見錯誤與安全注意事項"], "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "inLanguage": "zh-Hant", "instructor": {"@id": "https://wilburwei.com/#person"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://wilburwei.com/"}, {"@type": "ListItem", "position": 2, "name": "線上課程", "item": "https://wilburwei.com/courses/"}, {"@type": "ListItem", "position": 3, "name": "Casbin Editor 線上課程", "item": "https://wilburwei.com/courses/casbin-editor/"}]}]}</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Casbin Editor 線上課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--surface:#ffffff;--surface2:#e3ebf5;--ink:#14243a;--muted:#52657d;--line:#c9d6e6;--brand:#1450a0;--brand2:#0b7a6e;--accent:#e8a33d;--code:#0e1c30;--codeink:#d7e7fb;--ok:#0b7a4b;--bad:#b42318;--warnbg:#fff4e0;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1420;--surface:#122033;--surface2:#182a42;--ink:#e8f0fa;--muted:#a7bcd4;--line:#2a415e;--brand:#6aa9ec;--brand2:#3ec9b6;--accent:#f0b45c;--code:#081120;--codeink:#d7e7fb;--ok:#4ade9e;--bad:#ff8a7a;--warnbg:#33270e;--warn:#f0c476}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}
+a{color:var(--brand)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+.hero{background:linear-gradient(135deg,#0d2c52,#1450a0 55%,#0b7a6e);color:#fff;padding:44px 0 36px;margin-bottom:26px}
+.hero .wrap{padding-bottom:0}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:6px 0 12px;font-weight:900}
+.hero p{max-width:760px;margin:0 0 14px;color:#dcebfc}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.notice{background:var(--warnbg);color:var(--warn);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;font-weight:700;margin:18px 0}
+nav.map{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+nav.map a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.progressbar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progressbar i{display:block;height:100%;width:0;background:var(--brand2);transition:width .3s}
+section.lesson,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:22px 0}
+h2{font-size:clamp(21px,3.4vw,28px);line-height:1.35;margin:4px 0 14px}
+h3{margin:22px 0 8px;font-size:18px}
+.num{color:var(--brand2);font-weight:900;font-family:"JetBrains Mono",monospace}
+.goals{background:var(--surface2);border-radius:12px;padding:14px 18px}
+.goals ul,.keys ul{margin:6px 0;padding-left:22px}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--surface2);padding:1px 6px;border-radius:6px;word-break:break-all}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:18px;margin:0;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65}
+.copy{position:absolute;top:8px;right:8px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px}td{border:0;padding:6px 10px}section.lesson,.panel{padding:20px 16px}}
+.quiz{border-top:2px dashed var(--line);margin-top:24px;padding-top:8px}
+.q{margin:16px 0}.q p{font-weight:700;margin:0 0 8px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.feedback{font-weight:700;margin-top:8px;min-height:1.4em}
+.donebtn{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;margin-top:16px}
+.donebtn[disabled]{opacity:.55;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+select,input[type=text]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.result{border-radius:12px;padding:16px;margin-top:16px;font-weight:700;background:var(--surface2);white-space:pre-wrap;word-break:break-word}
+.result.allow{outline:2px solid var(--ok)}.result.deny{outline:2px solid var(--bad)}
+ol.check{list-style:none;padding:0;margin:0;counter-reset:c}
+ol.check li{counter-increment:c;display:flex;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+ol.check li::before{content:counter(c);flex:0 0 30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+.src li{margin:8px 0;word-break:break-all}
+.small{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="tag">開源專案課程 · 繁體中文 · 6 課</span>
+<h1>Casbin Editor 線上課程<br>用瀏覽器寫好授權模型與政策</h1>
+<p>Apache Casbin Editor 是網頁版的 Casbin model 與 policy 編輯器，提供語法醒目提示與程式碼補全，像 IDE 一樣在瀏覽器裡撰寫、測試授權規則。本課程帶你從授權概念、PERM 模型、policy 寫法，一路到 ABAC、matcher 函數與整合上線。</p>
+<p class="small" style="color:#bcd6f5">適合：後端／全端工程師、想把權限判斷從程式碼抽離成設定檔的開發者。不需要先安裝任何軟體，範例都可複製到官方 Editor 測試。</p>
+</div></header>
+
+<div class="wrap">
+<div class="notice">提醒：本課程為靜態頁面，學習進度、測驗作答與工具操作不儲存，重新整理後會重新開始。建議一次上完，或自行記錄結果。</div>
+
+<p><strong>課程進度：</strong><span id="progText">0 / 6 課完成</span></p>
+<div class="progressbar"><i id="progBar"></i></div>
+
+<nav class="map" aria-label="課程地圖">
+<a href="#l1">1 認識 Casbin 與 Editor</a><a href="#l2">2 Model 與 PERM</a><a href="#l3">3 Policy 寫法</a>
+<a href="#l4">4 ACL／RBAC 實作</a><a href="#l5">5 ABAC 與 matcher 函數</a><a href="#l6">6 整合與安全</a>
+<a href="#tools">互動工具</a><a href="#checklist">實作清單</a><a href="#sources">來源</a>
+</nav>
+
+<!-- Lesson 1 -->
+<section class="lesson" id="l1">
+<div class="num">LESSON 01</div><h2>Casbin 與 Casbin Editor 是什麼、解決什麼授權問題</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>分清「驗證身分（authentication）」與「授權（authorization）」</li>
+<li>知道 Casbin 如何把授權規則從程式碼抽成設定</li>
+<li>知道 Casbin Editor 的用途與開啟方式</li></ul></div>
+
+<h3>先分清兩件事</h3>
+<p><strong>驗證身分</strong>回答「你是誰」：登入、密碼、JWT、session 屬於這一層。<strong>授權</strong>回答「你能不能做這件事」：alice 能不能讀 data1、editor 能不能刪文章。Casbin 只負責授權，不處理登入驗證；你的應用程式先確認使用者身分，再把「誰、對什麼資源、做什麼動作」交給 Casbin 判斷。</p>
+
+<h3>Casbin 解決的問題</h3>
+<p>當權限邏輯散落在程式碼各處的 <code>if</code> 判斷裡，新增角色或調整規則就要改程式、重新部署，也很難整體檢視「到底誰能做什麼」。Casbin 是開源授權函式庫，支援 ACL、RBAC、ABAC 等多種存取控制模型；它把授權拆成兩份資料：<strong>model</strong>（判斷規則的結構）與 <strong>policy</strong>（實際的授權資料），由 enforcer 在執行期載入並判斷。改權限變成改設定，不必改程式邏輯。</p>
+
+<h3>Casbin Editor 是什麼</h3>
+<p>Apache Casbin Editor 是以 Next.js + TypeScript 打造的網頁版 model／policy 編輯器，在瀏覽器裡就能撰寫 Casbin model 與 policy，提供語法醒目提示與程式碼補全。它是純前端 JavaScript 專案，使用 node-casbin 執行 policy enforcement，也可以視為「在瀏覽器中使用 node-casbin」的範例。</p>
+<ul>
+<li>官方 Editor：<a href="https://editor.casbin.org/" target="_blank" rel="noopener">https://editor.casbin.org/</a></li>
+<li>Casbin 官網內的 Editor：<a href="https://casbin.apache.org/editor" target="_blank" rel="noopener">https://casbin.apache.org/editor</a></li>
+<li>原始碼：<a href="https://github.com/apache/casbin-editor" target="_blank" rel="noopener">https://github.com/apache/casbin-editor</a></li>
+</ul>
+<div class="notice">安全提醒（官方 README 說明）：Node.js enforcement 在瀏覽器本機執行；其他引擎會把你輸入的 model、policy 與 request 送到所選的遠端後端（預設為 cli.casnode.com）。比較遠端引擎時請用合成範例，或在輸入機密 policy 前，先選擇你自己掌控的後端。</div>
+
+<h3>想在本機跑 Editor？</h3>
+<p>官方 README 的開發方式如下，啟動後開啟 <code>http://localhost:3000/</code>：</p>
+<div class="codebox"><button class="copy">複製</button><pre>yarn install
+yarn dev</pre></div>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li>Casbin 做授權判斷，不做登入驗證。</li>
+<li>授權 = model（規則結構）+ policy（授權資料）+ enforcer（判斷引擎）。</li>
+<li>Editor 讓你在瀏覽器裡寫 model／policy 並即時測試；注意遠端引擎會傳送輸入內容。</li></ul></div>
+<div class="quiz" data-quiz="0"></div>
+<button class="donebtn" data-done="0">標記本課完成</button>
+</section>
+
+<!-- Lesson 2 -->
+<section class="lesson" id="l2">
+<div class="num">LESSON 02</div><h2>Model 概念：PERM 與 model.conf 結構</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>理解 PERM 四個組成：Policy、Effect、Request、Matchers</li>
+<li>讀懂 model.conf 每個區段的意義</li>
+<li>知道 effect 如何合併多條命中規則</li></ul></div>
+
+<p>Casbin 把存取控制模型抽象成一份 CONF 設定檔，基礎是 <strong>PERM metamodel（Policy、Effect、Request、Matchers）</strong>。改變授權方式，通常就是改這份設定檔；你也可以組合元件，例如在同一個模型裡同時用 RBAC 角色與 ABAC 屬性。</p>
+
+<table>
+<tr><th>組成</th><th>回答的問題</th><th>範例</th></tr>
+<tr><td><strong>R</strong>equest 請求</td><td>一次存取請求長什麼樣？誰（sub）對什麼資源（obj）做什麼動作（act）</td><td><code>r = sub, obj, act</code></td></tr>
+<tr><td><strong>P</strong>olicy 政策</td><td>授權規則的欄位形狀是什麼？</td><td><code>p = sub, obj, act</code> 或加上 <code>eft</code></td></tr>
+<tr><td><strong>M</strong>atchers 比對器</td><td>請求要如何與規則比對才算命中？</td><td><code>m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</code></td></tr>
+<tr><td><strong>E</strong>ffect 效果</td><td>多條規則命中時，如何合併成最終決定？</td><td><code>e = some(where (p.eft == allow))</code></td></tr>
+</table>
+
+<h3>最基本的 ACL model</h3>
+<p>ACL 是 Casbin 最簡單的模型，官方文件給的最小 model.conf 如下：</p>
+<div class="codebox"><button class="copy">複製</button><pre># Request definition
+[request_definition]
+r = sub, obj, act
+
+# Policy definition
+[policy_definition]
+p = sub, obj, act
+
+# Policy effect
+[policy_effect]
+e = some(where (p.eft == allow))
+
+# Matchers
+[matchers]
+m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre></div>
+<ul>
+<li><code>[request_definition]</code> 定義請求參數的名稱與順序；基本請求是 subject、object、action 三元組。</li>
+<li><code>[policy_definition]</code> 定義規則欄位。若省略 <code>eft</code>，policy 檔中的 effect 欄位會被忽略，命中的規則一律視為 allow。</li>
+<li><code>[matchers]</code> 是比對邏輯；matcher 太長時可用行尾 <code>\</code> 跨行書寫。</li>
+<li><code>[policy_effect]</code> 合併所有命中規則的效果。</li>
+</ul>
+
+<h3>Effect 的兩種常見寫法</h3>
+<div class="codebox"><button class="copy">複製</button><pre># 任一命中規則為 allow 就允許（allow-override）
+e = some(where (p.eft == allow))
+
+# 至少一條 allow 且沒有任何 deny 才允許（deny 勝出）
+e = some(where (p.eft == allow)) &amp;&amp; !some(where (p.eft == deny))</pre></div>
+<p>第二種寫法需要 policy 定義包含 <code>eft</code> 欄位，規則才能寫出 allow／deny。</p>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li>PERM = Policy、Effect、Request、Matchers，寫在 model.conf。</li>
+<li>Model 定義「怎麼判斷」，不包含實際授權資料。</li>
+<li>Effect 決定多條命中規則如何合併，例如 deny 勝出。</li></ul></div>
+<div class="quiz" data-quiz="1"></div>
+<button class="donebtn" data-done="1">標記本課完成</button>
+</section>
+
+<!-- Lesson 3 -->
+<section class="lesson" id="l3">
+<div class="num">LESSON 03</div><h2>Policy 寫法：p、g 規則與 policy.csv</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>寫出 p 規則（授權）與 g 規則（角色指派）</li>
+<li>理解 policy.csv 的欄位順序如何對應 model</li>
+<li>知道 policy 可存放在檔案或資料庫</li></ul></div>
+
+<h3>p 規則：誰能對什麼做什麼</h3>
+<p>Policy 資料通常放在 policy.csv，每一行是一條規則，第一欄是規則類型。對應第 2 課的 ACL model（<code>p = sub, obj, act</code>）：</p>
+<div class="codebox"><button class="copy">複製</button><pre>p, alice, data1, read
+p, bob, data2, write</pre></div>
+<p>意思是 alice 可以讀 data1、bob 可以寫 data2。欄位順序完全由 model 的 <code>[policy_definition]</code> 決定，model 改欄位，policy 就要跟著改。</p>
+
+<h3>g 規則：角色指派與繼承</h3>
+<p>RBAC 把權限給角色，再把角色給使用者。model 需要 <code>[role_definition]</code> 區段，policy 用 <code>g</code> 規則記錄「使用者 → 角色」對應：</p>
+<div class="codebox"><button class="copy">複製</button><pre>p, data2_admin, data2, read
+p, data2_admin, data2, write
+g, alice, data2_admin</pre></div>
+<p><code>g, alice, data2_admin</code> 表示 alice 擁有 data2_admin 角色，因此繼承該角色對 data2 的讀寫權限。幾個官方文件提醒的要點：</p>
+<ul>
+<li>Casbin 只儲存與評估使用者—角色對應，不驗證使用者或角色是否真實存在；那是驗證身分那一層的事。</li>
+<li>使用者與角色在 Casbin 裡都只是字串，不要用同一個名字同時代表使用者與角色（例如使用者 alice 又有角色 alice），可用 <code>role::admin</code> 這類前綴區分。</li>
+<li>角色繼承是遞移的：A 有角色 B、B 有角色 C，則 A 有效地擁有 C 的權限。</li>
+</ul>
+
+<h3>Policy 存在哪裡？</h3>
+<p>CSV 檔是最簡單的儲存方式，適合開發與範例。正式環境可透過 adapter 把 policy 存進資料庫；資料庫常見版面是 <code>ptype</code>（p、g、g2…）加上 <code>v0</code>–<code>v5</code> 欄位，依序對應 CSV 中每條規則的欄位。若欄位內容本身含有逗號，要用雙引號包住。</p>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li><code>p</code> 規則授權、<code>g</code> 規則指派角色；欄位順序由 model 決定。</li>
+<li>角色繼承遞移；使用者與角色同名會混淆，請加前綴區分。</li>
+<li>policy 可放 CSV 或透過 adapter 存資料庫。</li></ul></div>
+<div class="quiz" data-quiz="2"></div>
+<button class="donebtn" data-done="2">標記本課完成</button>
+</section>
+
+<!-- Lesson 4 -->
+<section class="lesson" id="l4">
+<div class="num">LESSON 04</div><h2>用 Editor 建立並測試 ACL／RBAC 範例</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>在 Editor 中輸入 model、policy 與 request 並看判斷結果</li>
+<li>從 ACL 升級到 RBAC，理解 g() 在 matcher 中的角色</li>
+<li>設計一組 allow／deny 測試案例驗證規則</li></ul></div>
+
+<h3>操作流程</h3>
+<ol>
+<li>開啟 <a href="https://editor.casbin.org/" target="_blank" rel="noopener">官方 Editor</a>（或官網內的 Editor）。</li>
+<li>把下面的 model 貼入 model 區、policy 貼入 policy 區。</li>
+<li>在 request 區輸入要測試的請求（例如 <code>alice, data1, read</code>），看 enforcement 結果是 allow 還是 deny。</li>
+<li>逐一換上測試案例，確認結果符合預期，再調整規則。</li>
+</ol>
+<p class="small">提醒：若使用遠端引擎，你輸入的內容會送到遠端後端；練習時請用本課的合成範例，不要貼真實機密 policy。</p>
+
+<h3>範例 A：ACL</h3>
+<div class="grid">
+<div><strong>model.conf</strong><div class="codebox"><button class="copy">複製</button><pre>[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = r.sub == p.sub &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre></div></div>
+<div><strong>policy.csv</strong><div class="codebox"><button class="copy">複製</button><pre>p, alice, data1, read
+p, bob, data2, write</pre></div>
+<strong>測試案例</strong>
+<table><tr><th>Request</th><th>預期</th></tr>
+<tr><td>alice, data1, read</td><td>allow</td></tr>
+<tr><td>alice, data1, write</td><td>deny</td></tr>
+<tr><td>bob, data2, write</td><td>allow</td></tr>
+<tr><td>bob, data1, read</td><td>deny</td></tr></table></div>
+</div>
+
+<h3>範例 B：RBAC</h3>
+<p>RBAC model 多了 <code>[role_definition]</code>，matcher 用 <code>g(r.sub, p.sub)</code> 檢查「請求者是否擁有規則中的角色（含繼承）」，取代 ACL 的 <code>r.sub == p.sub</code> 直接比對：</p>
+<div class="grid">
+<div><strong>model.conf</strong><div class="codebox"><button class="copy">複製</button><pre>[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[role_definition]
+g = _, _
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = g(r.sub, p.sub) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre></div></div>
+<div><strong>policy.csv</strong><div class="codebox"><button class="copy">複製</button><pre>p, alice, data1, read
+p, bob, data2, write
+p, data2_admin, data2, read
+p, data2_admin, data2, write
+g, alice, data2_admin</pre></div>
+<strong>測試案例</strong>
+<table><tr><th>Request</th><th>預期</th><th>原因</th></tr>
+<tr><td>alice, data2, write</td><td>allow</td><td>alice 繼承 data2_admin</td></tr>
+<tr><td>bob, data2, read</td><td>deny</td><td>bob 只有 data2 write</td></tr>
+<tr><td>alice, data1, write</td><td>deny</td><td>無此授權</td></tr></table></div>
+</div>
+<p>想先在本頁練習判斷邏輯，可用下方<a href="#tools">互動工具</a>的 enforce 判斷練習，再到 Editor 驗證。</p>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li>Editor 流程：貼 model → 貼 policy → 輸入 request → 看 allow／deny。</li>
+<li>RBAC 的關鍵差異：<code>[role_definition]</code> + matcher 中的 <code>g(r.sub, p.sub)</code>。</li>
+<li>每組規則都要準備 allow 與 deny 兩類測試案例。</li></ul></div>
+<div class="quiz" data-quiz="3"></div>
+<button class="donebtn" data-done="3">標記本課完成</button>
+</section>
+
+<!-- Lesson 5 -->
+<section class="lesson" id="l5">
+<div class="num">LESSON 05</div><h2>ABAC、matcher 與常用函數</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>理解 ABAC 如何用屬性（owner、部門、狀態）做判斷</li>
+<li>使用 keyMatch、keyMatch2、regexMatch、ipMatch 等內建函數</li>
+<li>知道 eval() 如何把條件寫進 policy</li></ul></div>
+
+<h3>ABAC：看屬性，不只看身分</h3>
+<p>ABAC（屬性型存取控制）依主體、物件、動作與環境的屬性做決定，例如部門、資源擁有者、文件狀態、時間或 IP。Casbin 的做法保持簡單：把 struct／物件傳入 <code>Enforce()</code>，在 matcher 裡引用它的欄位。最小範例——只有資源擁有者能存取：</p>
+<div class="codebox"><button class="copy">複製</button><pre>[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub, obj, act
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = r.sub == r.obj.Owner</pre></div>
+<p>這裡 <code>r.obj</code> 必須是帶有 <code>Owner</code> 欄位的物件，Casbin 透過反射讀取。注意 ABAC 屬性存取只適用於 request 元素（<code>r.sub</code>、<code>r.obj</code>、<code>r.act</code>）；policy 元素如 <code>p.sub</code> 不能用 ABAC，因為 policy 無法儲存 struct 定義。請求也可以多帶環境欄位，例如 <code>r = sub, obj, act, env</code>，用 <code>r.env.Hour</code> 限制上班時間。</p>
+
+<h3>把條件寫進 policy：eval()</h3>
+<div class="codebox"><button class="copy">複製</button><pre>[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = sub_rule, obj, act
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = eval(p.sub_rule) &amp;&amp; r.obj == p.obj &amp;&amp; r.act == p.act</pre></div>
+<div class="codebox"><button class="copy">複製</button><pre>p, r.sub.Age &gt; 18, /data1, read
+p, r.sub.Age &lt; 60, /data2, write</pre></div>
+<p><code>eval(p.sub_rule)</code> 會把 policy 中儲存的條件式對 request 求值，讓規則留在 policy 資料裡而非寫死在 model。</p>
+
+<h3>Matcher 常用內建函數</h3>
+<p>內建 key 比對函數形式為 <code>bool function_name(string url, string pattern)</code>，回傳 url 是否符合 pattern：</p>
+<table>
+<tr><th>函數</th><th>pattern 寫法</th><th>範例</th></tr>
+<tr><td><code>keyMatch</code></td><td><code>*</code> 萬用字元</td><td><code>/alice_data/*</code> 符合 <code>/alice_data/resource1</code></td></tr>
+<tr><td><code>keyMatch2</code></td><td><code>:參數</code></td><td><code>/alice_data/:resource</code> 符合 <code>/alice_data/resource1</code></td></tr>
+<tr><td><code>keyMatch3</code></td><td><code>{參數}</code></td><td><code>/alice_data/{resource}</code></td></tr>
+<tr><td><code>regexMatch</code></td><td>正規表示式</td><td>動作欄位寫 <code>(GET)|(POST)</code> 一條規則涵蓋多個方法</td></tr>
+<tr><td><code>ipMatch</code></td><td>IP 或 CIDR</td><td><code>192.168.2.0/24</code> 符合 <code>192.168.2.123</code></td></tr>
+<tr><td><code>globMatch</code></td><td>glob pattern</td><td><code>/alice_data/*</code></td></tr>
+</table>
+<p>RESTful API 常見組合（官方 RBAC 教學的 model）：角色檢查 + 路徑參數比對 + 方法正規表示式：</p>
+<div class="codebox"><button class="copy">複製</button><pre>[matchers]
+m = g(r.sub, p.sub) &amp;&amp; keyMatch2(r.obj, p.obj) &amp;&amp; regexMatch(r.act, p.act)</pre></div>
+<div class="codebox"><button class="copy">複製</button><pre>p, admin, /api/*, (GET)|(POST)|(PUT)|(DELETE)
+p, editor, /api/articles/:id, (GET)|(PUT)
+p, viewer, /api/articles/:id, GET
+g, alice, admin
+g, bob, editor
+g, carol, viewer</pre></div>
+<p>也可以註冊自訂函數到 enforcer 後在 matcher 中使用；細節見官方 Functions 文件（來源區）。下方互動工具可即時試 keyMatch／keyMatch2／regexMatch／ipMatch。</p>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li>ABAC 在 matcher 引用 request 物件屬性，如 <code>r.obj.Owner</code>；policy 元素不能用 ABAC。</li>
+<li><code>eval()</code> 把條件式存進 policy 欄位再求值。</li>
+<li>路徑用 keyMatch 系列、方法用 regexMatch、網段用 ipMatch。</li></ul></div>
+<div class="quiz" data-quiz="4"></div>
+<button class="donebtn" data-done="4">標記本課完成</button>
+</section>
+
+<!-- Lesson 6 -->
+<section class="lesson" id="l6">
+<div class="num">LESSON 06</div><h2>匯出並整合到應用程式、常見錯誤與安全注意事項</h2>
+<div class="goals"><strong>學習目標</strong><ul>
+<li>把 Editor 驗證好的 model／policy 帶回應用程式</li>
+<li>用 enforcer 在程式中做 enforce 判斷</li>
+<li>避開常見錯誤與安全地雷</li></ul></div>
+
+<h3>從 Editor 到應用程式</h3>
+<p>在 Editor 驗證完成後，把 model 內容存成 <code>model.conf</code>、policy 內容存成 <code>policy.csv</code>（或匯入資料庫 adapter），應用程式啟動時建立 enforcer 載入兩者，之後每次存取前呼叫 enforce。以 Go 版 Casbin 為例（官方 README 的建立方式）：</p>
+<div class="codebox"><button class="copy">複製</button><pre>e, _ := casbin.NewEnforcer("path/to/model.conf", "path/to/policy.csv")
+
+// sub, obj, act 對應 model 的 request_definition
+ok, _ := e.Enforce("alice", "data1", "read")
+if !ok {
+    // 拒絕存取，回傳 403
+}</pre></div>
+<p>同一份 model 與 policy 可在各語言實作間共用（Go、Node.js、Java、Python 等）；Node.js 專案可用 node-casbin，也就是 Editor 本身使用的函式庫。正式環境建議：policy 改存資料庫 adapter 以便動態調整、enforce 結果為 deny 時回傳 403 並記錄稽核日誌、使用者身分來自已驗證的 JWT 或 session，不要相信用戶端自報的使用者名稱。</p>
+
+<h3>常見錯誤</h3>
+<table>
+<tr><th>症狀</th><th>常見原因</th></tr>
+<tr><td>全部 deny</td><td>policy 欄位順序與 model 的 <code>[policy_definition]</code> 不一致；或 request 參數順序與 <code>[request_definition]</code> 不一致</td></tr>
+<tr><td>RBAC 角色沒生效</td><td>model 缺 <code>[role_definition]</code>，或 matcher 仍用 <code>r.sub == p.sub</code> 而非 <code>g(r.sub, p.sub)</code></td></tr>
+<tr><td>deny 規則無效</td><td>policy 定義沒包含 <code>eft</code> 欄位，effect 欄位被忽略、命中一律 allow</td></tr>
+<tr><td>權限莫名放大</td><td>使用者與角色同名；或角色繼承鏈比預期深（遞移繼承）</td></tr>
+<tr><td>路徑比對失敗</td><td>用了 <code>keyMatch</code> 卻寫 <code>:id</code> pattern（應為 keyMatch2），或反之</td></tr>
+<tr><td>ABAC 屬性讀不到</td><td>傳入 enforce 的是字串而非帶屬性的物件；或在 policy 元素上用 ABAC</td></tr>
+</table>
+
+<h3>安全注意事項</h3>
+<ul>
+<li><strong>Editor 遠端引擎</strong>：Node.js enforcement 在瀏覽器本機執行；其他引擎會把 model、policy、request 送到所選遠端後端（預設 cli.casnode.com）。機密 policy 只用本機引擎或你掌控的後端，練習用合成資料。</li>
+<li><strong>授權不是驗證</strong>：Casbin 不驗證使用者存在與否；sub 必須來自可信的身分來源。</li>
+<li><strong>最小權限</strong>：預設 deny、只開放需要的規則；萬用字元 <code>*</code> 與過寬的 regex 要特別檢視。</li>
+<li><strong>變更管理</strong>：policy 是安全設定，變更應走審查與版本控制，並保留 allow／deny 回歸測試案例。</li>
+<li><strong>稽核</strong>：記錄 enforce 的 sub／obj／act 與結果，方便事後追查。</li>
+</ul>
+
+<div class="keys"><h3>重點整理</h3><ul>
+<li>Editor 驗證 → 存 model.conf／policy.csv → enforcer 載入 → 每次存取前 enforce。</li>
+<li>先查欄位順序、role_definition、eft 三個最常見地雷。</li>
+<li>機密 policy 不進遠端引擎；sub 來自可信身分；預設 deny。</li></ul></div>
+<div class="quiz" data-quiz="5"></div>
+<button class="donebtn" data-done="5">標記本課完成</button>
+</section>
+
+<!-- Tools -->
+<section class="panel" id="tools">
+<div class="num">HANDS-ON</div><h2>互動工具</h2>
+
+<h3>工具一：Model／Policy 範例探索器</h3>
+<p class="small">切換範例，查看 model、policy 與一組 request 的預期結果，可複製到官方 Editor 驗證。</p>
+<div class="tabs" id="exTabs"></div>
+<p id="exDesc"></p>
+<div class="grid">
+<div><strong>model.conf</strong><div class="codebox"><button class="copy">複製</button><pre id="exModel"></pre></div></div>
+<div><strong>policy.csv</strong><div class="codebox"><button class="copy">複製</button><pre id="exPolicy"></pre></div></div>
+</div>
+<div class="result" id="exResult"></div>
+
+<h3 style="margin-top:34px">工具二：Enforce 判斷練習（簡化 RBAC）</h3>
+<p class="small">以下 policy 固定，選使用者、資源與動作，練習預測並查看判斷過程。此為教學用簡化模擬，正式驗證請用官方 Editor。</p>
+<div class="codebox"><button class="copy">複製</button><pre>p, viewer, data1, read
+p, editor, data1, write
+p, data2_admin, data2, read
+p, data2_admin, data2, write
+g, alice, data2_admin
+g, bob, editor
+g, carol, viewer
+g, editor, viewer</pre></div>
+<div class="grid">
+<div><label class="f" for="simSub">使用者 sub</label><select id="simSub"><option>alice</option><option>bob</option><option>carol</option><option>dave</option></select></div>
+<div><label class="f" for="simObj">資源 obj</label><select id="simObj"><option>data1</option><option>data2</option></select></div>
+<div><label class="f" for="simAct">動作 act</label><select id="simAct"><option>read</option><option>write</option></select></div>
+<div><label class="f">&nbsp;</label><button class="donebtn" id="simBtn" style="margin:0;width:100%">執行 enforce 判斷</button></div>
+</div>
+<div class="result" id="simResult">尚未判斷。提示：bob 是 editor，而 editor 繼承 viewer。</div>
+
+<h3 style="margin-top:34px">工具三：Matcher 函數試玩</h3>
+<div class="grid">
+<div><label class="f" for="fnSel">函數</label><select id="fnSel">
+<option value="keyMatch">keyMatch（* 萬用）</option>
+<option value="keyMatch2" selected>keyMatch2（:參數）</option>
+<option value="regexMatch">regexMatch（正規表示式）</option>
+<option value="ipMatch">ipMatch（IP／CIDR）</option></select></div>
+<div><label class="f" for="fnUrl">url／輸入值</label><input type="text" id="fnUrl" value="/api/articles/42"></div>
+<div><label class="f" for="fnPat">pattern</label><input type="text" id="fnPat" value="/api/articles/:id"></div>
+<div><label class="f">&nbsp;</label><button class="donebtn" id="fnBtn" style="margin:0;width:100%">測試比對</button></div>
+</div>
+<div class="result" id="fnResult">範例：keyMatch2 以 /api/articles/:id 比對 /api/articles/42。切換函數時會帶入對應範例。</div>
+</section>
+
+<!-- Checklist -->
+<section class="panel" id="checklist">
+<div class="num">CHECKLIST</div><h2>實作清單</h2>
+<p class="small">依序完成以下 12 項，就能把一套授權規則從 Editor 帶到正式應用程式。</p>
+<ol class="check">
+<li>列出你的資源（obj）與動作（act）清單，定義 request 三元組。</li>
+<li>決定模型：ACL、RBAC、ABAC 或組合，並說明理由。</li>
+<li>在 Editor 寫出 model.conf，先用最小 ACL 版驗證流程。</li>
+<li>寫 policy.csv 的 p 規則，逐條對照 model 欄位順序。</li>
+<li>需要角色時加 [role_definition] 與 g 規則，檢查繼承鏈。</li>
+<li>準備 allow 與 deny 兩類 request 測試案例並全數通過。</li>
+<li>路徑比對選對函數：* 用 keyMatch、:參數 用 keyMatch2。</li>
+<li>需要屬性判斷時改 ABAC，確認 enforce 傳入的是物件。</li>
+<li>確認 effect 設定：需要 deny 勝出時 policy 要含 eft 欄位。</li>
+<li>把 model.conf／policy.csv 存入專案並納入版本控制。</li>
+<li>在應用程式建立 enforcer，deny 時回 403 並寫稽核日誌。</li>
+<li>上線前複查：sub 來自可信身分、最小權限、機密 policy 未進遠端引擎。</li>
+</ol>
+</section>
+
+<section class="panel" id="sources">
+<div class="num">SOURCES</div><h2>來源與延伸閱讀</h2>
+<ul class="src">
+<li>Casbin Editor 原始碼與 README：<a href="https://github.com/apache/casbin-editor" target="_blank" rel="noopener">https://github.com/apache/casbin-editor</a></li>
+<li>官方 Editor：<a href="https://editor.casbin.org/" target="_blank" rel="noopener">https://editor.casbin.org/</a>；官網內 Editor：<a href="https://casbin.apache.org/editor" target="_blank" rel="noopener">https://casbin.apache.org/editor</a></li>
+<li>How It Works（PERM 與 ACL model）：<a href="https://casbin.apache.org/docs/how-it-works/" target="_blank" rel="noopener">https://casbin.apache.org/docs/how-it-works/</a></li>
+<li>RBAC 文件：<a href="https://casbin.apache.org/docs/rbac/" target="_blank" rel="noopener">https://casbin.apache.org/docs/rbac/</a></li>
+<li>ABAC 文件：<a href="https://casbin.apache.org/docs/abac/" target="_blank" rel="noopener">https://casbin.apache.org/docs/abac/</a></li>
+<li>Functions（keyMatch 等內建函數）：<a href="https://casbin.apache.org/docs/function/" target="_blank" rel="noopener">https://casbin.apache.org/docs/function/</a></li>
+<li>Policy Storage（CSV 與資料庫 adapter）：<a href="https://casbin.apache.org/docs/policy-storage/" target="_blank" rel="noopener">https://casbin.apache.org/docs/policy-storage/</a></li>
+</ul>
+<p class="small">本課程內容依上述官方 repo 與文件撰寫（查證於 2026-12-18）；專案仍在 Apache 孵化階段（Incubating），功能與介面可能持續演進，請以官方文件為準。</p>
+</section>
+</div>
+
+<script>
+var QUIZZES=[
+[{q:"Casbin 負責的是哪一件事？",o:["驗證使用者密碼是否正確","判斷已確認身分的使用者能不能存取資源","加密傳輸中的資料"],a:1,why:"Casbin 只做授權判斷；登入驗證是另一層。"},
+ {q:"在官方 Editor 使用遠端引擎時，要注意什麼？",o:["輸入的 model／policy／request 會送到遠端後端","瀏覽器會自動儲存學習進度","必須先安裝 Electron"],a:0,why:"README 說明其他引擎會把輸入送到所選遠端後端，機密 policy 請用本機或自控後端。"}],
+[{q:"PERM 四個字母依序是？",o:["Policy、Effect、Request、Matchers","Password、Encryption、Role、Model","Policy、Event、Resource、Method"],a:0,why:"PERM = Policy、Effect、Request、Matchers。"},
+ {q:"policy 定義省略 eft 欄位時，命中的規則如何處理？",o:["一律 deny","effect 欄位被忽略，命中視為 allow","程式會直接錯誤"],a:1,why:"官方文件：省略 eft 時 effect 被忽略，命中規則視為 allow。"},
+ {q:"想讓 deny 勝過 allow，effect 應寫成？",o:["e = some(where (p.eft == allow))","e = some(where (p.eft == allow)) && !some(where (p.eft == deny))","e = deny"],a:1,why:"至少一條 allow 且無任何 deny 才允許。"}],
+[{q:"g, alice, data2_admin 的意思？",o:["alice 刪除 data2_admin 角色","alice 擁有 data2_admin 角色並繼承其權限","data2_admin 是 alice 的密碼"],a:1,why:"g 規則記錄使用者→角色對應，權限經繼承取得。"},
+ {q:"為什麼使用者與角色不要同名？",o:["Casbin 把兩者都當字串，無法區分","名字太長會降低效能","CSV 不支援相同字串"],a:0,why:"官方建議用 role:: 前綴等方式區分。"},
+ {q:"policy.csv 的欄位順序由誰決定？",o:["檔名","model 的 [policy_definition]","字母順序"],a:1,why:"model 定義欄位形狀，policy 依序填值。"}],
+[{q:"RBAC matcher 與 ACL 的關鍵差異？",o:["用 g(r.sub, p.sub) 取代 r.sub == p.sub 直接比對","不需要 policy","request 多一個密碼欄位"],a:0,why:"g() 檢查請求者是否擁有（含繼承）規則中的角色。"},
+ {q:"範例 B 中 bob, data2, read 的結果？",o:["allow，因為 bob 能寫 data2","deny，bob 只有 data2 的 write 授權","allow，因為所有人都能讀"],a:1,why:"write 不蘊含 read，每個動作都要有對應規則。"}],
+[{q:"ABAC matcher m = r.sub == r.obj.Owner 表示？",o:["只有資源擁有者能存取","所有人都能存取","擁有者被拒絕"],a:0,why:"r.obj 需為帶 Owner 欄位的物件，相等才命中。"},
+ {q:"pattern /api/articles/:id 應搭配哪個函數？",o:["keyMatch","keyMatch2","ipMatch"],a:1,why:":參數 寫法是 keyMatch2；* 萬用才是 keyMatch。"},
+ {q:"eval(p.sub_rule) 的用途？",o:["執行任意系統指令","把 policy 中儲存的條件式對 request 求值","加密 policy"],a:1,why:"讓 ABAC 條件留在 policy 資料中。"}],
+[{q:"整合時 enforce 回傳 deny，應用程式應？",o:["照常放行並記錄","拒絕存取（例如回 403）並記錄稽核日誌","自動新增一條 allow 規則"],a:1,why:"deny 就要擋下，sub 應來自可信身分來源。"},
+ {q:"全部請求都 deny，先檢查什麼？",o:["policy／request 欄位順序是否與 model 定義一致","瀏覽器版本","policy 檔名大小寫以外的所有設定"],a:0,why:"欄位順序不一致是最常見原因。"}]
+];
+document.querySelectorAll("[data-quiz]").forEach(function(box){
+  var items=QUIZZES[+box.dataset.quiz];
+  box.innerHTML="<h3>課後測驗</h3>"+items.map(function(it,i){
+    return '<div class="q"><p>'+(i+1)+". "+it.q+'</p><div class="opts">'+
+      it.o.map(function(op,j){return '<button type="button" data-q="'+i+'" data-o="'+j+'">'+op+"</button>"}).join("")+
+      '</div><div class="feedback" aria-live="polite"></div></div>';
+  }).join("");
+  box.addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-q]");if(!b)return;
+    var it=items[+b.dataset.q],q=b.closest(".q");
+    q.querySelectorAll("button").forEach(function(x){x.classList.remove("right","wrong")});
+    var ok=+b.dataset.o===it.a;
+    b.classList.add(ok?"right":"wrong");
+    if(!ok)q.querySelectorAll("button")[it.a].classList.add("right");
+    q.querySelector(".feedback").textContent=(ok?"答對了！":"再想想。")+it.why;
+  });
+});
+var doneCount=0;
+document.querySelectorAll("[data-done]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="本課已完成 ✓";doneCount++;
+    document.getElementById("progText").textContent=doneCount+" / 6 課完成";
+    document.getElementById("progBar").style.width=(doneCount/6*100)+"%";
+  });
+});
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".copy");if(!b)return;
+  var text=b.parentElement.querySelector("pre").textContent;
+  function done(){b.textContent="已複製";setTimeout(function(){b.textContent="複製"},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done)}
+  else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()}
+});
+var EXAMPLES=[
+{name:"ACL 基本",desc:"最簡單的模型：規則直接寫使用者。alice 可讀 data1，bob 可寫 data2。",
+ model:"[request_definition]\nr = sub, obj, act\n\n[policy_definition]\np = sub, obj, act\n\n[policy_effect]\ne = some(where (p.eft == allow))\n\n[matchers]\nm = r.sub == p.sub && r.obj == p.obj && r.act == p.act",
+ policy:"p, alice, data1, read\np, bob, data2, write",
+ result:"request：alice, data1, read → allow\nrequest：alice, data1, write → deny（無此授權）"},
+{name:"RBAC 角色",desc:"權限給角色、角色給使用者。alice 繼承 data2_admin，因此能讀寫 data2。",
+ model:"[request_definition]\nr = sub, obj, act\n\n[policy_definition]\np = sub, obj, act\n\n[role_definition]\ng = _, _\n\n[policy_effect]\ne = some(where (p.eft == allow))\n\n[matchers]\nm = g(r.sub, p.sub) && r.obj == p.obj && r.act == p.act",
+ policy:"p, alice, data1, read\np, bob, data2, write\np, data2_admin, data2, read\np, data2_admin, data2, write\ng, alice, data2_admin",
+ result:"request：alice, data2, write → allow（經角色繼承）\nrequest：bob, data2, read → deny"},
+{name:"RESTful 路徑",desc:"keyMatch2 比對 :id 路徑參數，regexMatch 讓一條規則涵蓋多個 HTTP 方法。",
+ model:"[request_definition]\nr = sub, obj, act\n\n[policy_definition]\np = sub, obj, act\n\n[role_definition]\ng = _, _\n\n[policy_effect]\ne = some(where (p.eft == allow))\n\n[matchers]\nm = g(r.sub, p.sub) && keyMatch2(r.obj, p.obj) && regexMatch(r.act, p.act)",
+ policy:"p, admin, /api/*, (GET)|(POST)|(PUT)|(DELETE)\np, editor, /api/articles/:id, (GET)|(PUT)\np, viewer, /api/articles/:id, GET\ng, alice, admin\ng, bob, editor\ng, carol, viewer",
+ result:"request：bob, /api/articles/42, PUT → allow\nrequest：carol, /api/articles/42, PUT → deny（viewer 只有 GET）"},
+{name:"ABAC 擁有者",desc:"matcher 直接引用 request 物件屬性：只有資源擁有者能存取。此範例的判斷取決於傳入的物件，不只看 policy。",
+ model:"[request_definition]\nr = sub, obj, act\n\n[policy_definition]\np = sub, obj, act\n\n[policy_effect]\ne = some(where (p.eft == allow))\n\n[matchers]\nm = r.sub == r.obj.Owner",
+ policy:"（此最小範例的決定來自 matcher 屬性比對；enforce 時 r.obj 需為帶 Owner 欄位的物件）",
+ result:"r.sub = alice，r.obj.Owner = alice → allow\nr.sub = bob，r.obj.Owner = alice → deny"}
+];
+var tabs=document.getElementById("exTabs");
+EXAMPLES.forEach(function(ex,i){
+  var b=document.createElement("button");b.type="button";b.textContent=ex.name;
+  b.addEventListener("click",function(){
+    tabs.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    document.getElementById("exDesc").textContent=ex.desc;
+    document.getElementById("exModel").textContent=ex.model;
+    document.getElementById("exPolicy").textContent=ex.policy;
+    document.getElementById("exResult").textContent=ex.result;
+  });
+  tabs.appendChild(b);if(i===0)b.click();
+});
+var SIM_P=[["viewer","data1","read"],["editor","data1","write"],["data2_admin","data2","read"],["data2_admin","data2","write"]];
+var SIM_G={alice:["data2_admin"],bob:["editor"],carol:["viewer"],editor:["viewer"]};
+function rolesOf(sub){var seen={},out=[sub],q=[sub];seen[sub]=1;
+  while(q.length){var cur=q.shift();(SIM_G[cur]||[]).forEach(function(r){if(!seen[r]){seen[r]=1;out.push(r);q.push(r)}})}
+  return out}
+document.getElementById("simBtn").addEventListener("click",function(){
+  var sub=document.getElementById("simSub").value,obj=document.getElementById("simObj").value,act=document.getElementById("simAct").value;
+  var roles=rolesOf(sub),hit=null;
+  SIM_P.forEach(function(p){if(roles.indexOf(p[0])>=0&&p[1]===obj&&p[2]===act)hit=p});
+  var box=document.getElementById("simResult");
+  box.className="result "+(hit?"allow":"deny");
+  box.textContent="request："+sub+", "+obj+", "+act+"\n"+sub+" 的有效身分（含繼承）："+roles.join("、")+"\n"+
+    (hit?("命中規則：p, "+hit.join(", ")+"\n結果：allow ✓"):("沒有任何 p 規則同時符合身分、資源與動作。\n結果：deny ✗"));
+});
+var FN_EX={keyMatch:["/alice_data/resource1","/alice_data/*"],keyMatch2:["/api/articles/42","/api/articles/:id"],
+ regexMatch:["PUT","(GET)|(PUT)"],ipMatch:["192.168.2.123","192.168.2.0/24"]};
+document.getElementById("fnSel").addEventListener("change",function(){
+  var ex=FN_EX[this.value];document.getElementById("fnUrl").value=ex[0];document.getElementById("fnPat").value=ex[1];
+});
+function keyMatch(u,p){var i=p.indexOf("*");if(i<0)return u===p;return u.slice(0,i)===p.slice(0,i)}
+function keyMatch2(u,p){var us=u.split("/"),ps=p.split("/");if(us.length!==ps.length)return false;
+  return ps.every(function(seg,i){return seg.charAt(0)===":"?us[i].length>0:seg===us[i]})}
+function ipMatch(ip,pat){function n(s){return s.split(".").reduce(function(a,x){return a*256+(+x||0)},0)}
+  if(pat.indexOf("/")<0)return ip===pat;var parts=pat.split("/"),bits=+parts[1];
+  if(!/^\d+\.\d+\.\d+\.\d+$/.test(ip)||bits<0||bits>32)return false;
+  var mask=bits===0?0:(0xFFFFFFFF<<(32-bits))>>>0;
+  return (n(ip)&mask)===(n(parts[0])&mask)}
+document.getElementById("fnBtn").addEventListener("click",function(){
+  var fn=document.getElementById("fnSel").value,u=document.getElementById("fnUrl").value.trim(),p=document.getElementById("fnPat").value.trim();
+  var box=document.getElementById("fnResult"),ok,note="";
+  try{
+    if(fn==="keyMatch")ok=keyMatch(u,p);
+    else if(fn==="keyMatch2")ok=keyMatch2(u,p);
+    else if(fn==="regexMatch")ok=new RegExp("^("+p+")$").test(u);
+    else ok=ipMatch(u,p);
+  }catch(e){ok=false;note="（pattern 無法解析，請檢查寫法）"}
+  box.className="result "+(ok?"allow":"deny");
+  box.textContent=fn+'("'+u+'", "'+p+'") = '+ok+(ok?" ✓ 符合":" ✗ 不符合")+note;
+});
+</script>
+<style>
+.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:40;margin:0;font:12px/1.35 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;opacity:0.55}
+.ww-back a{color:inherit;text-decoration:none}
+.ww-back a+a{margin-left:0.75rem}
+.ww-back:hover,.ww-back:focus-within{opacity:1}
+header.top,header.tabs{top:1.7rem}
+body{padding-top:1.7rem}
+</style>
+<p class="ww-back"><a href="/courses/">← 線上課程</a><a href="/">wilburwei.com</a></p>
+</body>
+</html>
