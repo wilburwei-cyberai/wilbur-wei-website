@@ -236,31 +236,37 @@ def portrait(c, cls, eager=True):
     return (f'<figure class="portrait {cls}"><img src="{c.asset(PORTRAIT_FILE)}" width="800" height="800" {load} decoding="async" '
             f'alt="{e(c.t(PORTRAIT_ALT),quote=True)}"></figure>')
 
-# APO-35 award photos. Sources are public news and official press pages.
+# APO-35 award photos.
+# R&D 100: photo supplied by Wilbur, identical to the one published by the MOEA Department of Industrial Technology (DOIT) case page; the DOIT file is slightly sharper, so it is used.
+# Golden Shield: photo supplied by Wilbur of the third-place team only. Public articles show the same scene from a different frame, so the credit is Wilbur.
 AWARD_PHOTOS=[
-    dict(file='rd100-2022-press-conference.webp', width=1600, height=736,
-         alt=bi('2022 R&D 100 Awards 獲獎記者會合影，左側代表手持寫有「勒索軟體智能獵捕平台」的牌子',
-                'Group photo from the 2022 R&D 100 Awards press conference in Taiwan; the representative on the left holds a sign reading 「勒索軟體智能獵捕平台」 (ransomware hunting platform)'),
-         caption=bi('2022 年 10 月 5 日經濟部舉辦的「2022 R&D 100 Awards 獲獎記者會」。當時我在資策會資安所擔任中心主任，資安所研發的「勒索軟體智能獵捕平台」獲得 2022 R&D 100 Awards，照片左側的牌子寫著這項獲獎技術的名稱。',
-                    'The 2022 R&D 100 Awards press conference held by Taiwan’s Ministry of Economic Affairs on 5 October 2022. I was then a center director at the Cybersecurity Technology Institute (CSTI) of the Institute for Information Industry, whose “ransomware intelligent hunting platform” (勒索軟體智能獵捕平台) won a 2022 R&D 100 Award. The sign on the left names that winning technology.'),
-         credit=bi('照片來源：中華日報（經濟部提供）','Photo source: China Daily News (photo courtesy of the Ministry of Economic Affairs)'),
-         credit_url='https://www.cdns.com.tw/articles/671627'),
-    dict(file='goldenshield-2026-award-group.webp', width=1600, height=1067,
-         alt=bi('第21屆資安技能金盾獎大專校院組前三名頒獎合影，右側隊伍手持寫有「元智大學 Nullptrtracefishdeleted」的牌子',
-                'Award group photo of the top three teams in the university and college division of the 21st Cybersecurity Skills Golden Shield Award; the team on the right holds a sign reading 「元智大學 Nullptrtracefishdeleted」'),
-         caption=bi('2026 年第21屆資安技能金盾獎大專校院組前三名頒獎合影。我主持的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名，位於照片右側。',
-                    'Award group photo of the top three teams in the university and college division of the 21st Cybersecurity Skills Golden Shield Award in 2026. Nullptrtracefishdeleted, a student team from M1RAGE Lab, which I direct, won third place and stands on the right of the photo.'),
-         credit=bi('照片來源：資通安全署新聞稿','Photo source: Administration for Cyber Security press release'),
-         credit_url='https://moda.gov.tw/ACS/press/news/press/21646'),
+    dict(file='rd100-2022-team-wilbur.webp', width=2000, height=1472,
+         alt=bi('2022 R&D 100 Awards 獲獎記者會，資策會團隊五人戴口罩合影，手持「2022 R&D 100 WINNER」牌，桌前長牌寫著「勒索軟體智能獵捕平台」，右二為光頭、戴眼鏡的魏得恩',
+                'Five masked members of the III team at the 2022 R&D 100 Awards press conference, holding “2022 R&D 100 WINNER” signs in front of a banner reading 「勒索軟體智能獵捕平台」; Wilbur Wei, bald and wearing glasses, is second from the right'),
+         caption=bi('2022 年我在資策會資安所擔任中心主任，團隊的勒索軟體智能獵捕平台獲得 R&D 100 Awards，右二是我。',
+                    'In 2022, while I was a center director at the Cybersecurity Technology Institute (CSTI) of the Institute for Information Industry, our team’s ransomware intelligent hunting platform (勒索軟體智能獵捕平台) won a 2022 R&D 100 Award. I am second from the right.'),
+         credit=bi('照片來源：經濟部產業技術司','Photo source: Department of Industrial Technology, Ministry of Economic Affairs'),
+         credit_url='https://www.moea.gov.tw/MNS/doit/achievement/AchieveCase.aspx?menu_id=5391&ac_id=1733'),
+    dict(file='goldenshield-2026-third-nullptrtracefishdeleted.webp', width=1024, height=682,
+         alt=bi('2026 資安技能金盾獎頒獎台上，三位學生與頒獎人合影，手持「大專校院組 第三名」與寫有「元智大學 Nullptrtracefishdeleted」的牌子',
+                'Award presentation at the 2026 Cybersecurity Skills Golden Shield Award: three students with the presenter, holding signs reading 「大專校院組 第三名」 (third place, university and college division) and 「元智大學 Nullptrtracefishdeleted」'),
+         caption=bi('2026 年第 21 屆資安技能金盾獎，我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名。',
+                    'At the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026, Nullptrtracefishdeleted, the M1RAGE Lab student team I advised, won third place in the university and college division.'),
+         credit=bi('照片提供：魏得恩','Photo: courtesy of Wilbur Wei'),
+         credit_url=None),
 ]
 
 def award_photos_section(c):
     figs=''
     for ph in AWARD_PHOTOS:
+        if ph['credit_url']:
+            credit=f'<a class="award-photo-credit" href="{e(ph["credit_url"],quote=True)}" target="_blank" rel="noopener">{e(c.t(ph["credit"]))} ↗</a>'
+        else:
+            credit=f'<span class="award-photo-credit">{e(c.t(ph["credit"]))}</span>'
         figs+=(f'<figure class="award-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
                f'<figcaption><span class="award-photo-caption">{e(c.t(ph["caption"]))}</span> '
-               f'<a class="award-photo-credit" href="{e(ph["credit_url"],quote=True)}" target="_blank" rel="noopener">{e(c.t(ph["credit"]))} ↗</a></figcaption></figure>')
-    head=c.heading(c.l('獲獎照片 / AWARD PHOTOS','AWARD PHOTOS'),c.l('兩張公開發布的獲獎照片','Two publicly released award photos'))
+               f'{credit}</figcaption></figure>')
+    head=c.heading(c.l('獲獎照片 / AWARD PHOTOS','AWARD PHOTOS'),c.l('兩張獲獎照片','Two award photos'))
     # APO-35: speaking photos will be added here once Wilbur provides them. No placeholder image is shown.
     return c.section(head+'<div class="award-photos">'+figs+'</div>',id='award-photos',tinted=True)
 
