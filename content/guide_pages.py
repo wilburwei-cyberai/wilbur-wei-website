@@ -48,7 +48,7 @@ SECTION_IDS = {
     '上線前建議先核對的幾件事': 'checks',
     '問資訊人員或廠商的清單': 'checklist',
     '找誰評估': 'who-assess',
-    '魏得恩的相關經歷': 'background',
+    '我的相關經歷': 'background',
     '一張表看風險：會發生什麼、對公司的影響、上線前要確認什麼': 'risk-table',
     '一張表看前 24 小時：做什麼、誰來做': 'first-day-table',
     '員工把客戶資料貼進 AI 工具，風險在哪裡': 'data-risk',

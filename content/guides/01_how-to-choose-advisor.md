@@ -2,6 +2,7 @@
 
 - slug：`/guides/how-to-choose-advisor/`
 - title：資安顧問怎麼選？要看哪些條件？｜魏得恩 Wilbur Wei
+- modified：2026-12-17
 - meta description（55 字，≤160）：選資安顧問時，先看他能不能把風險講成停工、罰則、商譽和客戶信任，以及建議是為了幫你決定，還是為了賣某一套產品。
 - 狀態：中文定稿，2026-11-16（Asia/Taipei）。供後續程式代理人寫入網站並開 PR。頁面正文與來源表已去掉未核實陳述，不再保留待補項目。英文版建議在中文上線後另做 `/en/guides/how-to-choose-advisor/`。
 
@@ -51,11 +52,11 @@
 
 詳細說明見[企業主資安幕僚](/advisor/)。平常、出事、合規的分流見[老闆不懂資安，該找誰？](/guides/who-to-call/)。
 
-## 魏得恩的相關經歷
+## 我的相關經歷
 
 魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
 
-延伸閱讀：[關於魏得恩](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
+延伸閱讀：[關於我](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
 
 ## 常見問題
 

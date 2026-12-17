@@ -518,7 +518,9 @@ for _path in _guide_pages:
     assert _label in _html,_path
     _top=_html.split('<h1>',1)[1][:1200]
     assert _top.count('class="identity byline">')==1 and _html.count('class="identity byline">')==1,(_path,'one author line, at the top')
-    assert ('作者：<a href="../../about/">魏得恩（Wilbur Wei）</a>' in _top) or ('By <a href="../../about/">Wilbur Wei</a>, Assistant Professor' in _top),_path
+    _byline=_top.split('class="identity byline">',1)[1].split('</p>',1)[0]
+    assert ('<a href="../../about/">魏得恩（Wilbur Wei）</a>' in _byline) or ('<a href="../../about/">Wilbur Wei</a>, Assistant Professor' in _byline),_path
+    assert not _byline.startswith('作者：') and not _byline.startswith('By '),(_path,'author label removed')
     assert _top.index('class="identity byline">')<_top.index('guide-dates'),_path
     _url=_art['url']; assert _lastmods[_url]==_mod,(_path,'sitemap lastmod differs from dateModified')
 for _g in GUIDES:
