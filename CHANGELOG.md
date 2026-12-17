@@ -1,3 +1,9 @@
+# 2026-12-17（線上課程專區）
+
+新增繁體中文「線上課程」專區 /courses/，以及 SkillSpector 線上課程 /courses/skillspector/。課程說明 NVIDIA 開源的 AI agent skill 安全掃描器 SkillSpector。內容由魏得恩整理，改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取，Apache License 2.0），並附 GitHub 與授權連結。專區首頁與課程頁用第一人稱說明這些課是用 Muse 把 GitHub 工具做成的，課程本體在本站，沒有連到 Muse。中文導覽加入「線上課程」。英文站沒有對應頁，這些頁的語言切換連到英文首頁，hreflang 只列 zh-Hant 與 x-default。企業內訓頁與兩篇 AI Agent 指南加入內連。sitemap、llms.txt、llms-full.txt 由建置帶入。Person、sameAs 不變。
+
+---
+
 # 2026-12-16（協會監理事會頁佐證更新）
 
 關於頁「其他單位公開頁面怎麼寫」中的台灣中小企業資訊安全協會監理事會一筆，依 2026 年 12 月 16 日重新查閱的內容更新說明：該頁寫「魏得恩 Wilbur Wei」，職稱為「名譽理事長（元智大學資訊工程學系助理教授）」，並附「個人網站」連結至本站。中英文關於頁、Person.subjectOf 與 llms-full.txt 同步更新。監理事會頁是多人名單，不是個人檔案，因此不加入 Person.sameAs；sameAs 與 memberOf 不變。關於頁中英文的 sitemap lastmod 改為 2026-12-16。

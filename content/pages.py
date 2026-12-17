@@ -255,6 +255,19 @@ PAGES['guides/who-to-call'] = {
         'Who to call if cybersecurity is unclear: an advisor day to day, TWCERT/CC and police in an incident, plus rules for listed firms, SEMI E187 and personal data.'),
 }
 
+# Traditional Chinese online courses. English pages are intentionally not generated.
+# The catalog lives in content/courses.py so a new course is a list entry plus a page.
+PAGES['courses'] = {
+    'label': {'zh': '線上課程'},
+    'title': {'zh': '線上課程｜魏得恩 Wilbur Wei'},
+    'description': {'zh': '魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。'},
+}
+PAGES['courses/skillspector'] = {
+    'label': {'zh': 'SkillSpector 線上課程'},
+    'title': {'zh': 'SkillSpector 線上課程：安裝 AI Agent Skill 前的安全檢查｜魏得恩 Wilbur Wei'},
+    'description': {'zh': 'NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，改寫自官方 README。'},
+}
+
 # Traditional Chinese guides. English pages are intentionally not generated.
 from guide_pages import GUIDES
 for _guide in GUIDES:
