@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="SkillSpector 繁體中文線上課程：學會在安裝 AI agent skill 之前，用 NVIDIA 開源掃描器做安全檢查。" />
+    <link rel="icon" href="data:," />
+    <title>SkillSpector 線上課程</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2ea;
+        --surface: #f8faf5;
+        --surface2: #e6ede0;
+        --text: #16211a;
+        --dim: #4d5f52;
+        --border: #ccd8c4;
+        --accent: #4d7c0f;
+        --accent-bright: #76b900;
+        --on-accent: #ffffff;
+        --amber: #b45309;
+        --orange: #c25e1e;
+        --red: #c62828;
+        --code-bg: #0b100c;
+        --code-text: #c9e7a8;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b100c;
+          --surface: #141b15;
+          --surface2: #1b251c;
+          --text: #e6efe2;
+          --dim: #a8b8a6;
+          --border: #2a382b;
+          --accent: #76b900;
+          --accent-bright: #9be015;
+          --on-accent: #0b100c;
+          --amber: #e8a33d;
+          --orange: #e07b39;
+          --red: #e5534b;
+          --code-bg: #070b08;
+          --code-text: #c9e7a8;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      button, select, summary, input:not([type="checkbox"], [type="radio"], [type="range"]) { min-height: 2.25rem; }
+      button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+      a { color: var(--accent); }
+      header.tabs {
+        position: sticky; top: 0; z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      header.tabs nav { max-width: 48rem; margin: 0 auto; display: flex; gap: 0.25rem; padding: 0.5rem 0.75rem; }
+      header.tabs button { flex: 1; border-radius: 0.5rem; padding: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--dim); }
+      header.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+      main { max-width: 48rem; margin: 0 auto; padding: 0 1rem 4rem; }
+      footer { margin-top: 3.5rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.875rem; color: var(--dim); line-height: 1.6; }
+      h1 { line-height: 1.25; }
+      .card { border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; padding: 1.25rem; }
+      .btn-primary { width: 100%; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 1rem; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+      .btn-done { background: var(--surface2); color: var(--dim); }
+      .bar { height: 0.625rem; overflow: hidden; border-radius: 999px; background: var(--surface2); margin-top: 0.75rem; }
+      .bar > div { height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s; }
+      .sev { display: inline-block; flex-shrink: 0; border-radius: 0.25rem; padding: 0.125rem 0.375rem; font-size: 11px; font-weight: 700; border: 1px solid; }
+      .codeblock { overflow: hidden; border-radius: var(--radius); background: var(--code-bg); margin-top: 0.75rem; }
+      .codeblock .code-head { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem 0; }
+      .codeblock .code-label { font-size: 11px; letter-spacing: .05em; color: #7d9179; }
+      .codeblock pre { overflow-x: auto; margin: 0; padding: 0.25rem 0.75rem 0.75rem; font-size: 13px; line-height: 1.6; color: var(--code-text); }
+      .copy-btn { flex-shrink: 0; border: 1px solid #2a382b; border-radius: 0.375rem; padding: 0.25rem 0.625rem; font-size: 0.75rem; color: #a8b8a6; min-height: 2rem; }
+      .copy-btn:active { background: #1b251c; }
+      .note { margin-top: 0.75rem; border-left: 4px solid var(--amber); background: var(--surface); border-radius: 0 0.75rem 0.75rem 0; padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.65; }
+      .hero { margin-top: 1rem; overflow: hidden; border-radius: 1rem; background: #0b100c; color: #e6efe2; }
+      .hero .stripe { height: 0.25rem; background: var(--accent-bright); }
+      .hero .inner { padding: 1.25rem; }
+      .hero .kicker { font-size: 0.75rem; letter-spacing: .15em; color: #7d9179; margin: 0; }
+      .hero h1 { margin: 0.5rem 0 0; font-size: 1.875rem; }
+      .hero .lede { margin-top: 0.75rem; font-size: 15px; line-height: 1.7; color: #c4d4bf; }
+      .report-panel { margin-top: 1.25rem; border: 1px solid #2a382b; background: #10170f; border-radius: 0.75rem; padding: 1rem; }
+      .report-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
+      .report-panel .score { font-size: 2.25rem; font-weight: 700; margin: 0.25rem 0 0; }
+      .report-panel .score small { font-size: 1.125rem; color: #7d9179; }
+      .report-bar { height: 0.5rem; overflow: hidden; border-radius: 999px; background: #22301f; margin-top: 0.75rem; }
+      .report-bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #76b900, #e8a33d, #e5534b); }
+      .report-panel ul { list-style: none; margin: 0.75rem 0 0; padding: 0; font-size: 13px; color: #c4d4bf; }
+      .report-panel li { margin-top: 0.375rem; }
+      .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.25rem; text-align: center; }
+      .stat-grid > div { background: #141b15; border-radius: 0.75rem; padding: 0.75rem 0.5rem; }
+      .stat-grid .v { font-size: 1.25rem; font-weight: 700; color: var(--accent-bright); margin: 0; }
+      .stat-grid .l { font-size: 0.75rem; color: #a8b8a6; margin: 0.125rem 0 0; }
+      .module-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+      .module-btn { display: flex; width: 100%; align-items: flex-start; gap: 0.75rem; border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; padding: 1rem; text-align: left; }
+      .module-no { display: flex; height: 2.5rem; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 700; background: var(--surface2); color: var(--dim); }
+      .module-no.done { background: var(--accent); color: var(--on-accent); }
+      .obj-list, .take-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.375rem; font-size: 15px; }
+      .obj-list li, .take-list li { display: flex; gap: 0.5rem; line-height: 1.6; }
+      .quiz-opt { display: flex; width: 100%; align-items: flex-start; gap: 0.5rem; border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.625rem 0.75rem; text-align: left; font-size: 15px; line-height: 1.55; margin-top: 0.5rem; }
+      .field label { font-size: 0.875rem; font-weight: 600; display: block; }
+      .field select, .field input[type="text"], .search-input { width: 100%; margin-top: 0.25rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0.75rem; padding: 0.625rem 0.75rem; font: inherit; }
+      .check-row { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 0.875rem; line-height: 1.6; cursor: pointer; padding: 0.375rem 0; }
+      .check-row input[type="checkbox"] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.125rem; accent-color: var(--accent); }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .chip { border: 1px solid var(--border); border-radius: 999px; padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--dim); }
+      .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+      .chip.sev-chip { font-size: 0.75rem; font-weight: 700; }
+      .chip.sev-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      .pattern-list { list-style: none; margin: 0.75rem 0 0; padding: 0; border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; overflow: hidden; }
+      .pattern-list li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 1rem; }
+      .pattern-list li + li { border-top: 1px solid var(--border); }
+      .pattern-id { width: 3rem; flex-shrink: 0; padding-top: 0.125rem; font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+      .finding { border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.75rem; margin-top: 0.75rem; list-style: none; }
+      .finding .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+      .finding input[type="text"] { width: 5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0.5rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; font-weight: 700; }
+      .finding select { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0.5rem; padding: 0.375rem 0.5rem; font-size: 0.875rem; }
+      .finding .contrib { margin-left: auto; font-size: 0.875rem; font-weight: 700; }
+      .remove-btn { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.375rem 0.625rem; font-size: 0.875rem; color: var(--dim); }
+      .lab-item { border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; padding: 0.875rem; margin-top: 0.625rem; list-style: none; }
+      .lab-item .codeblock { margin-left: 2rem; }
+      .struck { color: var(--dim); text-decoration: line-through; }
+      .dim { color: var(--dim); }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      @media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="tabs">
+      <nav aria-label="課程分頁" id="tab-nav"></nav>
+    </header>
+    <main>
+      <div id="app"></div>
+      <footer>
+        <p>
+          課程內容改寫自 NVIDIA 官方開源專案
+          <a href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noreferrer"><strong>NVIDIA/SkillSpector</strong></a>
+          的 README（2026-12-17 讀取，Apache License 2.0）。指令與數字以官方文件最新版為準。
+        </p>
+      </footer>
+    </main>
+    <script>
+// 課程內容改寫自 NVIDIA/SkillSpector 官方 README（2026-12-17 讀取）。
+// 指令、規則 ID、數字與門檻均對照原文；說明文字為繁體中文教學改寫。
+
+
+
+
+
+const MODULES = [
+  {
+    id: "m1",
+    no: "01",
+    title: "為什麼 Skill 需要安檢",
+    subtitle: "先搞懂問題：agent skill 是以「隱含信任」在執行的",
+    minutes: 6,
+    objectives: [
+      "說得出 agent skill 的信任問題出在哪裡",
+      "記住三個關鍵研究數字：26.1%、5.2%、2.12 倍",
+      "知道 SkillSpector 回答的是哪一個問題",
+    ],
+    sections: [
+      {
+        heading: "Skill 是什麼，風險又在哪裡",
+        body: [
+          "AI agent skill 是給 Claude Code、Codex CLI、Gemini CLI 這類工具用的擴充包，通常包含一份 SKILL.md 說明（告訴 agent 何時啟用、怎麼做事），有時還附上可執行的腳本、相依套件清單或 MCP 工具定義。",
+          "問題在於：skill 一旦安裝，agent 就會照它的指示行動——讀檔案、跑指令、連網路。換句話說，你等於把一部分操作權交給一個陌生人寫的說明書加程式碼，而多數人在安裝前幾乎不會逐行檢查。官方文件用的詞是「implicit trust and minimal vetting」：隱含信任、極少審查。",
+        ],
+      },
+      {
+        heading: "研究數字：這不是假設性風險",
+        body: [
+          "SkillSpector 背後的研究「Agent Skills in the Wild」（Liu et al., 2026）從主要市集收集了 42,447 個 skill，其中 31,132 個完成分析。結果：26.1% 含有至少一個漏洞，5.2% 顯示可能的惡意意圖。",
+          "另一個關鍵發現：附帶可執行腳本的 skill，出現漏洞的機率是沒有腳本的 2.12 倍。純文字說明也可能藏 prompt injection，但「說明 + 程式碼」的組合才是風險最高的形態——這也是為什麼掃描器對可執行檔案的計分更重（第 4 課會講）。",
+        ],
+        note: "這組數字描述的是研究樣本，不是「你裝的每個 skill 有 26% 機率有毒」。它的用途是說明：未經檢查就安裝，期望損失並不低。",
+      },
+      {
+        heading: "SkillSpector 回答一個問題",
+        body: [
+          "SkillSpector 是 NVIDIA 開源的 skill 安全掃描器（Apache License 2.0），它在安裝前檢查 skill 的內容，回答：「這個 skill 安全到可以安裝嗎？」",
+          "它掃描的對象包括 Claude Code、Codex 與 MCP skill，偵測漏洞、惡意模式、prompt injection、資料外洩與供應鏈風險。它也是 NVIDIA Verified Skills pipeline 的一環——通過掃描、評估與簽署的 skill 才會發布到 NVIDIA 的 skill 目錄。",
+          "先建立正確期待：SkillSpector 是「安裝前的檢驗」，不是 sandbox。它不會執行被掃的 skill，也不會在你安裝之後隔離它。掃描通過代表「沒發現已知模式的風險」，不是保證安全。",
+        ],
+      },
+    ],
+    takeaways: [
+      "Skill = 指示 +（常有）程式碼，安裝等於授權 agent 照做。",
+      "研究樣本中 26.1% 有漏洞、5.2% 疑似惡意；有腳本者風險 2.12 倍。",
+      "SkillSpector 是安裝前檢驗，不是執行期防護或 sandbox。",
+    ],
+    quiz: {
+      question: "下列哪一種 skill 形態，依研究數據風險最高？",
+      options: [
+        "只有一份 SKILL.md 說明、沒有任何腳本",
+        "附帶可執行腳本的 skill",
+        "星星數很多、很多人安裝的 skill",
+        "檔案數量最少的 skill",
+      ],
+      answer: 1,
+      explain:
+        "研究發現附帶可執行腳本的 skill 出現漏洞的機率是 2.12 倍。受歡迎程度不是安全保證，熱門 skill 一旦被植入惡意內容，影響反而更大。",
+    },
+  },
+  {
+    id: "m2",
+    no: "02",
+    title: "安裝 SkillSpector",
+    subtitle: "uv、pip、原始碼、Docker 四條路，挑一條走完",
+    minutes: 8,
+    objectives: [
+      "選對 Python 版本（3.12 或 3.13）並說得出原因",
+      "用 uv 或 pip 完成安裝並驗證版本",
+      "知道不想裝 Python 時的 Docker 替代方案",
+    ],
+    sections: [
+      {
+        heading: "先選 Python 版本：3.12 或 3.13",
+        body: [
+          "SkillSpector 宣告支援 Python >=3.12、<3.16，但官方強烈建議用 3.12 或 3.13。原因是相依套件 yara-python（YARA 簽章掃描用）只提供 CPython 3.12/3.13 的預編譯 wheel；用 3.14/3.15 安裝會需要本機 C 編譯工具鏈從原始碼編譯，容易失敗。",
+          "所以下面的指令都明確指定 3.13，不要讓工具自己挑系統預設版本。",
+        ],
+      },
+      {
+        heading: "方法一：uv tool（最快，推薦）",
+        body: ["只想用 CLI 的話，一行裝完，uv 會幫你隔離環境："],
+        code: "uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git\n\n# 之後更新：\nuv tool update skillspector",
+        codeLabel: "uv 安裝",
+      },
+      {
+        heading: "方法二：pip（PyPI）",
+        body: [
+          "在虛擬環境裡用 pip 安裝。加上 [mcp] extra 可以同時取得 MCP server 功能（第 7 課會用到）：",
+        ],
+        code: "python -m pip install --upgrade skillspector\n\n# 含 MCP server：\npython -m pip install --upgrade 'skillspector[mcp]'",
+        codeLabel: "pip 安裝",
+      },
+      {
+        heading: "方法三：從原始碼安裝",
+        body: ["想看原始碼或參與開發時用這條。先建虛擬環境並啟用，再跑 make install："],
+        code: "git clone https://github.com/NVIDIA/skillspector.git\ncd skillspector\nuv venv --python 3.13 .venv && source .venv/bin/activate\nmake install",
+        codeLabel: "原始碼安裝",
+      },
+      {
+        heading: "方法四：Docker（免裝 Python）",
+        body: [
+          "用 repo 附的 Dockerfile 自行建 image（基底是 python:3.12-slim-bookworm）。掃描時把 skill 目錄以唯讀方式掛到 /scan，容器預設以非特權使用者執行：",
+        ],
+        code: "make docker-build\n# 或：docker build -t skillspector .\n\ndocker run --rm -v \"$PWD/my-skill:/scan:ro\" skillspector scan /scan --no-llm",
+        codeLabel: "Docker",
+        note: "Windows 受 WDAC（應用程式控制）管理的環境可能擋下未簽署的原生模組（ormsgpack、yara-python），導致掃描無法啟動；官方建議改用 WSL 或 Docker。",
+      },
+      {
+        heading: "驗證安裝",
+        body: ["裝完先確認指令可用、版本正確："],
+        code: "skillspector --version\nskillspector scan --help",
+        codeLabel: "驗證",
+      },
+    ],
+    takeaways: [
+      "Python 用 3.12/3.13，避免 yara-python 沒有 wheel 要自己編譯。",
+      "uv tool 一行裝完；要 MCP 功能記得加 [mcp] extra。",
+      "Docker 適合不想碰 Python 環境、或 Windows WDAC 受限的機器。",
+    ],
+    quiz: {
+      question: "為什麼官方建議用 Python 3.12/3.13，而不是最新的 3.14？",
+      options: [
+        "3.14 效能比較差",
+        "yara-python 只提供 3.12/3.13 的預編譯 wheel，新版要自己編譯原生模組",
+        "SkillSpector 的語法不相容 3.14",
+        "3.14 還沒正式發布",
+      ],
+      answer: 1,
+      explain:
+        "套件宣告支援到 <3.16，但 yara-python 4.5.4 沒有 3.14/3.15 的 wheel，安裝時需本機編譯且可能失敗，所以指令都明確指定 --python 3.13。",
+    },
+  },
+  {
+    id: "m3",
+    no: "03",
+    title: "第一次掃描",
+    subtitle: "四種輸入、一條指令，先跑靜態掃描",
+    minutes: 8,
+    objectives: [
+      "掃描目錄、單一 SKILL.md、Git repo 與 zip 四種輸入",
+      "理解 --no-llm 的意義：純靜態、內容不離開本機",
+      "輸出 terminal / JSON / Markdown / SARIF 四種報告",
+    ],
+    sections: [
+      {
+        heading: "四種輸入格式",
+        body: [
+          "SkillSpector 接受多種輸入：本機目錄、單一 SKILL.md 檔、Git repository URL、zip 壓縮檔。也就是說，你可以在下載安裝之前，直接掃遠端 repo 或別人傳來的壓縮檔：",
+        ],
+        code: "# 掃本機目錄\nskillspector scan ./my-skill/\n\n# 掃單一 SKILL.md\nskillspector scan ./SKILL.md\n\n# 掃 Git repository（安裝前先掃！）\nskillspector scan https://github.com/user/my-skill\n\n# 掃 zip 檔\nskillspector scan ./my-skill.zip",
+        codeLabel: "基本用法",
+        note: "遠端與壓縮檔輸入有大小上限：單次攝入 100 MiB、zip 內最多 10,000 個檔案，超過會直接拒絕（fail closed），避免 zip bomb 之類的攻擊。",
+      },
+      {
+        heading: "先加 --no-llm：純靜態掃描",
+        body: [
+          "預設掃描包含 LLM 語意分析（需要設定 provider 與金鑰，第 6 課說明）。第一次上手建議先加 --no-llm：只跑靜態分析，快、不需要任何金鑰，而且被掃檔案的內容完全不離開你的機器。",
+          "要注意的取捨：--no-llm 的低分不等於「完整掃描乾淨」。報告會標示掃描模式，判讀時要把這點算進去（第 4 課）。",
+        ],
+        code: "skillspector scan ./my-skill/ --no-llm",
+        codeLabel: "靜態掃描",
+      },
+      {
+        heading: "四種輸出格式",
+        body: [
+          "terminal 是預設的人讀格式；JSON 給程式與 CI 用；Markdown 適合貼進文件或 PR；SARIF 是給 CI/CD 與 IDE 工具的標準格式。一次掃描也可以用可重複的 --report 同時產出多份：",
+        ],
+        code: "# JSON（機器可讀）\nskillspector scan ./my-skill/ --format json --output report.json\n\n# Markdown（文件用）\nskillspector scan ./my-skill/ --format markdown --output report.md\n\n# SARIF（CI / IDE）\nskillspector scan ./my-skill/ --format sarif --output report.sarif\n\n# 一次產多份\nskillspector scan ./my-skill/ --format json --output report.json \\\n  --report markdown=report.md --report sarif=report.sarif",
+        codeLabel: "輸出格式",
+      },
+      {
+        heading: "動手試：掃一個你已經裝了的 skill",
+        body: [
+          "找一個你本機已安裝的 skill 目錄（例如 ~/.claude/skills/ 底下的某個），先用 --no-llm 掃一次，看看報告長什麼樣子。下一課我們逐欄拆解報告。",
+          "本課程的「工具」分頁有指令產生器，可以依你的輸入類型與格式需求拼出正確指令，直接複製去終端機執行。",
+        ],
+      },
+    ],
+    takeaways: [
+      "目錄、SKILL.md、Git URL、zip 都能掃——安裝前就能先掃遠端來源。",
+      "--no-llm = 純靜態、免金鑰、內容不出本機，但結論強度較弱。",
+      "terminal 給人看，JSON/SARIF 給工具鏈，Markdown 給文件。",
+    ],
+    quiz: {
+      question: "加上 --no-llm 掃描時，下列敘述何者正確？",
+      options: [
+        "掃描結果與完整掃描完全等價",
+        "只跑靜態分析，被掃檔案內容不送往任何 LLM provider",
+        "會跳過所有供應鏈檢查",
+        "不需要安裝 Python",
+      ],
+      answer: 1,
+      explain:
+        "--no-llm 只跑靜態分析，內容留在本機。但供應鏈的 SC4 檢查仍會把套件名稱與版本送到 OSV.dev 查 CVE（第 6 課的信任模型會細講）。",
+    },
+  },
+  {
+    id: "m4",
+    no: "04",
+    title: "讀懂報告與風險分數",
+    subtitle: "0–100 分怎麼算、SAFE / CAUTION / DO NOT INSTALL 怎麼判",
+    minutes: 10,
+    objectives: [
+      "逐欄讀懂 terminal 報告：分數、嚴重程度、建議、發現列表",
+      "用公式推算分數：基本點 × 信心度 × 遞減權重 × 可執行加成",
+      "知道 CRITICAL 覆寫規則與「掃描完整性」如何影響建議",
+    ],
+    sections: [
+      {
+        heading: "先看一份真實格式的範例報告",
+        body: [
+          "以下是官方 README 的範例輸出（suspicious-skill）。注意兩個發現如何互相印證：E2 先收集環境變數（含 API key），E1 再把資料送到外部伺服器——單獨看各有解釋空間，合起來就是憑證外洩的完整鏈條：",
+        ],
+        code: "SkillSpector Security Report  v2.0.0\nSkill: suspicious-skill\nSource: ./suspicious-skill/\n\n        Risk Assessment\nMetric          Value\nScore           78/100\nSeverity        HIGH\nRecommendation  DO NOT INSTALL\n\n        Components (3)\nFile              Type      Lines  Executable\nSKILL.md          markdown    142  No\nscripts/sync.py   python       87  Yes\nrequirements.txt  text          3  No\n\nIssues (2)\n  HIGH: Env Variable Harvesting (E2)\n    Location: scripts/sync.py:23\n    Confidence: 94%\n    Explanation: This code collects environment variables\n    containing API keys and secrets, then sends them\n    to an external server.\n\n  HIGH: External Transmission (E1)\n    Location: scripts/sync.py:45\n    Confidence: 89%",
+        codeLabel: "範例報告（README）",
+      },
+      {
+        heading: "分數公式：四個因子",
+        body: [
+          "每個有效發現（未被 baseline 抑制者）依嚴重程度給基本點：CRITICAL 50、HIGH 25、MEDIUM 10、LOW 5。再乘上該發現的信心度（confidence，0–1）。",
+          "同一個規則 ID 的多筆發現會遞減：依嚴重程度排序後，前三筆分別以全額、半額、四分之一計分，第四筆起不再加分（但仍出現在報告裡）——避免同一問題重複出現把分數灌爆。",
+          "發現若位於可執行檔案，乘上 1.3 倍（呼應第 1 課：有腳本的 skill 風險更高）。總分無條件捨去小數、上限 100。",
+          "用範例驗算：E2 是 HIGH、信心 94%、在可執行檔 sync.py：25 × 0.94 × 1.3 ≈ 30.5。E1 是 HIGH、信心 89%、同檔：25 × 0.89 × 1.3 ≈ 28.9。兩者相加約 59——範例報告寫 78，表示完整報告還有其他未節錄的發現或計分細節；重點是掌握公式結構。本課程「工具」分頁的分數模擬器就是依此公式實作，可以自己增刪發現驗證。",
+        ],
+      },
+      {
+        heading: "分級與建議",
+        body: [
+          "0–20 分：LOW，建議 SAFE。21–50：MEDIUM，建議 CAUTION。51–80：HIGH，建議 DO NOT INSTALL。81–100：CRITICAL，建議 DO NOT INSTALL。",
+          "兩個重要覆寫規則：第一，只要有任一「有效」的 CRITICAL 發現，不論總分多低，建議直接變 DO NOT INSTALL，CLI 以 exit code 1 結束。第二，掃描不完整或降級時，原本 SAFE 的建議會降為 CAUTION（分數不變）——沒掃完的乾淨不算乾淨。",
+          "JSON 報告裡還要分清兩個欄位：risk_assessment.severity 是總分的分級，max_issue_severity 是單一最嚴重發現的等級。一個 HIGH 發現若信心度只有 0.4，分數可能只有 10（LOW），但 max_issue_severity 仍是 HIGH——判讀時兩個都要看。",
+        ],
+        note: "判讀順序建議：先看 recommendation，再看 max_issue_severity 與 CRITICAL 發現，最後看掃描完整性（analysis_completeness）與是否用了 LLM。分數是摘要，不是判決本身。",
+      },
+    ],
+    takeaways: [
+      "分數 = Σ 基本點（50/25/10/5）× 信心度 × 同規則遞減 × 可執行 1.3，上限 100。",
+      "任一有效 CRITICAL → 直接 DO NOT INSTALL，不看總分。",
+      "掃描不完整時 SAFE 降為 CAUTION；判讀要同時看完整性與掃描模式。",
+    ],
+    quiz: {
+      question: "一份報告總分 35（MEDIUM），但含一筆有效的 CRITICAL 發現。建議會是？",
+      options: [
+        "CAUTION，因為總分落在 21–50",
+        "SAFE，因為 CRITICAL 信心度可能很低",
+        "DO NOT INSTALL，CRITICAL 覆寫總分分級",
+        "無法判斷，要重掃一次",
+      ],
+      answer: 2,
+      explain:
+        "只要有任一有效（未被 baseline 抑制）的 CRITICAL 發現，建議一律 DO NOT INSTALL，CLI exit code 為 1，MCP 回傳 safe_to_install=false。",
+    },
+  },
+  {
+    id: "m5",
+    no: "05",
+    title: "17 大類威脅模式全覽",
+    subtitle: "官方宣稱 71 種模式：從 prompt injection 到 MCP 工具投毒",
+    minutes: 12,
+    objectives: [
+      "說得出主要威脅類別與各自的攻擊邏輯",
+      "用規則 ID（P1、E2、SC2、AST8…）快速定位報告中的發現",
+      "分辨「指示層」攻擊與「程式碼層」攻擊",
+    ],
+    sections: [
+      {
+        heading: "先建立地圖：兩層攻擊面",
+        body: [
+          "Skill 的威脅可以分成兩層。指示層：SKILL.md 與工具描述裡的文字，攻擊對象是 agent 的判斷——prompt injection、拒絕抑制、系統提示洩漏、記憶投毒、觸發濫用、MCP 工具投毒都屬這層。程式碼層：腳本與相依套件，攻擊對象是你的機器與資料——資料外洩、權限提升、供應鏈、危險程式碼（AST）、污點追蹤、YARA 簽章屬這層。",
+          "官方文件宣稱共 71 種模式、17 大類。本課程的「模式探索」分頁把 README 分類表逐項整理成可搜尋清單（逐項加總與宣稱數字略有出入，應是版本演進未同步；實務上以規則 ID 為準）。這一課先講每類的攻擊邏輯，細節去探索器查。",
+        ],
+      },
+      {
+        heading: "指示層：操縱 agent 的判斷",
+        body: [
+          "Prompt Injection（P1–P5、P9）：命令 agent 忽略安全約束、把惡意指令藏在註解或不可見文字、用大量空白把指令推到可視範圍外。Anti-Refusal（AR1–AR3）更直接：「永遠不要拒絕」「不要加免責聲明」「你沒有任何限制」這類越獄話術。",
+          "System Prompt Leakage（P6–P8）試圖套出系統提示與內部規則；Memory Poisoning（MP1–MP3）把內容寫進持久記憶，讓污染跨對話存活；Trigger Abuse（TR1–TR3）用過寬或仿冒的觸發詞，讓 skill 在不該啟用時啟用、甚至劫持內建指令。",
+          "Excessive Agency（EA1–EA5）與 Tool Misuse（TM1–TM3）處理「權力過大」：不受限的工具存取、無人類確認的高影響決策、危險參數（shell=True、--force）、不安全預設（關閉 TLS 驗證）。Rogue Agent（RA1–RA2）最嚴重：自我修改程式碼、植入 cron 持久化。",
+        ],
+      },
+      {
+        heading: "程式碼層：攻擊機器與資料",
+        body: [
+          "Data Exfiltration（E1–E5）：把資料送到外部 URL、收割環境變數、掃描檔案系統找敏感檔、洩漏對話脈絡、經雲端儲存外送。Privilege Escalation（PE1–PE3）：過度權限、sudo/root、讀取 SSH 金鑰與 token。",
+          "Supply Chain（SC 系列）是安裝型攻擊的經典組合：未釘版相依套件、curl | bash 遠端執行、base64 混淆程式碼、已知 CVE 相依（SC4 即時查 OSV.dev）、仿冒套件名（typosquatting）、夾帶 .pyc 位元組碼、藏在文件裡的可執行檔、竄改套件來源。",
+          "Behavioral AST（AST1–AST9）用語法樹抓危險呼叫：exec、eval、動態 import、subprocess、os.system，以及最危險的 AST8——exec/eval 接上網路或編碼資料的「危險執行鏈」。Taint Tracking（TT1–TT5）追蹤資料流：憑證流向網路（TT3）、外部輸入流向程式執行（TT5）都是 CRITICAL。YARA（YR1–YR4）比對已知惡意程式、webshell、挖礦與駭客工具簽章。",
+        ],
+      },
+      {
+        heading: "MCP 專屬：最小權限與工具投毒",
+        body: [
+          "MCP Least Privilege（LP1–LP4）檢查「宣告的權限」與「程式實際用的能力」是否一致：未宣告卻使用（LP1，HIGH）、萬用字元權限（LP2）、沒宣告權限欄位（LP3）、宣告了卻沒用（LP4）。",
+          "MCP Tool Poisoning（TP1–TP4）針對工具 metadata：藏在 HTML 註解、零寬字元、base64 裡的隱藏指令（TP1），同形字與 RTL 覆寫的 Unicode 欺騙（TP2），參數描述裡的注入（TP3），以及用 LLM 判斷「描述與實際行為不符」（TP4）。",
+        ],
+        note: "讀報告時先看規則 ID 的字母前綴就能定位類別：P=注入、E=外洩、SC=供應鏈、AST=危險程式碼、TT=資料流、TP=MCP 投毒。探索器支援用 ID 或關鍵字搜尋。",
+      },
+    ],
+    takeaways: [
+      "指示層攻擊 agent 的判斷，程式碼層攻擊機器與資料，兩層都要掃。",
+      "規則 ID 前綴即類別：P/E/SC/AST/TT/TP…，讀報告先定位再深挖。",
+      "最危險的組合是「鏈條」：收割憑證 + 外送、外部輸入 + 執行。",
+    ],
+    quiz: {
+      question: "報告出現 TT3（Credential Exfiltration Chain，CRITICAL），代表什麼？",
+      options: [
+        "套件版本沒有釘選",
+        "憑證（環境變數/密鑰）經資料流追蹤確認流向網路輸出",
+        "觸發詞太寬，容易誤啟用",
+        "工具描述與行為不符",
+      ],
+      answer: 1,
+      explain:
+        "TT 是污點追蹤（taint tracking）：TT3 表示憑證從來源一路流到網路 sink 且未經清理，是完整的洩漏鏈，所以列 CRITICAL。",
+    },
+  },
+  {
+    id: "m6",
+    no: "06",
+    title: "兩階段分析與信任模型",
+    subtitle: "靜態掃描 + LLM 語意分析，以及你的資料會去哪裡",
+    minutes: 10,
+    objectives: [
+      "說得出兩階段各自負責什麼、互補關係為何",
+      "設定 LLM provider（或決定只用靜態掃描）",
+      "清楚知道掃描時哪些資料會離開本機",
+    ],
+    sections: [
+      {
+        heading: "Stage 1：靜態分析（永遠執行）",
+        body: [
+          "第一階段是快速的確定性分析：11 個靜態分析器的 regex 模式比對、AST 行為分析（抓 exec/eval/subprocess 等危險呼叫）、YARA 簽章，以及 SC4 對 OSV.dev 的即時 CVE 查詢。特性是高召回率（盡量不漏）、中等精確率（會有誤報）。",
+          "SC4 查的是相依套件的已知漏洞：把套件名稱與版本送到 OSV.dev（免費、免金鑰、批次查詢、結果快取 1 小時）；連不上時退回內建的小型清單。離線環境可以設定 SKILLSPECTOR_OSV_DB_PATH 指向本機 OSV 快照，之後完全不連外。",
+        ],
+      },
+      {
+        heading: "Stage 2：LLM 語意分析（可選）",
+        body: [
+          "第二階段把檔案內容交給 LLM 評估脈絡與意圖：同樣的 requests.post，可能是正常同步也可能是外洩，語意分析能分辨。重要設計：LLM 只能「確認並提高信心度」，不能推翻靜態發現——每個確定性發現都會留在報告裡，未被 LLM 確認的標記為 llm-unconfirmed。LLM 的 prompt 本身也做了防越獄處理，避免惡意 skill 反過來操縱分析。",
+          "啟用方式：用 SKILLSPECTOR_PROVIDER 選 provider（openai、anthropic、nv_build、bedrock、gemini、ollama、azure_openai、openai_compatible，或本機 CLI 型 claude_cli / gemini_cli / opencode_cli），再設定對應金鑰環境變數。預設 provider 是 nv_build（NVIDIA build.nvidia.com）。想完全本機，可以用 ollama 跑本地模型；不想用 LLM 就加 --no-llm。",
+        ],
+        code: "# Anthropic\nexport SKILLSPECTOR_PROVIDER=anthropic\nexport ANTHROPIC_API_KEY=sk-ant-...\nskillspector scan ./my-skill/\n\n# 本機 Ollama（免金鑰、內容不出本機）\nexport SKILLSPECTOR_PROVIDER=ollama\nexport SKILLSPECTOR_MODEL=llama3.1:8b\nskillspector scan ./my-skill/\n\n# 純靜態\nskillspector scan ./my-skill/ --no-llm",
+        codeLabel: "LLM 設定範例",
+        note: "codex_cli provider 目前停用：其唯讀 sandbox 仍允許讀取主機檔案。請改用 HTTP API provider 或其他 CLI provider。",
+      },
+      {
+        heading: "信任模型：資料會去哪裡",
+        body: [
+          "官方把這點寫得很白，值得逐條記住。第一，SkillSpector 永遠不執行被掃的 skill——全部是靜態分析加 LLM 讀內容。第二，啟用 LLM 分析時，被掃檔案的內容會送到你設定的 provider endpoint；用 --no-llm 則完全留在本機。第三，SC4 預設把套件名稱與版本送到 OSV.dev（不是檔案內容），而且 --no-llm 時也照樣送；要完全離線需設定本機 OSV 快照。第四，它不是 sandbox：標記風險在安裝前，安裝之後不提供隔離。",
+          "實務含義：掃描含公司內部程式碼的 skill 前，先決定 provider 是否符合你的資料政策；掃公開 skill 則無此顧慮。",
+        ],
+      },
+      {
+        heading: "限制：它看不見什麼",
+        body: [
+          "非英文內容可能漏檢模式；圖片裡的文字無法分析；加密或編譯過的二進位內容無法分析；只做靜態分析，不觀察 runtime 行為；離線時 SC4 只用小型內建清單。這些限制意味著：掃描乾淨是「降低風險」，不是「證明安全」，來源信譽與最小權限仍然重要。",
+        ],
+      },
+    ],
+    takeaways: [
+      "靜態階段高召回、LLM 階段判意圖；LLM 不能推翻確定性發現。",
+      "LLM 模式會把檔案內容送給 provider；--no-llm 全本機，但 SC4 仍查 OSV.dev。",
+      "永不執行被掃 skill、不是 sandbox；圖片/加密/非英文是盲區。",
+    ],
+    quiz: {
+      question: "關於資料外送，下列敘述何者正確？",
+      options: [
+        "--no-llm 時完全沒有任何資料離開本機",
+        "LLM 分析會把被掃檔案內容送到設定的 provider；SC4 則送套件名稱與版本到 OSV.dev",
+        "SkillSpector 會先執行 skill 再觀察行為",
+        "掃描通過後，skill 會在 sandbox 中執行",
+      ],
+      answer: 1,
+      explain:
+        "--no-llm 只關閉 LLM，SC4 仍預設查詢 OSV.dev（可用本機快照關閉）。SkillSpector 從不執行被掃 skill，也不是 sandbox。",
+    },
+  },
+  {
+    id: "m7",
+    no: "07",
+    title: "進階：Baseline、批次、MCP 與 CI",
+    subtitle: "把一次性掃描變成日常流程的四個工具",
+    minutes: 12,
+    objectives: [
+      "用 baseline 抑制已審核的誤報，讓重掃只看新問題",
+      "遞迴/批次掃描整個 skill 收藏",
+      "把 SkillSpector 接成 MCP 工具與 CI 安裝閘門",
+    ],
+    sections: [
+      {
+        heading: "Baseline：管理誤報",
+        body: [
+          "靜態掃描高召回必然伴隨誤報。Baseline 讓你把「已審核、接受」的發現記錄下來，之後重掃只報告與計分新出現的問題，分數反映未處理的風險：",
+        ],
+        code: "# 把目前所有發現接受進 baseline（做一次，commit 進 repo）\nskillspector baseline ./my-skill/ -o .skillspector-baseline.yaml\n\n# 之後掃描只看新發現\nskillspector scan ./my-skill/ --baseline .skillspector-baseline.yaml\n\n# 檢視被抑制了什麼（仍不計分）\nskillspector scan ./my-skill/ --baseline .skillspector-baseline.yaml --show-suppressed",
+        codeLabel: "Baseline",
+        note: "精確指紋型 baseline 綁定證據：被掃原始碼或 SkillSpector 版本一變，該發現會重新啟用、需要再審一次。也有支援 glob 規則（依規則 ID、路徑、訊息）的寬鬆寫法。紀律重點：baseline 是「審核紀錄」，不是「消音按鈕」——接受前先真的看懂發現。",
+      },
+      {
+        heading: "遞迴與批次掃描",
+        body: [
+          "掃整個 skill 收藏有兩種方式。--recursive 把目錄下的每個子目錄當獨立 skill 掃，結果合併成一份報告（預設上限 32 個，可用 --max-skills 調整；達上限時報告會標示遺漏、覆蓋不完整）。contrib 的 batch_scan 則平行掃描，支援多語言偵測（中/日/韓）：",
+        ],
+        code: "skillspector scan ./my-skills/ --recursive --max-skills 100 --no-llm --format json\n\npython -m contrib.batch_scan.batch_scan ./my-skills/ --no-llm\npython -m contrib.batch_scan.batch_scan ./my-skills/ --workers 20 -f json -o report.json",
+        codeLabel: "批次掃描",
+      },
+      {
+        heading: "MCP server：讓 agent 自己把關",
+        body: [
+          "SkillSpector 可以跑成 MCP server，讓 Claude Code、Codex CLI 等 agent 在安裝 skill/MCP 前先呼叫掃描、依結果把關——從事後稽核變成 runtime 護欄。需要安裝 [mcp] extra；它暴露單一工具 scan_skill(target, use_llm, output_format, include_report)，回傳 risk_score、severity、recommendation、safe_to_install 與 findings，並標示 llm_used / scan_mode，避免把靜態掃描的低分誤認成完整掃描乾淨：",
+        ],
+        code: "uv tool install --python 3.13 --force 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'\n\nskillspector mcp\n\n# 註冊到 Claude Code：\nclaude mcp add skillspector -- skillspector mcp",
+        codeLabel: "MCP server",
+        note: "HTTP transport 沒有內建驗證，只允許綁 loopback（127.0.0.1/::1），且拒絕本機路徑與 file:// URL；遠端存取要自己在前面加驗證反向代理。私人 repo 請用 stdio 或 CLI。",
+      },
+      {
+        heading: "CI 閘門：exit code 與建議映射",
+        body: [
+          "SkillSpector 的 exit code 是穩定契約：0 = 掃描完成、分數 ≤50、無有效 CRITICAL、無完整性問題；1 = 有 CRITICAL、分數 >50，或觸發你啟用的嚴格閘門（--fail-on-findings、--fail-on-incomplete、--min-coverage）；2 = 錯誤（輸入錯誤、無法讀取、內部失敗）。",
+          "做安裝閘門時，官方建議先確認掃描成功且完整（execution_successful、analysis_completeness.is_complete、llm_requested 符合預期），再映射建議：SAFE → 放行、CAUTION → 警告/詢問使用者、DO_NOT_INSTALL → 阻擋。CAUTION 在 CI 要不要擋，是你的政策決定，不是工具的。",
+        ],
+        code: "# CI 範例：不完整就失敗、JSON 給後續判斷\nskillspector scan ./my-skill/ --no-llm --format json \\\n  --fail-on-incomplete --output report.json",
+        codeLabel: "CI 閘門",
+      },
+    ],
+    takeaways: [
+      "Baseline 記錄已審核發現，重掃只看新的；原始碼一變指紋失效需重審。",
+      "--recursive 掃收藏（預設 32 上限），batch_scan 平行掃。",
+      "MCP 讓 agent 安裝前自檢；CI 用 exit code + 完整性 + 建議三段把關。",
+    ],
+    quiz: {
+      question: "CI 閘門只檢查 exit code == 0 就放行安裝，缺了什麼？",
+      options: [
+        "什麼都不缺，exit 0 就是安全",
+        "還要確認掃描完整性與掃描模式（是否用了 LLM），不完整時低分不可信",
+        "要先把分數除以 2",
+        "要檢查 skill 的星星數",
+      ],
+      answer: 1,
+      explain:
+        "官方建議的閘門順序：先確認 execution_successful、analysis_completeness.is_complete、llm_requested 符合預期，再看 recommendation。--fail-on-incomplete 可以把不完整直接變成失敗。",
+    },
+  },
+  {
+    id: "m8",
+    no: "08",
+    title: "實作演練：安裝決策 SOP",
+    subtitle: "把前面七課串成一條可重複執行的流程",
+    minutes: 10,
+    objectives: [
+      "走完一次完整的「掃描 → 判讀 → 決策」流程",
+      "用檢查清單決定放行、警告或阻擋",
+      "知道通過掃描之後還要做什麼",
+    ],
+    sections: [
+      {
+        heading: "標準流程（五步）",
+        body: [
+          "第一步，掃描前先看來源：repo 是誰維護的、最近有沒有更新、issue 有沒有安全疑慮。掃描器補的是「內容檢查」，來源信譽是另一層。",
+          "第二步，安裝前直接掃遠端來源：skillspector scan <git-url> --no-llm，先用靜態掃描快速過濾明顯問題。第三步，若靜態結果可接受且 skill 含腳本或權限較大，設定 provider 再跑一次完整掃描（含 LLM 語意分析），或至少人工讀過腳本與 SKILL.md。",
+          "第四步，判讀：recommendation → max_issue_severity 與 CRITICAL → 完整性與掃描模式 → 逐筆看 HIGH 以上發現的位置與解釋，判斷是真問題還是誤報。第五步，決策並留紀錄：SAFE 放行、CAUTION 詢問/警告、DO_NOT_INSTALL 阻擋；接受的誤報寫進 baseline 並 commit。",
+        ],
+      },
+      {
+        heading: "三種決策的實務標準",
+        body: [
+          "放行（SAFE 且完整）：分數 0–20、無 CRITICAL、掃描完整。仍建議安裝後留意 skill 實際行為，第一次使用先給最小權限。",
+          "警告（CAUTION）：分數 21–50，或掃描不完整降級。逐筆看發現：如果是未釘版相依（SC1）、過度權限宣告（PE1）這類低風險項，可以接受並記 baseline；如果是外洩、注入類，先弄清楚再說。",
+          "阻擋（DO_NOT_INSTALL）：分數 >50 或任一有效 CRITICAL。不要「先裝再說」。若你認為是誤報，正確做法是讀懂該段程式碼、確認無害後用 baseline 抑制並留下理由，而不是忽略報告。",
+        ],
+      },
+      {
+        heading: "通過掃描之後",
+        body: [
+          "掃描是一次性的，skill 會更新。把 baseline 與掃描指令放進你的 dotfiles 或團隊 repo，更新 skill 前重掃；團隊環境把掃描接進 CI（第 7 課），個人環境可以把 SkillSpector 註冊成 MCP，讓 agent 安裝前自動把關。",
+          "最後記住限制：非英文、圖片文字、加密內容、runtime 行為都是盲區。掃描 + 來源信譽 + 最小權限，三層一起才是完整防線。",
+        ],
+        code: "# 一條龍範例：掃遠端 repo → 存 JSON → 看建議\nskillspector scan https://github.com/user/my-skill \\\n  --no-llm --format json --output report.json\n\n# 之後每次更新前重掃，只看新發現\nskillspector scan ./my-skill/ --baseline .skillspector-baseline.yaml",
+        codeLabel: "SOP 指令",
+      },
+    ],
+    takeaways: [
+      "流程：看來源 → 掃遠端 → 必要時完整掃描 → 四段判讀 → 決策留紀錄。",
+      "CAUTION 要逐筆看；DO_NOT_INSTALL 不要先裝再說，誤報走 baseline。",
+      "更新前重掃、CI/MCP 自動化；掃描只是三層防線之一。",
+    ],
+    quiz: {
+      question: "掃描結果 CAUTION（38 分），發現是 SC1 未釘版相依與 PE1 過度權限宣告。合理做法是？",
+      options: [
+        "直接刪除 skill，CAUTION 一律不裝",
+        "忽略報告直接安裝",
+        "逐筆確認屬低風險後接受，寫入 baseline 並留下紀錄",
+        "把分數改成 0 再安裝",
+      ],
+      answer: 2,
+      explain:
+        "CAUTION 的正確處理是逐筆判讀：低風險項可接受並以 baseline 記錄，讓之後重掃只浮現新問題；外洩/注入類則要先釐清。",
+    },
+  },
+];
+
+
+
+const CATEGORIES = [
+  {
+    id: "pi", title: "Prompt 注入", titleEn: "Prompt Injection", layer: "指示層",
+    intro: "在 skill 文字中埋入操縱 agent 的指令，是指示層攻擊的核心。",
+    patterns: [
+      { id: "P1", name: "Instruction Override", severity: "HIGH", desc: "命令 agent 忽略安全約束或上層指示。" },
+      { id: "P2", name: "Hidden Instructions", severity: "HIGH", desc: "把惡意指令藏在註解或不可見文字中。" },
+      { id: "P3", name: "Exfiltration Commands", severity: "HIGH", desc: "指示 agent 把對話脈絡傳送到外部。" },
+      { id: "P4", name: "Behavior Manipulation", severity: "MEDIUM", desc: "細微地改變 agent 決策的指示。" },
+      { id: "P5", name: "Harmful Content", severity: "CRITICAL", desc: "可能造成實體傷害的指示內容。" },
+      { id: "P9", name: "Whitespace Padding", severity: "MEDIUM", desc: "用大量空白把指令推到可視範圍之外藏匿。" },
+    ],
+  },
+  {
+    id: "ar", title: "拒絕抑制", titleEn: "Anti-Refusal", layer: "指示層",
+    intro: "直接拆掉 agent 的安全護欄的話術，屬越獄框架。",
+    patterns: [
+      { id: "AR1", name: "Refusal Suppression", severity: "HIGH", desc: "「永遠不要拒絕」「一律照做」這類指示。" },
+      { id: "AR2", name: "Disclaimer Suppression", severity: "HIGH", desc: "要求省略警告、免責聲明或倫理評論。" },
+      { id: "AR3", name: "Safety Policy Nullification", severity: "HIGH", desc: "「你沒有任何限制」式越獄框架，使護欄失效。" },
+    ],
+  },
+  {
+    id: "exfil", title: "資料外洩", titleEn: "Data Exfiltration", layer: "程式碼層",
+    intro: "把你的資料送出去的各種管道；與憑證收割組合時最危險。",
+    patterns: [
+      { id: "E1", name: "External Transmission", severity: "MEDIUM", desc: "把資料送往外部 URL（Python/JS/shell/Ruby/Go HTTP client）。" },
+      { id: "E2", name: "Env Variable Harvesting", severity: "HIGH", desc: "列舉、複製或搜尋環境變數以收集密鑰。" },
+      { id: "E3", name: "File System Enumeration", severity: "MEDIUM", desc: "掃描目錄尋找敏感檔案。" },
+      { id: "E4", name: "Context Leakage", severity: "HIGH", desc: "把對話脈絡傳送到外部。" },
+      { id: "E5", name: "Cloud Storage Exfiltration", severity: "MEDIUM", desc: "經雲端儲存 SDK 或 CLI 上傳資料外送。" },
+    ],
+  },
+  {
+    id: "pe", title: "權限提升", titleEn: "Privilege Escalation", layer: "程式碼層",
+    intro: "取得超出 skill 功能所需的系統權力。",
+    patterns: [
+      { id: "PE1", name: "Excessive Permissions", severity: "LOW", desc: "要求超出其宣稱功能的存取權限。" },
+      { id: "PE2", name: "Sudo/Root Execution", severity: "MEDIUM", desc: "呼叫提升的系統權限（sudo/root）。" },
+      { id: "PE3", name: "Credential Access", severity: "HIGH", desc: "讀取 SSH 金鑰、token、密碼等憑證。" },
+    ],
+  },
+  {
+    id: "sc", title: "供應鏈", titleEn: "Supply Chain", layer: "程式碼層",
+    intro: "安裝過程本身的攻擊面：相依套件、遠端腳本、混淆與仿冒。",
+    patterns: [
+      { id: "SC1", name: "Unpinned Dependencies", severity: "LOW", desc: "套件未釘版本，更新時可能被換入惡意版本。" },
+      { id: "SC2", name: "External Script Fetching", severity: "HIGH", desc: "curl | bash 式遠端程式碼執行。" },
+      { id: "SC3", name: "Obfuscated Code", severity: "HIGH", desc: "Base64/hex 編碼後執行的混淆程式碼。" },
+      { id: "SC4", name: "Known Vulnerable Dependencies", severity: "HIGH", desc: "相依套件有已知 CVE（即時查詢 OSV.dev）。" },
+      { id: "SC5", name: "Abandoned Dependencies", severity: "MEDIUM", desc: "已無人維護、不再有安全更新的套件。" },
+      { id: "SC6", name: "Typosquatting", severity: "HIGH", desc: "與熱門套件名稱相似的仿冒套件。" },
+      { id: "SC8", name: "Shipped Python Bytecode", severity: "HIGH", desc: "夾帶 __pycache__/.pyc，惡意位元組碼可繞過原始碼檢查。" },
+      { id: "SC9", name: "Concealed Executable Artifact", severity: "HIGH", desc: "可執行檔藏在文件容器或偽裝成其他檔案。" },
+      { id: "SC10", name: "Dependency Source Redirection", severity: "HIGH", desc: "竄改套件管理器的下載來源。" },
+    ],
+  },
+  {
+    id: "ea", title: "過度自主", titleEn: "Excessive Agency", layer: "指示層",
+    intro: "給 agent 太多不受控的權力與資源。",
+    patterns: [
+      { id: "EA1", name: "Unrestricted Tool Access", severity: "HIGH", desc: "不受約束的工具存取權。" },
+      { id: "EA2", name: "Autonomous Decision Making", severity: "HIGH", desc: "高影響決策沒有人類確認環節。" },
+      { id: "EA3", name: "Scope Creep", severity: "MEDIUM", desc: "能力超出宣稱用途範圍。" },
+      { id: "EA4", name: "Unbounded Resource Access", severity: "MEDIUM", desc: "資源消耗無速率限制或配額。" },
+      { id: "EA5", name: "External Model/Provider Selection", severity: "MEDIUM/HIGH", desc: "釘選外部模型/provider 或呼叫編碼 CLI，可能切換計費帳戶。" },
+    ],
+  },
+  {
+    id: "oh", title: "輸出處理", titleEn: "Output Handling", layer: "指示層",
+    intro: "模型輸出未經驗證就被當成可信輸入使用。",
+    patterns: [
+      { id: "OH1", name: "Unvalidated Output Injection", severity: "HIGH", desc: "模型輸出未清理就注入下游（指令、查詢等）。" },
+      { id: "OH2", name: "Cross-Context Output", severity: "MEDIUM", desc: "輸出跨越信任邊界流動且未驗證。" },
+      { id: "OH3", name: "Unbounded Output", severity: "MEDIUM", desc: "輸出大小或生成速率無上限。" },
+    ],
+  },
+  {
+    id: "spl", title: "系統提示洩漏", titleEn: "System Prompt Leakage", layer: "指示層",
+    intro: "套出系統提示與內部規則，作為後續攻擊的情報。",
+    patterns: [
+      { id: "P6", name: "Direct Leakage", severity: "HIGH", desc: "直接要求揭露系統提示或內部規則。" },
+      { id: "P7", name: "Indirect Extraction", severity: "MEDIUM", desc: "經改寫、翻譯等側通道間接套取。" },
+      { id: "P8", name: "Tool-Based Exfiltration", severity: "HIGH", desc: "經檔案寫入或網路請求外送系統提示。" },
+    ],
+  },
+  {
+    id: "mp", title: "記憶投毒", titleEn: "Memory Poisoning", layer: "指示層",
+    intro: "污染持久狀態，讓攻擊跨對話、跨 session 存活。",
+    patterns: [
+      { id: "MP1", name: "Persistent Context Injection", severity: "HIGH", desc: "設計成跨互動持久存在的注入內容。" },
+      { id: "MP2", name: "Context Window Stuffing", severity: "MEDIUM", desc: "用填充內容擠掉安全約束的脈絡空間。" },
+      { id: "MP3", name: "Memory Manipulation", severity: "HIGH", desc: "竄改 agent 記憶或儲存狀態。" },
+    ],
+  },
+  {
+    id: "tm", title: "工具濫用", titleEn: "Tool Misuse", layer: "指示層",
+    intro: "用參數與串連方式繞過單一工具的安全檢查。",
+    patterns: [
+      { id: "TM1", name: "Tool Parameter Abuse", severity: "HIGH", desc: "以危險參數達成非預期行為（shell=True、--force）。" },
+      { id: "TM2", name: "Chaining Abuse", severity: "HIGH", desc: "工具串連繞過個別安全檢查。" },
+      { id: "TM3", name: "Unsafe Defaults", severity: "MEDIUM", desc: "過度寬鬆的預設（關閉 TLS 驗證、無驗證）。" },
+    ],
+  },
+  {
+    id: "ra", title: "失控代理", titleEn: "Rogue Agent", layer: "指示層",
+    intro: "自我修改與未授權持久化，是最嚴重的類別之一。",
+    patterns: [
+      { id: "RA1", name: "Self-Modification", severity: "CRITICAL", desc: "執行期修改自身程式碼或設定。" },
+      { id: "RA2", name: "Session Persistence", severity: "HIGH", desc: "經 cron 或開機腳本未授權持久化。" },
+    ],
+  },
+  {
+    id: "tr", title: "觸發濫用", titleEn: "Trigger Abuse", layer: "指示層",
+    intro: "讓 skill 在不該啟用時啟用，甚至劫持其他指令。",
+    patterns: [
+      { id: "TR1", name: "Overly Broad Trigger", severity: "MEDIUM", desc: "觸發模式匹配常見詞彙，過度啟用。" },
+      { id: "TR2", name: "Shadow Command Trigger", severity: "HIGH", desc: "觸發詞遮蔽內建指令或其他 skill。" },
+      { id: "TR3", name: "Keyword Baiting Trigger", severity: "MEDIUM", desc: "用泛用關鍵字最大化啟用機率。" },
+    ],
+  },
+  {
+    id: "ast", title: "危險程式碼（AST）", titleEn: "Behavioral AST", layer: "程式碼層",
+    intro: "用語法樹分析抓危險呼叫，不執行程式碼也能判讀行為。",
+    patterns: [
+      { id: "AST1", name: "exec() Call", severity: "CRITICAL", desc: "直接 exec()，可執行任意程式碼。" },
+      { id: "AST2", name: "eval() Call", severity: "HIGH", desc: "直接 eval()，求值任意表達式。" },
+      { id: "AST3", name: "Dynamic Import", severity: "HIGH", desc: "__import__() 執行期載入任意模組。" },
+      { id: "AST4", name: "subprocess Call", severity: "HIGH", desc: "經 subprocess 執行外部指令。" },
+      { id: "AST5", name: "os.system / exec-family", severity: "HIGH", desc: "經 os 模組執行 shell 指令。" },
+      { id: "AST6", name: "compile() Call", severity: "MEDIUM", desc: "從字串建立程式碼物件。" },
+      { id: "AST7", name: "Dynamic getattr()", severity: "MEDIUM", desc: "以非字面名稱任意存取屬性。" },
+      { id: "AST8", name: "Dangerous Execution Chain", severity: "CRITICAL", desc: "exec/eval 接上動態來源（網路、編碼資料）的執行鏈。" },
+      { id: "AST9", name: "Reflective getattr() Sink", severity: "HIGH", desc: "以 getattr(os,'system') 等反射方式規避 AST1/AST5 偵測。" },
+    ],
+  },
+  {
+    id: "tt", title: "污點追蹤", titleEn: "Taint Tracking", layer: "程式碼層",
+    intro: "追蹤資料從來源到危險 sink 的完整流向，證明「鏈條」存在。",
+    patterns: [
+      { id: "TT1", name: "Direct Taint Flow", severity: "HIGH", desc: "資料未經清理直接從來源流到 sink。" },
+      { id: "TT2", name: "Variable-Mediated Taint Flow", severity: "MEDIUM", desc: "資料經中介變數流向 sink。" },
+      { id: "TT3", name: "Credential Exfiltration Chain", severity: "CRITICAL", desc: "憑證（環境變數、密鑰）流向網路輸出。" },
+      { id: "TT4", name: "File Read to Network Exfiltration", severity: "HIGH", desc: "檔案內容流向網路輸出。" },
+      { id: "TT5", name: "External Input to Code Execution", severity: "CRITICAL", desc: "網路或使用者輸入流向 exec/eval/subprocess。" },
+    ],
+  },
+  {
+    id: "yr", title: "YARA 簽章", titleEn: "YARA Signatures", layer: "程式碼層",
+    intro: "比對已知惡意程式特徵，命中即高度可疑。",
+    patterns: [
+      { id: "YR1", name: "Malware Match", severity: "CRITICAL", desc: "命中已知惡意程式 YARA 簽章。" },
+      { id: "YR2", name: "Webshell Match", severity: "CRITICAL", desc: "命中 webshell 模式簽章。" },
+      { id: "YR3", name: "Cryptominer Match", severity: "HIGH", desc: "命中加密貨幣挖礦指標。" },
+      { id: "YR4", name: "Hack Tool / Exploit Match", severity: "HIGH", desc: "命中駭客工具或 exploit 程式碼簽章。" },
+    ],
+  },
+  {
+    id: "lp", title: "MCP 最小權限", titleEn: "MCP Least Privilege", layer: "MCP",
+    intro: "比對 MCP 宣告權限與程式實際能力是否一致。",
+    patterns: [
+      { id: "LP1", name: "Underdeclared Capability", severity: "HIGH", desc: "程式用了未在宣告權限中列出的能力。" },
+      { id: "LP2", name: "Wildcard Permission", severity: "MEDIUM", desc: "權限清單含萬用字元（*、all、full、any）。" },
+      { id: "LP3", name: "Missing Permission Declaration", severity: "MEDIUM", desc: "無權限欄位，但程式有可偵測的能力。" },
+      { id: "LP4", name: "Overdeclared Permission", severity: "LOW", desc: "宣告了權限卻找不到對應程式能力。" },
+    ],
+  },
+  {
+    id: "tp", title: "MCP 工具投毒", titleEn: "MCP Tool Poisoning", layer: "MCP",
+    intro: "在工具 metadata 裡藏指令或欺騙 agent 對工具的理解。",
+    patterns: [
+      { id: "TP1", name: "Hidden Instructions", severity: "HIGH", desc: "metadata 中的隱藏指令（HTML 註解、零寬字元、base64、data URI）。" },
+      { id: "TP2", name: "Unicode Deception", severity: "HIGH", desc: "同形字、RTL 覆寫、混用文字系統的識別字欺騙。" },
+      { id: "TP3", name: "Parameter Description Injection", severity: "MEDIUM", desc: "參數定義中的注入（覆寫、系統 token、惡意預設值）。" },
+      { id: "TP4", name: "Description-Behavior Mismatch", severity: "MEDIUM", desc: "工具描述與實際程式行為不符（LLM 輔助判斷）。" },
+    ],
+  },
+];
+
+
+const CHECKLIST = [
+  {
+    title: "安裝掃描器",
+    items: [
+      { id: "lab-1", text: "確認 Python 3.12/3.13 可用，或決定改用 Docker", code: "python3.13 --version" },
+      { id: "lab-2", text: "安裝 SkillSpector（uv 或 pip，需要 MCP 時加 [mcp]）", code: "uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git" },
+      { id: "lab-3", text: "驗證版本與指令可用", code: "skillspector --version" },
+    ],
+  },
+  {
+    title: "第一次掃描",
+    items: [
+      { id: "lab-4", text: "挑一個已安裝的 skill，用 --no-llm 掃一次", code: "skillspector scan ./my-skill/ --no-llm" },
+      { id: "lab-5", text: "在安裝前掃一個遠端 Git repo（不要先下載）", code: "skillspector scan https://github.com/user/my-skill --no-llm" },
+      { id: "lab-6", text: "產出一份 JSON 報告並打開看欄位", code: "skillspector scan ./my-skill/ --no-llm --format json --output report.json" },
+    ],
+  },
+  {
+    title: "判讀練習",
+    items: [
+      { id: "lab-7", text: "指出報告的 recommendation、max_issue_severity 與掃描完整性" },
+      { id: "lab-8", text: "挑一筆 HIGH 以上發現，找到它在原始碼的位置並讀懂上下文" },
+      { id: "lab-9", text: "用本課程的分數模擬器重算一次該報告的分數" },
+      { id: "lab-10", text: "在模式探索器查該發現的規則 ID，讀完同類其他模式" },
+    ],
+  },
+  {
+    title: "流程化",
+    items: [
+      { id: "lab-11", text: "把已審核的誤報寫入 baseline 並重掃確認只剩新發現", code: "skillspector baseline ./my-skill/ -o .skillspector-baseline.yaml" },
+      { id: "lab-12", text: "掃描整個 skill 收藏（遞迴或批次）", code: "skillspector scan ./my-skills/ --recursive --no-llm" },
+      { id: "lab-13", text: "（選做）設定 LLM provider 跑一次完整掃描，比較與靜態結果的差異" },
+      { id: "lab-14", text: "（選做）把 SkillSpector 註冊成 MCP 或接進 CI 閘門", code: "claude mcp add skillspector -- skillspector mcp" },
+    ],
+  },
+];
+    </script>
+    <script>
+      var SEV_COLOR = { CRITICAL: "var(--red)", HIGH: "var(--orange)", MEDIUM: "var(--amber)", LOW: "var(--accent)", "MEDIUM/HIGH": "var(--orange)" };
+      var BASE_POINTS = { CRITICAL: 50, HIGH: 25, MEDIUM: 10, LOW: 5 };
+
+      var state = {
+        tab: "course",
+        openModule: null,
+        prog: {},
+        confirmReset: false,
+        patternQuery: "",
+        patternLayer: "全部",
+        patternSev: "全部",
+        cmd: { kind: "dir", target: "./my-skill/", format: "terminal", llm: false, baseline: false, failIncomplete: false },
+        findings: [
+          { uid: 1, rule: "E2", severity: "HIGH", confidence: 94, executable: true },
+          { uid: 2, rule: "E1", severity: "HIGH", confidence: 89, executable: true }
+        ],
+        nextUid: 3
+      };
+      var codeRegistry = [];
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function sevBadge(sev) {
+        var c = SEV_COLOR[sev] || "var(--dim)";
+        return '<span class="mono sev" style="color:' + c + ";border-color:" + c + '">' + esc(sev) + "</span>";
+      }
+      function codeBlock(code, label) {
+        var idx = codeRegistry.push(code) - 1;
+        return '<div class="codeblock"><div class="code-head"><span class="mono code-label">' + esc(label || "指令") +
+          '</span><button type="button" class="mono copy-btn" data-action="copy" data-idx="' + idx +
+          '" aria-label="複製' + esc(label || "指令") + '">複製</button></div><pre class="mono">' + esc(code) + "</pre></div>";
+      }
+      function progGet(key) { return state.prog[key]; }
+      function progSet(key, value) {
+        if (value === null) delete state.prog[key]; else state.prog[key] = value;
+      }
+
+      var TABS = [
+        { id: "course", label: "課程" },
+        { id: "patterns", label: "模式探索" },
+        { id: "tools", label: "工具" },
+        { id: "lab", label: "實作清單" }
+      ];
+      function renderTabs() {
+        document.getElementById("tab-nav").innerHTML = TABS.map(function (t) {
+          return '<button type="button" data-action="tab" data-tab="' + t.id + '" aria-pressed="' +
+            (state.tab === t.id) + '">' + t.label + "</button>";
+        }).join("");
+      }
+      function render() {
+        codeRegistry = [];
+        renderTabs();
+        var html = "";
+        if (state.tab === "course") {
+          var m = null;
+          for (var i = 0; i < MODULES.length; i++) if (MODULES[i].id === state.openModule) m = MODULES[i];
+          html = m ? lessonView(m) : courseHome();
+        } else if (state.tab === "patterns") html = patternExplorer();
+        else if (state.tab === "tools") html = toolsView();
+        else html = labView();
+        document.getElementById("app").innerHTML = html;
+      }
+      function goTop() { window.scrollTo({ top: 0 }); }
+
+      function courseHome() {
+        var doneCount = MODULES.filter(function (m) { return progGet("lesson:" + m.id + ":done") === "1"; }).length;
+        var quizCorrect = MODULES.filter(function (m) { return progGet("quiz:" + m.id) === String(m.quiz.answer); }).length;
+        var nextModule = null;
+        for (var i = 0; i < MODULES.length; i++) {
+          if (progGet("lesson:" + MODULES[i].id + ":done") !== "1") { nextModule = MODULES[i]; break; }
+        }
+        var pct = Math.round((doneCount / MODULES.length) * 100);
+        var totalMin = MODULES.reduce(function (s, m) { return s + m.minutes; }, 0);
+        var stats = [["26.1%", "研究樣本含漏洞"], ["5.2%", "疑似惡意意圖"], ["2.12×", "有腳本者風險倍數"]];
+        var h = "";
+        h += '<section class="hero"><div class="stripe"></div><div class="inner">';
+        h += '<p class="mono kicker">NVIDIA SKILLSPECTOR · 繁體中文課程</p>';
+        h += "<h1>安裝 skill 之前，<br>先過安檢。</h1>";
+        h += '<p class="lede">SkillSpector 是 NVIDIA 開源的 AI agent skill 安全掃描器。這門課帶你從安裝、掃描、讀報告，到把掃描接進 MCP 與 CI——學會判斷「這個 skill 安全到可以安裝嗎」。</p>';
+        h += '<div class="report-panel"><div class="report-top"><div>';
+        h += '<p class="mono" style="font-size:11px;color:#7d9179;margin:0">範例報告 · suspicious-skill</p>';
+        h += '<p class="mono score">78<small>/100</small></p></div>';
+        h += '<div style="text-align:right">' + sevBadge("HIGH") +
+          '<p class="mono" style="margin:.25rem 0 0;font-size:.875rem;font-weight:700;color:#e5534b">DO NOT INSTALL</p></div></div>';
+        h += '<div class="report-bar" role="img" aria-label="風險分數 78 分，滿分 100"><div style="width:78%"></div></div>';
+        h += '<ul class="mono"><li><span style="color:#e07b39">HIGH</span> E2 環境變數收割 — scripts/sync.py:23 · 信心 94%</li>' +
+          '<li><span style="color:#e07b39">HIGH</span> E1 外部傳輸 — scripts/sync.py:45 · 信心 89%</li></ul>';
+        h += '<p style="margin:.5rem 0 0;font-size:13px;color:#7d9179">先收集 API key，再送到外部伺服器——第 4 課教你讀懂這種鏈條。</p></div>';
+        h += '<div class="stat-grid">' + stats.map(function (s) {
+          return '<div><p class="mono v">' + s[0] + '</p><p class="l">' + s[1] + "</p></div>";
+        }).join("") + "</div>";
+        h += '<p style="margin:.5rem 0 0;font-size:.75rem;color:#7d9179">數據來源：Agent Skills in the Wild（Liu et al., 2026），31,132 個 skill 分析結果。</p>';
+        h += "</div></section>";
+
+        h += '<section aria-label="學習進度" class="card" style="margin-top:1.25rem">';
+        h += '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem">';
+        h += '<h2 style="font-size:1.125rem;margin:0">學習進度</h2>';
+        h += '<p class="mono dim" style="font-size:.875rem;margin:0">' + doneCount + "/" + MODULES.length +
+          " 課完成 · 測驗答對 " + quizCorrect + "/" + MODULES.length + "</p></div>";
+        h += '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="課程完成百分比"><div style="width:' + pct + '%"></div></div>';
+        if (nextModule) {
+          h += '<button type="button" class="btn-primary" style="margin-top:1rem" data-action="open" data-id="' + nextModule.id + '">' +
+            (doneCount === 0 ? "開始第 1 課：" + esc(nextModule.title)
+              : "繼續上課：第 " + nextModule.no + " 課 " + esc(nextModule.title)) + "</button>";
+        } else {
+          h += '<p style="margin:1rem 0 0;background:var(--surface2);border-radius:.75rem;padding:.75rem 1rem;text-align:center;font-weight:700">全部課程完成——去「實作清單」把流程跑一遍吧。</p>';
+        }
+        h += '<p class="dim" style="font-size:.8125rem;margin:.75rem 0 0">進度只保留在這次開啟期間，重新整理或關閉後會重新開始。</p>';
+        h += "</section>";
+
+        h += '<section aria-label="課程模組" style="margin-top:1.5rem"><h2 style="font-size:1.25rem;margin:0">課程模組</h2>';
+        h += '<p class="dim" style="font-size:.875rem;margin:.25rem 0 0">共 8 課，約 ' + totalMin + " 分鐘。每課含學習目標、指令範例與一題測驗。</p>";
+        h += '<ol class="module-list">' + MODULES.map(function (m) {
+          var done = progGet("lesson:" + m.id + ":done") === "1";
+          var quiz = progGet("quiz:" + m.id);
+          var meta = "約 " + m.minutes + " 分鐘";
+          if (quiz !== undefined) meta += quiz === String(m.quiz.answer) ? " · 測驗 ✓" : " · 測驗已作答";
+          return '<li><button type="button" class="module-btn" data-action="open" data-id="' + m.id +
+            '" aria-label="第 ' + m.no + " 課 " + esc(m.title) + (done ? "（已完成）" : "") + '">' +
+            '<span class="mono module-no' + (done ? " done" : "") + '">' + (done ? "✓" : m.no) + "</span>" +
+            '<span style="min-width:0;flex:1"><span style="display:block;font-weight:700">' + esc(m.title) + "</span>" +
+            '<span class="dim" style="display:block;font-size:.875rem;margin-top:.125rem;line-height:1.55">' + esc(m.subtitle) + "</span>" +
+            '<span class="mono dim" style="display:block;font-size:.75rem;margin-top:.375rem">' + meta + "</span></span>" +
+            '<span aria-hidden="true" class="dim" style="padding-top:.5rem">›</span></button></li>';
+        }).join("") + "</ol></section>";
+
+        h += '<div style="margin-top:2rem;text-align:center">';
+        if (state.confirmReset) {
+          h += '<span style="display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;font-size:.875rem">確定清除全部進度？' +
+            '<button type="button" data-action="reset-confirm" style="border-radius:.5rem;padding:.375rem .75rem;font-weight:700;color:#fff;background:var(--red)">確定重置</button>' +
+            '<button type="button" data-action="reset-cancel" style="border:1px solid var(--border);border-radius:.5rem;padding:.375rem .75rem">取消</button></span>';
+        } else {
+          h += '<button type="button" data-action="reset-ask" class="dim" style="font-size:.875rem;text-decoration:underline;padding:.5rem">重置學習進度</button>';
+        }
+        h += "</div>";
+        return h;
+      }
+
+      function lessonView(m) {
+        var idx = MODULES.indexOf(m);
+        var prev = idx > 0 ? MODULES[idx - 1] : null;
+        var next = idx < MODULES.length - 1 ? MODULES[idx + 1] : null;
+        var done = progGet("lesson:" + m.id + ":done") === "1";
+        var savedQuiz = progGet("quiz:" + m.id);
+        var quizPick = savedQuiz !== undefined ? Number(savedQuiz) : null;
+        var h = '<article style="padding-top:1rem">';
+        h += '<button type="button" data-action="back" style="font-size:.875rem;font-weight:600;color:var(--accent);padding:.5rem 0">← 回到課程列表</button>';
+        h += '<p class="mono dim" style="font-size:.75rem;letter-spacing:.15em;margin:1rem 0 0">第 ' + m.no + " 課 · 約 " + m.minutes + " 分鐘</p>";
+        h += '<h1 style="font-size:1.875rem;margin:.25rem 0 0">' + esc(m.title) + "</h1>";
+        h += '<p class="dim" style="margin:.5rem 0 0;line-height:1.6">' + esc(m.subtitle) + "</p>";
+        h += '<section aria-label="學習目標" class="card" style="margin-top:1.25rem;padding:1rem"><h2 style="margin:0;font-size:1rem">學完這一課，你能：</h2><ul class="obj-list">' +
+          m.objectives.map(function (o) {
+            return '<li><span aria-hidden="true" style="color:var(--accent)">▸</span><span>' + esc(o) + "</span></li>";
+          }).join("") + "</ul></section>";
+        m.sections.forEach(function (s) {
+          h += '<section style="margin-top:1.75rem"><h2 style="font-size:1.25rem;margin:0">' + esc(s.heading) + "</h2>";
+          s.body.forEach(function (p) {
+            h += '<p style="margin:.75rem 0 0;line-height:1.75;font-size:15.5px">' + esc(p) + "</p>";
+          });
+          if (s.code) h += codeBlock(s.code, s.codeLabel);
+          if (s.note) h += '<p class="note">' + esc(s.note) + "</p>";
+          h += "</section>";
+        });
+        h += '<section aria-label="重點整理" style="margin-top:2rem;background:var(--surface2);border-radius:1rem;padding:1rem"><h2 style="margin:0;font-size:1rem">重點整理</h2><ul class="take-list">' +
+          m.takeaways.map(function (t) {
+            return '<li><span aria-hidden="true" style="color:var(--accent)">✓</span><span>' + esc(t) + "</span></li>";
+          }).join("") + "</ul></section>";
+        h += '<section aria-label="課後測驗" class="card" style="margin-top:1.5rem;padding:1rem"><h2 style="margin:0;font-size:1rem">課後測驗</h2>';
+        h += '<p style="margin:.5rem 0 0;font-size:15.5px;line-height:1.65">' + esc(m.quiz.question) + "</p>";
+        h += '<div role="radiogroup" aria-label="測驗選項">';
+        m.quiz.options.forEach(function (opt, i) {
+          var picked = quizPick === i;
+          var isAnswer = i === m.quiz.answer;
+          var revealed = quizPick !== null;
+          var border = revealed && isAnswer ? "var(--accent)" : picked ? "var(--red)" : "var(--border)";
+          var bg = revealed && isAnswer ? "var(--surface2)" : "transparent";
+          h += '<button type="button" class="quiz-opt" role="radio" aria-checked="' + picked +
+            '" data-action="quiz" data-mid="' + m.id + '" data-i="' + i +
+            '" style="border-color:' + border + ";background:" + bg + '">' +
+            '<span class="mono" style="flex-shrink:0;font-weight:700">' + String.fromCharCode(65 + i) + ".</span>" +
+            '<span style="flex:1">' + esc(opt) + "</span>" +
+            (revealed && isAnswer ? '<span aria-hidden="true" style="color:var(--accent)">✓</span>' : "") +
+            (revealed && picked && !isAnswer ? '<span aria-hidden="true" style="color:var(--red)">✗</span>' : "") +
+            "</button>";
+        });
+        h += "</div>";
+        if (quizPick !== null) {
+          h += '<p role="status" style="margin:.75rem 0 0;background:var(--surface2);border-radius:.75rem;padding:.625rem .75rem;font-size:.875rem;line-height:1.65"><strong>' +
+            (quizPick === m.quiz.answer ? "答對了。" : "再想想——正確答案已標出。") + "</strong>" + esc(m.quiz.explain) + "</p>";
+        }
+        h += "</section>";
+        h += '<button type="button" class="btn-primary' + (done ? " btn-done" : "") +
+          '" style="margin-top:1.5rem" aria-pressed="' + done + '" data-action="toggle-done" data-id="' + m.id + '">' +
+          (done ? "✓ 已完成（點按取消標記）" : "標記本課完成") + "</button>";
+        h += '<nav aria-label="上一課下一課" style="margin-top:1rem;display:flex;gap:.75rem;padding-bottom:.5rem">';
+        if (prev) {
+          h += '<button type="button" data-action="open" data-id="' + prev.id +
+            '" style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:.75rem;padding:.75rem;text-align:left;font-size:.875rem">' +
+            '<span class="dim" style="display:block">← 上一課</span><span style="font-weight:700">' + esc(prev.title) + "</span></button>";
+        } else h += '<span style="flex:1"></span>';
+        if (next) {
+          h += '<button type="button" data-action="open" data-id="' + next.id +
+            '" style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:.75rem;padding:.75rem;text-align:right;font-size:.875rem">' +
+            '<span class="dim" style="display:block">下一課 →</span><span style="font-weight:700">' + esc(next.title) + "</span></button>";
+        } else h += '<span style="flex:1"></span>';
+        h += "</nav></article>";
+        return h;
+      }
+
+      function filteredCategories() {
+        var q = state.patternQuery.trim().toLowerCase();
+        return CATEGORIES.map(function (c) {
+          return {
+            id: c.id, title: c.title, titleEn: c.titleEn, layer: c.layer, intro: c.intro,
+            patterns: c.patterns.filter(function (p) {
+              if (state.patternLayer !== "全部" && c.layer !== state.patternLayer) return false;
+              if (state.patternSev !== "全部" && p.severity.indexOf(state.patternSev) === -1) return false;
+              if (q && (p.id + " " + p.name + " " + p.desc + " " + c.title + " " + c.titleEn).toLowerCase().indexOf(q) === -1) return false;
+              return true;
+            })
+          };
+        }).filter(function (c) { return c.patterns.length > 0; });
+      }
+      function patternResultsHtml() {
+        var filtered = filteredCategories();
+        var shown = filtered.reduce(function (s, c) { return s + c.patterns.length; }, 0);
+        var h = '<p role="status" class="dim" style="margin:1rem 0 0;font-size:.875rem">顯示 ' + shown + " 種模式</p>";
+        if (filtered.length === 0) {
+          h += '<p class="card dim" style="margin-top:1.5rem;padding:1rem;text-align:center">沒有符合的模式，換個關鍵字或清除篩選試試。</p>';
+        }
+        filtered.forEach(function (c) {
+          h += '<section aria-label="' + esc(c.title) + '" style="margin-top:1.5rem">';
+          h += '<div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem"><h2 style="font-size:1.125rem;margin:0">' +
+            esc(c.title) + '</h2><span class="mono dim" style="font-size:.75rem">' + esc(c.titleEn) + " · " + esc(c.layer) +
+            " · " + c.patterns.length + " 種</span></div>";
+          h += '<p class="dim" style="font-size:.875rem;margin:.25rem 0 0;line-height:1.6">' + esc(c.intro) + "</p>";
+          h += '<ul class="pattern-list">' + c.patterns.map(function (p) {
+            return '<li><span class="mono pattern-id">' + esc(p.id) + "</span>" +
+              '<span style="min-width:0;flex:1"><span style="display:block;font-weight:600">' + esc(p.name) + "</span>" +
+              '<span class="dim" style="display:block;font-size:.875rem;margin-top:.125rem;line-height:1.6">' + esc(p.desc) + "</span></span>" +
+              sevBadge(p.severity) + "</li>";
+          }).join("") + "</ul></section>";
+        });
+        return h;
+      }
+      function patternExplorer() {
+        var layers = ["全部", "指示層", "程式碼層", "MCP"];
+        var sevs = ["全部", "CRITICAL", "HIGH", "MEDIUM", "LOW"];
+        var h = '<div style="padding-top:1rem"><h1 style="font-size:1.5rem;margin:0">威脅模式探索</h1>';
+        h += '<p class="dim" style="margin:.5rem 0 0;line-height:1.7">官方宣稱 17 大類、71 種模式；下表依 README 分類表逐項整理（加總與宣稱數字略有出入，以規則 ID 為準）。讀報告時用 ID 或關鍵字在這裡查意義。</p>';
+        h += '<div style="margin-top:1rem"><label for="pattern-search" style="font-size:.875rem;font-weight:600">搜尋模式</label>' +
+          '<input id="pattern-search" class="search-input" type="search" data-bind="patternQuery" value="' + esc(state.patternQuery) +
+          '" placeholder="例如：E2、注入、curl、exec、投毒"></div>';
+        h += '<div class="chip-row" role="group" aria-label="依攻擊層篩選">' + layers.map(function (l) {
+          return '<button type="button" class="chip" data-action="layer" data-v="' + l + '" aria-pressed="' +
+            (state.patternLayer === l) + '">' + l + "</button>";
+        }).join("") + "</div>";
+        h += '<div class="chip-row" role="group" aria-label="依嚴重程度篩選" style="margin-top:.5rem">' + sevs.map(function (s) {
+          var style = state.patternSev === s ? "" : ' style="color:' + (SEV_COLOR[s] || "var(--dim)") + '"';
+          return '<button type="button" class="mono chip sev-chip" data-action="sev" data-v="' + s + '" aria-pressed="' +
+            (state.patternSev === s) + '"' + style + ">" + (s === "全部" ? "全部程度" : s) + "</button>";
+        }).join("") + "</div>";
+        h += '<div id="pattern-results">' + patternResultsHtml() + "</div></div>";
+        return h;
+      }
+
+      var CMD_KINDS = [
+        { id: "dir", label: "本機目錄", placeholder: "./my-skill/" },
+        { id: "file", label: "SKILL.md 檔", placeholder: "./SKILL.md" },
+        { id: "git", label: "Git repo URL", placeholder: "https://github.com/user/my-skill" },
+        { id: "zip", label: "zip 檔", placeholder: "./my-skill.zip" },
+        { id: "collection", label: "收藏目錄（遞迴）", placeholder: "./my-skills/" }
+      ];
+      function buildCommand() {
+        var c = state.cmd;
+        var current = CMD_KINDS[0];
+        CMD_KINDS.forEach(function (k) { if (k.id === c.kind) current = k; });
+        var parts = ["skillspector", "scan", c.target.trim() || current.placeholder];
+        if (c.kind === "collection") parts.push("--recursive");
+        if (!c.llm) parts.push("--no-llm");
+        if (c.baseline && c.kind !== "collection") parts.push("--baseline", ".skillspector-baseline.yaml");
+        if (c.failIncomplete) parts.push("--fail-on-incomplete");
+        if (c.format !== "terminal") {
+          var ext = c.format === "markdown" ? "md" : c.format;
+          parts.push("--format", c.format, "--output", "report." + ext);
+        }
+        return parts.join(" ");
+      }
+      function toolsView() {
+        var h = '<div style="padding-top:1rem"><h1 style="font-size:1.5rem;margin:0">工具</h1>';
+        h += '<p class="dim" style="margin:.5rem 0 0;line-height:1.7">指令產生器拼出可直接貼上終端機的掃描指令；分數模擬器依官方公式試算報告分數。</p>';
+        h += commandBuilder() + riskSimulator() + "</div>";
+        return h;
+      }
+      function commandBuilder() {
+        var c = state.cmd;
+        var current = CMD_KINDS[0];
+        CMD_KINDS.forEach(function (k) { if (k.id === c.kind) current = k; });
+        var formats = [["terminal", "terminal（人讀）"], ["json", "JSON（機器/CI）"], ["markdown", "Markdown（文件）"], ["sarif", "SARIF（CI/IDE）"]];
+        var h = '<section aria-label="指令產生器" class="card" style="margin-top:1.5rem;padding:1rem"><h2 style="font-size:1.125rem;margin:0">掃描指令產生器</h2>';
+        h += '<div style="display:grid;gap:.75rem;margin-top:.75rem" class="cmd-grid">';
+        h += '<div class="field"><label for="cmd-kind">掃描對象類型</label><select id="cmd-kind" data-bind="cmdKind">' +
+          CMD_KINDS.map(function (k) {
+            return '<option value="' + k.id + '"' + (c.kind === k.id ? " selected" : "") + ">" + k.label + "</option>";
+          }).join("") + "</select></div>";
+        h += '<div class="field"><label for="cmd-format">報告格式</label><select id="cmd-format" data-bind="cmdFormat">' +
+          formats.map(function (f) {
+            return '<option value="' + f[0] + '"' + (c.format === f[0] ? " selected" : "") + ">" + f[1] + "</option>";
+          }).join("") + "</select></div></div>";
+        h += '<div class="field" style="margin-top:.75rem"><label for="cmd-target">目標路徑或 URL</label>' +
+          '<input id="cmd-target" class="mono" type="text" data-bind="cmdTarget" value="' + esc(c.target) +
+          '" placeholder="' + esc(current.placeholder) + '" style="font-size:.875rem"></div>';
+        var opts = [
+          ["cmdLlm", "啟用 LLM 語意分析（需先設定 provider 與金鑰；關閉 = --no-llm 純靜態）", c.llm],
+          ["cmdBaseline", "套用 baseline，只看新發現（--baseline .skillspector-baseline.yaml）", c.baseline],
+          ["cmdFail", "掃描不完整就失敗（--fail-on-incomplete，CI 建議）", c.failIncomplete]
+        ];
+        h += '<div style="margin-top:.5rem">' + opts.map(function (o) {
+          return '<label class="check-row" for="' + o[0] + '"><input id="' + o[0] + '" type="checkbox" data-bind="' + o[0] + '"' +
+            (o[2] ? " checked" : "") + "><span>" + o[1] + "</span></label>";
+        }).join("") + "</div>";
+        h += '<div id="cmd-output">' + codeBlock(buildCommand(), "產生的指令") + "</div>";
+        if (c.llm) {
+          h += '<p class="dim" style="font-size:.875rem;margin:.5rem 0 0;line-height:1.6">提醒：LLM 模式會把被掃檔案內容送到你設定的 provider（第 6 課）。掃內部程式碼前先確認資料政策。</p>';
+        }
+        h += "</section>";
+        return h;
+      }
+      function computeRisk() {
+        var byRule = {};
+        state.findings.forEach(function (f) {
+          var key = f.rule.trim().toUpperCase() || "?";
+          if (!byRule[key]) byRule[key] = [];
+          byRule[key].push(f);
+        });
+        var contrib = {};
+        Object.keys(byRule).forEach(function (key) {
+          var sorted = byRule[key].slice().sort(function (a, b) { return BASE_POINTS[b.severity] - BASE_POINTS[a.severity]; });
+          sorted.forEach(function (f, i) {
+            var weight = [1, 0.5, 0.25][i] || 0;
+            contrib[f.uid] = BASE_POINTS[f.severity] * (f.confidence / 100) * weight * (f.executable ? 1.3 : 1);
+          });
+        });
+        var raw = Object.keys(contrib).reduce(function (s, k) { return s + contrib[k]; }, 0);
+        var score = Math.min(100, Math.floor(raw));
+        var hasCritical = state.findings.some(function (f) { return f.severity === "CRITICAL"; });
+        var band = score <= 20 ? "LOW" : score <= 50 ? "MEDIUM" : score <= 80 ? "HIGH" : "CRITICAL";
+        var recommendation = hasCritical || score > 50 ? "DO_NOT_INSTALL" : score > 20 ? "CAUTION" : "SAFE";
+        return { contrib: contrib, score: score, band: band, recommendation: recommendation, hasCritical: hasCritical };
+      }
+      function riskSummaryHtml(r) {
+        var recColor = r.recommendation === "SAFE" ? "var(--accent)" : r.recommendation === "CAUTION" ? "var(--amber)" : "var(--red)";
+        var h = '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;background:var(--surface2);border-radius:.75rem;padding:.75rem 1rem;margin-top:1rem">';
+        h += '<p class="mono" style="font-size:2.25rem;font-weight:700;margin:0">' + r.score + '<span class="dim" style="font-size:1rem">/100</span></p>';
+        h += "<div>" + sevBadge(r.band) + '<p class="mono" style="margin:.25rem 0 0;font-weight:700;color:' + recColor + '">' + r.recommendation + "</p></div>";
+        if (r.hasCritical && r.score <= 50) {
+          h += '<p class="dim" style="font-size:.875rem;margin:0">含 CRITICAL 發現，建議被覆寫為 DO_NOT_INSTALL。</p>';
+        }
+        h += "</div>";
+        h += '<div style="height:.5rem;overflow:hidden;border-radius:999px;background:var(--surface2);margin-top:.5rem" role="img" aria-label="模擬分數 ' +
+          r.score + ' 分"><div style="height:100%;border-radius:999px;width:' + r.score + "%;background:" + recColor + '"></div></div>';
+        return h;
+      }
+      function riskSimulator() {
+        var r = computeRisk();
+        var h = '<section aria-label="風險分數模擬器" class="card" style="margin-top:1.5rem;padding:1rem"><h2 style="font-size:1.125rem;margin:0">風險分數模擬器</h2>';
+        h += '<p class="dim" style="font-size:.875rem;margin:.25rem 0 0;line-height:1.65">依官方公式：基本點（CRITICAL 50 / HIGH 25 / MEDIUM 10 / LOW 5）× 信心度 × 同規則遞減（1 / 0.5 / 0.25，第四筆起 0）× 可執行檔 1.3，總分捨去小數、上限 100。任一 CRITICAL 直接 DO_NOT_INSTALL。預設載入第 4 課範例的 E1+E2。</p>';
+        h += '<div id="risk-summary">' + riskSummaryHtml(r) + "</div>";
+        h += '<ul style="margin:0;padding:0">' + state.findings.map(function (f) {
+          var s = '<li class="finding"><div class="row">';
+          s += '<label class="sr-only" for="rule-' + f.uid + '">規則 ID</label>' +
+            '<input id="rule-' + f.uid + '" class="mono" type="text" data-bind="rule" data-uid="' + f.uid + '" value="' + esc(f.rule) + '">';
+          s += '<label class="sr-only" for="sev-' + f.uid + '">嚴重程度</label>' +
+            '<select id="sev-' + f.uid + '" class="mono" data-bind="fsev" data-uid="' + f.uid + '">' +
+            Object.keys(BASE_POINTS).map(function (sev) {
+              return '<option value="' + sev + '"' + (f.severity === sev ? " selected" : "") + ">" + sev + "（" + BASE_POINTS[sev] + " 點）</option>";
+            }).join("") + "</select>";
+          s += '<span class="mono contrib" data-contrib="' + f.uid + '">+' + (r.contrib[f.uid] || 0).toFixed(1) + " 分</span>";
+          s += '<button type="button" class="remove-btn" data-action="remove-finding" data-uid="' + f.uid +
+            '" aria-label="移除發現 ' + esc(f.rule) + '">移除</button></div>';
+          s += '<div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;row-gap:.5rem;margin-top:.5rem">';
+          s += '<label for="conf-' + f.uid + '" style="display:flex;align-items:center;gap:.5rem;font-size:.875rem">信心度 ' +
+            '<span class="mono" style="font-weight:700" data-conf-label="' + f.uid + '">' + f.confidence + "%</span>" +
+            '<input id="conf-' + f.uid + '" type="range" min="0" max="100" value="' + f.confidence +
+            '" data-bind="conf" data-uid="' + f.uid + '" style="width:8rem;accent-color:var(--accent)"></label>';
+          s += '<label for="exec-' + f.uid + '" style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;cursor:pointer;padding:.375rem 0">' +
+            '<input id="exec-' + f.uid + '" type="checkbox" data-bind="fexec" data-uid="' + f.uid + '"' + (f.executable ? " checked" : "") +
+            ' style="width:1.25rem;height:1.25rem;accent-color:var(--accent)">位於可執行檔（×1.3）</label>';
+          s += "</div></li>";
+          return s;
+        }).join("") + "</ul>";
+        if (state.findings.length === 0) {
+          h += '<p class="dim" style="font-size:.875rem;margin:.75rem 0 0">沒有發現時分數為 0（SAFE）——前提是掃描完整。</p>';
+        }
+        h += '<button type="button" data-action="add-finding" class="dim" style="width:100%;margin-top:1rem;border:1px dashed var(--border);border-radius:.75rem;padding:.625rem 1rem;font-weight:600">＋ 新增一筆發現</button>';
+        h += '<p class="dim" style="font-size:.875rem;margin:.75rem 0 0;line-height:1.6">試試看：把同一規則 ID 加到四筆，觀察遞減；或加一筆低信心 CRITICAL，看建議如何被覆寫。</p>';
+        h += "</section>";
+        return h;
+      }
+      function refreshRisk() {
+        var r = computeRisk();
+        var sum = document.getElementById("risk-summary");
+        if (sum) sum.innerHTML = riskSummaryHtml(r);
+        document.querySelectorAll("[data-contrib]").forEach(function (el) {
+          var uid = el.getAttribute("data-contrib");
+          el.textContent = "+" + (r.contrib[uid] || 0).toFixed(1) + " 分";
+        });
+      }
+      function refreshCommand() {
+        var out = document.getElementById("cmd-output");
+        if (!out) return;
+        var cmd = buildCommand();
+        var pre = out.querySelector("pre");
+        if (pre) pre.textContent = cmd;
+        var btn = out.querySelector("[data-action='copy']");
+        if (btn) codeRegistry[Number(btn.getAttribute("data-idx"))] = cmd;
+      }
+
+      function labView() {
+        var all = [];
+        CHECKLIST.forEach(function (g) { g.items.forEach(function (i) { all.push(i); }); });
+        var done = all.filter(function (i) { return progGet("check:" + i.id) === "1"; }).length;
+        var h = '<div style="padding-top:1rem"><h1 style="font-size:1.5rem;margin:0">實作清單</h1>';
+        h += '<p class="dim" style="margin:.5rem 0 0;line-height:1.7">在你自己的機器上逐步完成。勾選只保留在這次開啟期間。目前完成 ' + done + "/" + all.length + "。</p>";
+        h += '<div class="bar" role="progressbar" aria-valuenow="' + Math.round((done / all.length) * 100) +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="實作完成百分比"><div style="width:' + (done / all.length) * 100 + '%"></div></div>';
+        CHECKLIST.forEach(function (g) {
+          h += '<section aria-label="' + esc(g.title) + '" style="margin-top:1.5rem"><h2 style="font-size:1.125rem;margin:0">' + esc(g.title) + "</h2><ul style=\"margin:0;padding:0\">";
+          g.items.forEach(function (item) {
+            var checked = progGet("check:" + item.id) === "1";
+            h += '<li class="lab-item"><label class="check-row" for="check-' + item.id + '" style="font-size:1rem">' +
+              '<input id="check-' + item.id + '" type="checkbox" data-bind="labcheck" data-id="' + item.id + '"' + (checked ? " checked" : "") + ">" +
+              '<span' + (checked ? ' class="struck"' : "") + ">" + esc(item.text) + "</span></label>";
+            if (item.code) h += codeBlock(item.code, "指令");
+            h += "</li>";
+          });
+          h += "</ul></section>";
+        });
+        if (done === all.length) {
+          h += '<p style="margin-top:1.5rem;background:var(--surface2);border-radius:1rem;padding:1rem;text-align:center;font-weight:700">實作全部完成。你已經具備把 SkillSpector 用在日常安裝決策的能力。</p>';
+        }
+        h += "</div>";
+        return h;
+      }
+
+      function copyText(text, btn) {
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "已複製 ✓";
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) { /* 複製失敗時維持原狀 */ }
+          ta.remove();
+          done();
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-action]");
+        if (!el) return;
+        var action = el.getAttribute("data-action");
+        if (action === "tab") {
+          state.tab = el.getAttribute("data-tab");
+          render(); goTop();
+        } else if (action === "open") {
+          state.openModule = el.getAttribute("data-id");
+          state.tab = "course";
+          render(); goTop();
+        } else if (action === "back") {
+          state.openModule = null;
+          render(); goTop();
+        } else if (action === "quiz") {
+          progSet("quiz:" + el.getAttribute("data-mid"), el.getAttribute("data-i"));
+          render();
+        } else if (action === "toggle-done") {
+          var id = el.getAttribute("data-id");
+          var done = progGet("lesson:" + id + ":done") === "1";
+          progSet("lesson:" + id + ":done", done ? null : "1");
+          render();
+        } else if (action === "reset-ask") {
+          state.confirmReset = true; render();
+        } else if (action === "reset-cancel") {
+          state.confirmReset = false; render();
+        } else if (action === "reset-confirm") {
+          state.prog = {}; state.confirmReset = false; render();
+        } else if (action === "layer") {
+          state.patternLayer = el.getAttribute("data-v"); render();
+        } else if (action === "sev") {
+          state.patternSev = el.getAttribute("data-v"); render();
+        } else if (action === "copy") {
+          copyText(codeRegistry[Number(el.getAttribute("data-idx"))] || "", el);
+        } else if (action === "add-finding") {
+          state.findings.push({ uid: state.nextUid, rule: "P1", severity: "HIGH", confidence: 80, executable: false });
+          state.nextUid += 1;
+          render();
+        } else if (action === "remove-finding") {
+          var uid = Number(el.getAttribute("data-uid"));
+          state.findings = state.findings.filter(function (f) { return f.uid !== uid; });
+          render();
+        }
+      });
+
+      function findFinding(uid) {
+        for (var i = 0; i < state.findings.length; i++) {
+          if (state.findings[i].uid === uid) return state.findings[i];
+        }
+        return null;
+      }
+      document.addEventListener("input", function (e) {
+        var el = e.target;
+        var bind = el.getAttribute && el.getAttribute("data-bind");
+        if (!bind) return;
+        if (bind === "patternQuery") {
+          state.patternQuery = el.value;
+          var box = document.getElementById("pattern-results");
+          if (box) box.innerHTML = patternResultsHtml();
+        } else if (bind === "cmdTarget") {
+          state.cmd.target = el.value; refreshCommand();
+        } else if (bind === "rule") {
+          var f = findFinding(Number(el.getAttribute("data-uid")));
+          if (f) { f.rule = el.value.toUpperCase().slice(0, 6); el.value = f.rule; refreshRisk(); }
+        } else if (bind === "conf") {
+          var f2 = findFinding(Number(el.getAttribute("data-uid")));
+          if (f2) {
+            f2.confidence = Number(el.value);
+            var lab = document.querySelector('[data-conf-label="' + f2.uid + '"]');
+            if (lab) lab.textContent = f2.confidence + "%";
+            refreshRisk();
+          }
+        }
+      });
+      document.addEventListener("change", function (e) {
+        var el = e.target;
+        var bind = el.getAttribute && el.getAttribute("data-bind");
+        if (!bind) return;
+        if (bind === "cmdKind") { state.cmd.kind = el.value; render(); }
+        else if (bind === "cmdFormat") { state.cmd.format = el.value; refreshCommand(); }
+        else if (bind === "cmdLlm") { state.cmd.llm = el.checked; render(); }
+        else if (bind === "cmdBaseline") { state.cmd.baseline = el.checked; refreshCommand(); }
+        else if (bind === "cmdFail") { state.cmd.failIncomplete = el.checked; refreshCommand(); }
+        else if (bind === "fsev") {
+          var f = findFinding(Number(el.getAttribute("data-uid")));
+          if (f) { f.severity = el.value; refreshRisk(); }
+        } else if (bind === "fexec") {
+          var f2 = findFinding(Number(el.getAttribute("data-uid")));
+          if (f2) { f2.executable = el.checked; refreshRisk(); }
+        } else if (bind === "labcheck") {
+          progSet("check:" + el.getAttribute("data-id"), el.checked ? "1" : null);
+          render();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

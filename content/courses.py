@@ -5,7 +5,8 @@ The public catalog is /courses/. Each course is a child page such as
 
 1. Append an entry here (slug, title, summary).
 2. Add its PAGES title and description in content/pages.py.
-3. Register a renderer in scripts/build.py.
+3. Register a renderer in scripts/build.py, or add a single-file export under
+   content/courses_raw/ for build.py to copy.
 4. Add a sitemap lastmod in content/lastmod.py.
 
 Slugs listed here are Chinese only. The index page is Chinese only too.

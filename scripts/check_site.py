@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check generated pages, crawlable links, bilingual metadata and public scope."""
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +19,11 @@ GUIDE_BY_SLUG_CHECK={g.slug for g in GUIDES}
 ZH_ONLY={guide.slug for guide in GUIDES}
 ZH_ONLY_COURSES=set(catalog_slugs())
 ZH_ONLY_ALL=ZH_ONLY|ZH_ONLY_COURSES
+# Muse single-file courses are copied at build time. They are not the site template.
+RAW_COURSES={'courses/skill-basics','courses/skillspector'}
+def raw_course(path):
+    rel=path.relative_to(ROOT).as_posix()
+    return page_slug(path) in RAW_COURSES and not rel.startswith('en/')
 # 13 bilingual slugs × 2 languages, plus Traditional Chinese-only guides and courses.
 EXPECTED=26+len(ZH_ONLY_ALL)
 SAME_AS=[
@@ -63,9 +69,16 @@ assert len(docs)==EXPECTED, len(docs)
 assert len({d.title for d in docs.values()})==EXPECTED
 assert len({d.description[0] for d in docs.values()})==EXPECTED
 for p,d in docs.items():
-    assert d.h1==1,(p,'h1',d.h1)
+    # Headings in the Muse exports are drawn by the page script, so the static
+    # file does not have the template's single h1. Other pages still require one.
+    if not raw_course(p):
+        assert d.h1==1,(p,'h1',d.h1)
     assert not d.duplicate_ids,(p,d.duplicate_ids)
-    assert len(d.canonical)==1 and len(d.description)==1,(p,'metadata')
+    # SkillSpector’s export already has a description meta. The site description is added in front of it.
+    if raw_course(p):
+        assert len(d.canonical)==1 and d.description,(p,'metadata')
+    else:
+        assert len(d.canonical)==1 and len(d.description)==1,(p,'metadata')
     zh_only=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY
     zh_course=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY_COURSES
     if zh_only or zh_course:
@@ -73,7 +86,7 @@ for p,d in docs.items():
         assert d.alternates['x-default']==d.canonical[0],p
         if zh_only:
             assert any(href.rstrip('/').endswith('en/guides') for href in d.links),(p,'language switcher')
-        else:
+        elif not raw_course(p):
             assert any(href.rstrip('/').endswith('/en') for href in d.links),(p,'course language switcher')
         assert not any('/en/'+page_slug(p) in href for href in d.links),p
     else:
@@ -84,7 +97,10 @@ for p,d in docs.items():
     for href in d.links:
         u=urlsplit(href)
         if u.scheme or u.netloc:continue
-        dest=(p.parent/unquote(u.path)).resolve() if u.path else p
+        if u.path.startswith('/'):
+            dest=(ROOT/unquote(u.path).lstrip('/')).resolve()
+        else:
+            dest=(p.parent/unquote(u.path)).resolve() if u.path else p
         if dest.is_dir():dest/= 'index.html'
         assert dest.exists(),(p,href,'missing target')
         if u.fragment and dest.suffix=='.html':
@@ -140,12 +156,15 @@ for html_path in ROOT.rglob('*.html'):
         assert BING_VERIFY in page, html_path
 for p,d in docs.items():
     text=p.read_text()
-    assert 'ZipTRu9fl09hABXefrHacn5wxzdZ1XQzbUtYnAI4e0Q' in text
+    # The Muse exports do not carry the site header, so they do not repeat the
+    # verification meta or the transformation link. The homepage still has both.
+    if not raw_course(p):
+        assert 'ZipTRu9fl09hABXefrHacn5wxzdZ1XQzbUtYnAI4e0Q' in text
+        assert '../transformation/' in text or 'href="transformation/' in text or 'href="./" aria-current="page">AI' in text
     person=next(n for n in d.ld[0]['@graph'] if n['@type']=='Person')
     assert person['sameAs']==SAME_AS,(p, person['sameAs'])
     assert '.v4' not in d.canonical[0] and '.v3' not in d.canonical[0]
     assert 'SEMICON Taiwan 2026' not in text
-    assert '../transformation/' in text or 'href="transformation/' in text or 'href="./" aria-current="page">AI' in text
     assert '百杉' not in text
 # GEO checks: AI-crawler rules, llms.txt, profile FAQ and structured data.
 base=json.loads((ROOT/'site.config.json').read_text())['site_url'].rstrip('/')+'/'
@@ -577,11 +596,13 @@ _course_main=_course.split('<main',1)[1].split('</main>',1)[0]
 _index_main=_course_index.split('<main',1)[1].split('</main>',1)[0]
 assert CATALOG_NOTE in _index_main and '這裡收錄魏得恩整理' not in _index_main
 assert '課程整理：' not in _index_main and '課程本體' not in _index_main
-assert COURSE_NOTE in _course_main and '內容改寫自 NVIDIA 官方開源專案' in _course_main
+# COURSE_NOTE names Muse. It stays on the catalog and in the llms files.
+# The exported course page does not carry that sentence.
+assert COURSE_NOTE not in _course and '內容改寫自 NVIDIA 官方開源專案' in _course_main
 assert '魏得恩整理' not in _course_main and '課程本體' not in _course_main
 assert '魏得恩' in _course and '元智大學資訊工程學系助理教授' in _course
 assert '魏得恩' in _course_index and '元智大學資訊工程學系助理教授' in _course_index
-assert 'muse.ai' not in _course_index.lower() and 'muse.ai' not in _course.lower()
+assert 'muse.ai' not in _course_index.lower() and 'muse' not in _course.lower()
 _llms=(ROOT/'llms.txt').read_text()
 _llms_full=(ROOT/'llms-full.txt').read_text()
 assert CATALOG_NOTE in _llms and COURSE_NOTE in _llms and '魏得恩整理' in _llms
@@ -591,23 +612,28 @@ assert 'muse.ai' not in _llms.lower() and 'muse.ai' not in _llms_full.lower()
 assert '魏得恩整理' not in (ROOT/'courses/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
 assert '魏得恩整理' not in (ROOT/'courses/skillspector/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
 _basics=(ROOT/'courses/skill-basics/index.html').read_text()
-_basics_main=_basics.split('<main',1)[1].split('</main>',1)[0]
-assert _basics_main.count('data-anatomy="')==6
-assert _basics_main.count('data-trigger')==4
-assert _basics_main.count('data-spotter')==4
-assert all(token in _basics_main for token in ('id="sb-name"','id="sb-description"','id="sb-steps"','id="sb-output"'))
-assert _basics_main.count('data-redflag ')==6
-assert _basics_main.count('data-quiz ')==18
-assert _basics_main.count('data-check type')==12 or _basics_main.count('data-check type="checkbox"')==12
-assert '重新整理後會回到最初的狀態' in _basics_main
-assert 'muse.ai' not in _basics.lower() and 'localStorage' not in _basics
-for _banned in ('—','–','－','―'):
-    assert _banned not in _basics_main
+# The export draws lessons, quizzes and the SKILL.md builder from script.
+# The old template markers (data-anatomy, sb-name, and the rewritten status sentence) are not in this file.
+assert 'id="app"' in _basics
+assert 'data-action="anatomy"' in _basics and 'data-action="quiz"' in _basics
+assert 'SKILL.md 產生器' in _basics and 'id="builder-name"' in _basics
+assert 'muse' not in _basics.lower() and 'localStorage' not in _basics
+assert 'href="/courses/"' in _basics and '← 線上課程' in _basics and 'wilburwei.com' in _basics
+assert 'href="/courses/"' in _course and '← 線上課程' in _course and 'wilburwei.com' in _course
+_raw_sha={
+    'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
+    'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
+}
+for _name,_expect in _raw_sha.items():
+    _got=hashlib.sha256((ROOT/'content'/'courses_raw'/_name).read_bytes()).hexdigest()
+    assert _got==_expect,(_name,'export bytes changed',_got)
 assert 'https://wilburwei.com/courses/skill-basics/' in (ROOT/'llms.txt').read_text()
+# The export's dash punctuation is inside the course script. The main slice the
+# checker reads has none, so these pages stay under the same dash check.
 for _banned in ('—','–','－','―'):
+    assert _banned not in _basics.split('<main',1)[1].split('</main>',1)[0],_banned
     assert _banned not in _course.split('<main',1)[1].split('</main>',1)[0],_banned
     assert _banned not in _course_index.split('<main',1)[1].split('</main>',1)[0],_banned
-assert 'href="../../en/"' in _course and 'View the English homepage' in _course
 assert '線上課程' in (ROOT/'index.html').read_text().split('<nav',1)[1].split('</nav>',1)[0]
 assert '線上課程' not in (ROOT/'en/index.html').read_text().split('<nav',1)[1].split('</nav>',1)[0]
 assert 'id="online-courses"' in (ROOT/'training/index.html').read_text()
@@ -624,6 +650,9 @@ for _p in _cf_pages:
     if _cf_token:
         if _p.name=='404.html' and _p.parent==ROOT:
             assert _n==0,(_p,'404 page carries no beacon')
+            continue
+        if raw_course(_p):
+            assert _n==0,(_p,'Muse export does not get the site beacon')
             continue
         assert _n==1,(_p,'expected exactly one Cloudflare beacon, found',_n)
         _tag=('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
