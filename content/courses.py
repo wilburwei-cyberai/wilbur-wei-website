@@ -11,10 +11,10 @@ The public catalog is /courses/. Each course is a child page such as
 Slugs listed here are Chinese only. The index page is Chinese only too.
 """
 
-# First person, on purpose: Wilbur explains how the courses were made.
-# Mention Muse by name. Never link to muse.ai.
-CATALOG_NOTE = '這些課程是我用 Muse 把好用的 GitHub 工具做成的線上課程，方便不熟 GitHub 的人也能上手使用。課程本體放在 wilburwei.com。'
-COURSE_NOTE = '這門課是我用 Muse 把 GitHub 上的 SkillSpector 做成線上課程，方便不熟 GitHub 的人也能上手使用。課程本體放在 wilburwei.com。'
+# First person. Mention Muse by name. Never link to muse.ai, and do not
+# say the course body lives on wilburwei.com.
+CATALOG_NOTE = 'GitHub 上有很多好用的資安工具，但不熟 GitHub 的人常常卡在第一步。所以我用 Muse 把這些工具整理成繁體中文線上課程，從安裝到實際操作一步一步帶，讓沒碰過 GitHub 的人也能上手。'
+COURSE_NOTE = '這門課是我用 Muse 把 GitHub 上的 SkillSpector 做成線上課程，方便不熟 GitHub 的人也能上手使用。'
 
 COURSES = [
     {

@@ -260,12 +260,12 @@ PAGES['guides/who-to-call'] = {
 PAGES['courses'] = {
     'label': {'zh': '線上課程'},
     'title': {'zh': '線上課程｜魏得恩 Wilbur Wei'},
-    'description': {'zh': '魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。'},
+    'description': {'zh': 'GitHub 上有很多好用的資安工具，但不熟 GitHub 的人常常卡在第一步。所以我用 Muse 把這些工具整理成繁體中文線上課程，從安裝到實際操作一步一步帶，讓沒碰過 GitHub 的人也能上手。'},
 }
 PAGES['courses/skillspector'] = {
     'label': {'zh': 'SkillSpector 線上課程'},
     'title': {'zh': 'SkillSpector 線上課程：安裝 AI Agent Skill 前的安全檢查｜魏得恩 Wilbur Wei'},
-    'description': {'zh': 'NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，改寫自官方 README。'},
+    'description': {'zh': 'NVIDIA 開源的 SkillSpector 怎麼用。繁體中文線上課程，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'},
 }
 
 # Traditional Chinese guides. English pages are intentionally not generated.

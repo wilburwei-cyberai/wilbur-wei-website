@@ -8,7 +8,6 @@ import json
 import math
 
 from courses import COURSE_NOTE
-from geo import TITLE
 
 e = html.escape
 REPO = 'https://github.com/NVIDIA/SkillSpector'
@@ -17,7 +16,7 @@ READ_ON = '2026-12-17'
 
 COURSE_FAQ = [
     ({'zh': 'SkillSpector 是誰開發的？'},
-     {'zh': 'SkillSpector 是 NVIDIA 的開源專案，以 Apache License 2.0 釋出，原始碼在 GitHub 的 NVIDIA/SkillSpector（https://github.com/NVIDIA/SkillSpector）。這門課的內容由魏得恩整理，改寫自該專案 2026-12-17 讀取的 README。'}),
+     {'zh': 'SkillSpector 是 NVIDIA 的開源專案，以 Apache License 2.0 釋出，原始碼在 GitHub 的 NVIDIA/SkillSpector（https://github.com/NVIDIA/SkillSpector）。這門課的內容是我改寫自該專案 2026-12-17 讀取的 README。'}),
     ({'zh': 'SkillSpector 掃描通過，就代表 skill 一定安全嗎？'},
      {'zh': '不代表。SkillSpector 是安裝前的檢驗，不是 sandbox，也不會在安裝後隔離 skill。掃描通過代表沒有發現已知模式的風險，不等於保證安全。非英文內容、圖片中的文字、加密或編譯過的內容，以及執行時的行為，都是它看不到的地方。'}),
     ({'zh': '需要會寫程式才能上課嗎？'},
@@ -50,7 +49,7 @@ def _link(url, label):
 
 def _attribution():
     return (
-        '<p class="course-note">課程內容由魏得恩整理，改寫自 NVIDIA 官方開源專案 '
+        '<p class="course-note">內容改寫自 NVIDIA 官方開源專案 '
         f'{_link(REPO, "NVIDIA/SkillSpector")} 的 README'
         f'（{READ_ON} 讀取，{_link(LICENSE, "Apache License 2.0")}）。'
         '指令與數字以官方文件最新版為準。</p>'
@@ -783,12 +782,10 @@ def render_skillspector(c):
         ('tools', '工具'), ('practice', '實作清單'), ('sources', '來源與說明'), ('faq', '常見問題'),
     ]
     nav = '<div class="anchor-nav">' + ''.join(f'<a href="#{key}">{e(label)}</a>' for key, label in anchors) + '</div>'
-    who = f'<a href="{c.href("about")}">魏得恩（Wilbur Wei）</a>'
-    byline = f'<p class="identity byline">課程整理：{who}｜{e(TITLE["zh"])}、M1RAGE Lab 主持人</p>'
     callout = (
         '<div class="course-callout"><p><strong>先看這頁</strong></p><ul>'
         '<li>SkillSpector 是 NVIDIA 開源的 AI agent skill 安全掃描器，用在安裝前檢查 skill。</li>'
-        '<li>這門繁體中文線上課程由魏得恩整理，改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取）。</li>'
+        '<li>內容改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取）。</li>'
         '<li>學完可以自己安裝、掃描、看懂 0 到 100 的風險分數，並做成安裝決定。</li>'
         '</ul></div>'
     )
@@ -801,7 +798,6 @@ def render_skillspector(c):
         f'<div class="breadcrumbs">{crumbs}</div>'
         '<span class="eyebrow">WILBUR WEI / ONLINE COURSE</span>'
         '<h1>SkillSpector 線上課程</h1>'
-        f'{byline}'
         + _p('AI agent skill 是給 Claude Code、Codex CLI、Gemini CLI 這類 AI 代理工具用的擴充包。裝上之後，代理會照 skill 的說明去讀檔案、執行指令或連線，所以安裝前先檢查內容，是一個值得養成的習慣。這門課帶你用 NVIDIA 開源的 SkillSpector，在安裝 skill 之前做安全檢查，並學會看懂掃描報告、做出安裝決定。')
         + _p(COURSE_NOTE)
         + callout + _attribution() + nav
@@ -857,8 +853,8 @@ def render_skillspector(c):
     sources = c.section(
         c.heading('SOURCES', '來源與說明')
         + _ul([
-            '課程內容由魏得恩（Wilbur Wei）整理。',
-            '課程內容改寫自 NVIDIA 官方開源專案 NVIDIA/SkillSpector 的 README。SkillSpector 由 NVIDIA 開發，以 Apache License 2.0 開源。',
+            '內容是我改寫自 NVIDIA 官方開源專案 NVIDIA/SkillSpector 的 README。',
+            'SkillSpector 由 NVIDIA 開發，以 Apache License 2.0 開源。',
             '指令與數字以 NVIDIA 官方文件最新版為準。這一頁對照的是 2026-12-17 讀取的 README。',
         ])
         + _attribution()

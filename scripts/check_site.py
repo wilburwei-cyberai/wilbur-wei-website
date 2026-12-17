@@ -568,17 +568,26 @@ assert 'CollectionPage' in _course_index and '#course-list' in _course_index
 assert '"@type": "Course"' in _course or '"@type":"Course"' in _course
 assert 'https://github.com/NVIDIA/SkillSpector' in _course
 assert 'https://www.apache.org/licenses/LICENSE-2.0' in _course
-assert '課程內容由魏得恩整理，改寫自 NVIDIA 官方開源專案' in _course
 assert '2026-12-17 讀取' in _course
 assert '指令與數字以官方文件最新版為準' in _course
 from courses import CATALOG_NOTE, COURSE_NOTE
-assert CATALOG_NOTE in _course_index and COURSE_NOTE in _course
+_course_main=_course.split('<main',1)[1].split('</main>',1)[0]
+_index_main=_course_index.split('<main',1)[1].split('</main>',1)[0]
+assert CATALOG_NOTE in _index_main and '這裡收錄魏得恩整理' not in _index_main
+assert '課程整理：' not in _index_main and '課程本體' not in _index_main
+assert COURSE_NOTE in _course_main and '內容改寫自 NVIDIA 官方開源專案' in _course_main
+assert '魏得恩整理' not in _course_main and '課程本體' not in _course_main
+assert '魏得恩' in _course and '元智大學資訊工程學系助理教授' in _course
+assert '魏得恩' in _course_index and '元智大學資訊工程學系助理教授' in _course_index
 assert 'muse.ai' not in _course_index.lower() and 'muse.ai' not in _course.lower()
 _llms=(ROOT/'llms.txt').read_text()
 _llms_full=(ROOT/'llms-full.txt').read_text()
-assert CATALOG_NOTE in _llms and COURSE_NOTE in _llms
-assert CATALOG_NOTE in _llms_full and COURSE_NOTE in _llms_full
+assert CATALOG_NOTE in _llms and COURSE_NOTE in _llms and '魏得恩整理' in _llms
+assert CATALOG_NOTE in _llms_full and COURSE_NOTE in _llms_full and '魏得恩整理' in _llms_full
+assert '課程本體' not in _llms and '課程本體' not in _llms_full
 assert 'muse.ai' not in _llms.lower() and 'muse.ai' not in _llms_full.lower()
+assert '魏得恩整理' not in (ROOT/'courses/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
+assert '魏得恩整理' not in (ROOT/'courses/skillspector/index.html').read_text().split('<meta name="description"',1)[1].split('>',1)[0]
 for _banned in ('—','–','－','―'):
     assert _banned not in _course.split('<main',1)[1].split('</main>',1)[0],_banned
     assert _banned not in _course_index.split('<main',1)[1].split('</main>',1)[0],_banned

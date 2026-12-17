@@ -594,7 +594,7 @@ def courses_index(c):
     cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
     body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
-    return page_hero(c,'線上課程','這裡收錄魏得恩整理的繁體中文線上課程。',[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES',after_title=byline(c,label='整理：'),byline_html=paragraph(CATALOG_NOTE))+body
+    return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
 RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index,'courses/skillspector':render_skillspector}
 for _guide in GUIDES:
@@ -891,9 +891,9 @@ def llms_txt(base):
         if s=='lab':
             desc=desc+' '+community_llms_suffix(c.lang)
         if s=='courses':
-            desc=desc+CATALOG_NOTE
+            desc='魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
         elif s=='courses/skillspector':
-            desc=desc+COURSE_NOTE
+            desc='NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'+COURSE_NOTE
         return f"- [{c.t(PAGES[s]['label'])}]({c.url(s)}): {desc}"
     out+=[llms_line(zh,s) for s in llms_slugs('zh')]
     out+=['','## English pages','']
