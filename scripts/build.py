@@ -216,14 +216,59 @@ def byline(c, positioning=False, label=None):
     lead=label if label is not None else c.l('作者：','By ')
     return f'<p class="identity byline">{e(lead)}{who}'+''.join(f'{c.l("｜"," · ")}{e(x)}' for x in parts)+'</p>'
 
-def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline_html='', after_title=''):
+def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline_html='', after_title='', side=''):
     links = '<div class="anchor-nav">'+''.join(f'<a href="#{key}">{e(text)}</a>' for key,text in anchors or [])+'</div>'
     if crumbs is None:
         trail = f'<a href="{c.href()}">{c.l("首頁","Home")}</a> / {e(c.t(PAGES[c.slug]["label"]))}'
     else:
         trail = crumbs
     eye = eyebrow or f'WILBUR WEI / {c.slug.upper()}'
+    if side:
+        return '<section class="page-hero page-hero-portrait"><div class="wrap"><div class="page-hero-copy">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+after_title+paragraph(lead,'lead')+byline_html+links+'</div>'+side+'</div></section>'
     return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+after_title+paragraph(lead,'lead')+byline_html+links+'</div></section>'
+
+PORTRAIT_FILE='wilbur-wei-portrait.webp'
+PORTRAIT_ALT=bi('魏得恩，元智大學資訊工程學系助理教授、M1RAGE Lab 主持人',
+               'Wilbur Wei, Assistant Professor, Yuan Ze University; Director, M1RAGE Lab')
+
+def portrait(c, cls, eager=True):
+    load='fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<figure class="portrait {cls}"><img src="{c.asset(PORTRAIT_FILE)}" width="800" height="800" {load} decoding="async" '
+            f'alt="{e(c.t(PORTRAIT_ALT),quote=True)}"></figure>')
+
+# APO-35 award photos.
+# R&D 100: photo supplied by Wilbur, identical to the one published by the MOEA Department of Industrial Technology (DOIT) case page; the DOIT file is slightly sharper, so it is used.
+# Golden Shield: photo supplied by Wilbur of the third-place team only. Public articles show the same scene from a different frame, so the credit is Wilbur.
+AWARD_PHOTOS=[
+    dict(file='rd100-2022-team-wilbur.webp', width=2000, height=1472,
+         alt=bi('2022 R&D 100 Awards 獲獎記者會，資策會團隊五人戴口罩合影，手持「2022 R&D 100 WINNER」牌，桌前長牌寫著「勒索軟體智能獵捕平台」，右二為光頭、戴眼鏡的魏得恩',
+                'Five masked members of the III team at the 2022 R&D 100 Awards press conference, holding “2022 R&D 100 WINNER” signs in front of a banner reading 「勒索軟體智能獵捕平台」; Wilbur Wei, bald and wearing glasses, is second from the right'),
+         caption=bi('2022 年我在資策會資安所擔任中心主任，團隊的勒索軟體智能獵捕平台獲得 R&D 100 Awards，右二是我。',
+                    'In 2022, while I was a center director at the Cybersecurity Technology Institute (CSTI) of the Institute for Information Industry, our team’s ransomware intelligent hunting platform (勒索軟體智能獵捕平台) won a 2022 R&D 100 Award. I am second from the right.'),
+         credit=bi('照片來源：經濟部產業技術司','Photo source: Department of Industrial Technology, Ministry of Economic Affairs'),
+         credit_url='https://www.moea.gov.tw/MNS/doit/achievement/AchieveCase.aspx?menu_id=5391&ac_id=1733'),
+    dict(file='goldenshield-2026-third-nullptrtracefishdeleted.webp', width=1024, height=682,
+         alt=bi('2026 資安技能金盾獎頒獎台上，三位學生與頒獎人合影，手持「大專校院組 第三名」與寫有「元智大學 Nullptrtracefishdeleted」的牌子',
+                'Award presentation at the 2026 Cybersecurity Skills Golden Shield Award: three students with the presenter, holding signs reading 「大專校院組 第三名」 (third place, university and college division) and 「元智大學 Nullptrtracefishdeleted」'),
+         caption=bi('2026 年第 21 屆資安技能金盾獎，我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名。',
+                    'At the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026, Nullptrtracefishdeleted, the M1RAGE Lab student team I advised, won third place in the university and college division.'),
+         credit=bi('照片提供：魏得恩','Photo: courtesy of Wilbur Wei'),
+         credit_url=None),
+]
+
+def award_photos_section(c):
+    figs=''
+    for ph in AWARD_PHOTOS:
+        if ph['credit_url']:
+            credit=f'<a class="award-photo-credit" href="{e(ph["credit_url"],quote=True)}" target="_blank" rel="noopener">{e(c.t(ph["credit"]))} ↗</a>'
+        else:
+            credit=f'<span class="award-photo-credit">{e(c.t(ph["credit"]))}</span>'
+        figs+=(f'<figure class="award-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
+               f'<figcaption><span class="award-photo-caption">{e(c.t(ph["caption"]))}</span> '
+               f'{credit}</figcaption></figure>')
+    head=c.heading(c.l('獲獎照片 / AWARD PHOTOS','AWARD PHOTOS'),c.l('兩張獲獎照片','Two award photos'))
+    # APO-35: speaking photos will be added here once Wilbur provides them. No placeholder image is shown.
+    return c.section(head+'<div class="award-photos">'+figs+'</div>',id='award-photos',tinted=True)
 
 def profile_section(c, id='about'):
     role_cards=[]
@@ -259,7 +304,7 @@ def home(c):
     actions=c.button(c.l('邀請演講／顧問洽詢','Speaking / consulting inquiry'),'#contact')+c.button(c.l('了解服務項目','Explore services'),'#services',True)
     trust=[('10+',c.l('年產官學研資歷','years across industry, government and academia'),c.href('about')),('10+',c.l('政府與企業 AI 專案','government and enterprise AI projects'),c.href('consulting')),('7',c.l('筆論文發表紀錄｜2025–2026','publication records · 2025–2026'),c.href('research')),('R&D 100',c.l('2022 R&D 100 Awards','2022 R&D 100 Awards'),'#achievements')]
     proof='<div class="hero-trust">'+''.join(f'<a href="{href}" class="trust-item"><strong class="trust-value{ " trust-award" if value=="R&D 100" else ""}">{e(value)}</strong><span>{e(label)}</span></a>' for value,label,href in trust)+'</div>'
-    result=f'<section class="hero hero-profile" id="hero"><div class="wrap"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜'+TITLE['zh']+'・M1RAGE Lab 主持人','Wilbur Wei (魏得恩) / Te-En Wei · '+TITLE['en']+' · Director, M1RAGE Lab'),'identity')+'<p class="lead">'+e(c.l(POSITIONING_ZH,POSITIONING_EN))+'<br>'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>{proof}</div></section>'
+    result=f'<section class="hero hero-profile" id="hero"><div class="wrap hero-with-portrait"><div class="hero-copy"><span class="eyebrow">{c.l("AI 資安講師 × AI 資安顧問・產官學研三棲專家","AI SECURITY SPEAKER × CONSULTANT · INDUSTRY / GOVERNMENT / ACADEMIA")}</span><h1>{hero_title}</h1>'+paragraph(c.l('魏得恩 Wilbur Wei｜'+TITLE['zh']+'・M1RAGE Lab 主持人','Wilbur Wei (魏得恩) / Te-En Wei · '+TITLE['en']+' · Director, M1RAGE Lab'),'identity')+'<p class="lead">'+e(c.l(POSITIONING_ZH,POSITIONING_EN))+'<br>'+c.l('從課堂到董事會，我幫組織把防禦落地。<br>專精 AI Agent 資安風險、生成式 AI 防護策略、零信任架構導入<br class="desktop-break">與 Active Directory 勒索軟體防禦。','From the classroom to the boardroom, I help organisations put defence into practice.<br>My work covers AI agent risks, generative AI security, zero trust architecture and Active Directory ransomware defence.')+'</p>'+chips+f'<div class="actions">{actions}</div></div>'+portrait(c,'portrait-hero')+f'{proof}</div></section>'
     result+=profile_section(c)
     owner_callout='<div class="callout"><h3>'+e(c.l('給還不熟悉資安的企業主','For business owners'))+'</h3>'+paragraph(c.l('公司如果沒有資安主管，或報告看不懂，可以先看這兩個說明。','If there is no security lead in-house, or the reports are hard to follow, start with these two pages.'))+'<div class="actions">'+c.button(c.l('企業主資安幕僚','Advisor beside the owner'),c.href('advisor'))+c.button(c.l('老闆不懂資安，該找誰？','Who to call'),c.href('guides/who-to-call'),True)+'</div></div>'
     result+=c.section(c.heading('WAYS TO WORK TOGETHER',c.l('從你的需求，開始合作。','Start with what your organisation needs.'))+service_cards(c)+owner_callout,id='services',tinted=True)
@@ -394,6 +439,7 @@ def experience(c):
     kinds=[('',bi('全部類型','All types')),('talk',bi('演講','Talks')),('course',bi('課程','Courses')),('series',bi('系列課程','Course series')),('workshop',bi('工作坊設計','Workshop design')),('teaching',bi('教材','Courseware')),('collaboration',bi('授課合作','Teaching collaboration'))]
     filters=f'<div class="filter-bar" id="record-filters" hidden><label for="record-search">{c.l("搜尋主題或單位","Search topics or organisations")}<input type="search" id="record-search" placeholder="{c.l("例如：零信任、自強基金會","e.g. zero trust, TCFST")}"></label><label for="record-kind">{c.l("類型","Type")}<select id="record-kind">'+''.join(f'<option value="{key}">{e(c.t(label))}</option>' for key,label in kinds)+f'</select></label><div id="record-count" class="filter-count" aria-live="polite"></div></div>'
     records=sorted(RECORDS,key=lambda r:-(r['year'] or 0))
+    # APO-35: speaking photos are reserved for later, once Wilbur provides them. Nothing is rendered here.
     result+=c.section(filters+''.join(record_card(c,r) for r in records)+f'<p id="record-empty" class="empty-state" hidden>{c.l("沒有符合的紀錄，請更換關鍵字或類型。","No matching records. Try a different term or category.")}</p>'+paragraph(c.l('紀錄更新：2026 年 11 月 1 日。課程設計與籌備項目依狀態標示。','Records updated 1 November 2026. Curriculum design and planned courses are labelled accordingly.'),'status-note'))
     return result
 
@@ -461,9 +507,10 @@ def third_party_html(c):
     return f'<h3 id="third-party">{e(head)}</h3><ul class="source-list">{items}</ul>'
 
 def about(c):
-    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'))
+    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'),side=portrait(c,'portrait-about'))
     result+=profile_section(c,id='perspective')
     result+=achievements_section(c)
+    result+=award_photos_section(c)
     result+=c.section(c.heading('ADVISORY BACKGROUND',c.l('顧問與合作經歷','Advisory and collaboration background'))+paragraph(c.l('顧問與合作經歷包含長茂科技（EverMore Tech.）、中華資安國際（CHT Security）及亞洲開發銀行（Asian Development Bank, ADB）。各項合作的範圍與角色依個別經歷而定；研究合作與演講紀錄另列於相關頁面。','Advisory and collaboration experience includes EverMore Tech., CHT Security and the Asian Development Bank (ADB). Roles and scope vary by engagement; research collaborations and speaking records are listed separately.'))+'<div class="actions">'+c.button(c.l('查看演講與授課','Speaking & teaching records'),c.href('experience'))+c.button(c.l('閱讀研究成果','Research publications'),c.href('research'),True)+'</div>')
     result+=c.section(c.heading('BACKGROUND & SOURCES',c.l('進一步認識我的工作','Further reading'))+'<ul class="source-list">'+f'<li><a href="{CV}" rel="noopener" target="_blank">{c.l("演講與專業簡歷（Google Drive PDF）","Speaker and professional CV (Google Drive PDF)")}</a></li><li><a href="{NEWS}">{c.l("元智大學：與竣盟科技推動欺敵誘捕產學合作","Yuan Ze University: deception research collaboration with Billows Tech.")}</a></li><li><a href="{FACULTY_URL}">{c.l("元智大學資工系：魏得恩教師介紹","Yuan Ze University: Wilbur Wei faculty profile")}</a></li></ul>'+third_party_html(c)+paragraph(c.l('歷年研發成果另包含 2022 R&D 100 Awards 獲獎經歷；近期共同研究論文獎詳見研究頁。','Earlier R&D experience includes a 2022 R&D 100 Awards recognition. Recent co-authored paper awards are listed on the research page.'),'notice'),tinted=True)
     result+=faq(c,'about')
@@ -636,7 +683,8 @@ def schema(c):
                            {'@type':'OrganizationRole','roleName':c.t(ASSOCIATION['role']),'affiliation':association}],
             'memberOf':[{'@type':'OrganizationRole','roleName':c.t(ASSOCIATION['role']),'memberOf':association},
                         {'@type':'OrganizationRole','roleName':c.t(MOHW['role']),'memberOf':mohw}],
-            'knowsAbout':c.t(KNOWS_ABOUT),'award':c.t(AWARDS),'email':EMAIL,'sameAs':SAME_AS}
+            'knowsAbout':c.t(KNOWS_ABOUT),'award':c.t(AWARDS),'email':EMAIL,'sameAs':SAME_AS,
+            **({} if c.slug in RAW_COURSE_FILES else {'image':c.base+'assets/'+PORTRAIT_FILE})}
     if c.slug=='about':
         person['subjectOf']=[{'@type':'WebPage','url':url,'name':c.t(name),'description':c.t(says)} for url,name,says in THIRD_PARTY]
     graph=[person,
