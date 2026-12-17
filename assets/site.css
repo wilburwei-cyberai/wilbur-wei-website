@@ -126,3 +126,9 @@ html.inquiry-open{overflow:hidden}
 .award-photo figcaption{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px}
 .award-photo figcaption{overflow-wrap:anywhere}
 @media(max-width:860px){.award-photos{grid-template-columns:1fr;gap:28px}}
+.training-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:28px}
+.training-photo{margin:0;display:flex;flex-direction:column}
+.training-photo img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.training-photo figcaption{font-size:14px;line-height:1.8;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+.training-photo-credit{white-space:nowrap}
+@media(max-width:860px){.training-photos{grid-template-columns:1fr;gap:28px}}
