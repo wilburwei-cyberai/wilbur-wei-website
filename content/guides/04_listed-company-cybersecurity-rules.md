@@ -2,6 +2,7 @@
 
 - slug：`/guides/listed-company-cybersecurity-rules/`
 - title：上市櫃公司的資安規定｜魏得恩 Wilbur Wei
+- modified：2026-12-17
 - meta description（63 字，≤160）：上市櫃資安規定不是只有「要不要設資訊安全長」。人力配置看金管會令的分款條件；重大訊息與年報另有證交所、櫃買中心與金管會的規定。
 - 狀態：中文定稿，2026-11-16（Asia/Taipei）。供後續程式代理人寫入網站並開 PR。頁面正文與來源表已去掉未核實陳述，不再保留待補項目。英文版建議在中文上線後另做 `/en/guides/listed-company-cybersecurity-rules/`。
 
@@ -100,11 +101,11 @@
 
 當老闆需要有人把「我們落在哪一款」「哪些是義務、哪些是指引」「董事會和年報接下來要準備什麼」講成營運語言，而不是再收一份只有條號的簡報。外面的人不能代替資訊安全長或專責人員。見[企業主資安幕僚](/advisor/)。
 
-## 魏得恩的相關經歷
+## 我的相關經歷
 
 魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。本頁不列出任何受稽核單位。
 
-延伸閱讀：[關於魏得恩](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
+延伸閱讀：[關於我](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
 
 ## 常見問題
 

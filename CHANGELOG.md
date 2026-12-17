@@ -1,6 +1,12 @@
 # 2026-12-17（線上課程專區）
 
-新增繁體中文「線上課程」專區 /courses/，以及 SkillSpector 線上課程 /courses/skillspector/。課程說明 NVIDIA 開源的 AI agent skill 安全掃描器 SkillSpector。內容由魏得恩整理，改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取，Apache License 2.0），並附 GitHub 與授權連結。專區首頁與課程頁用第一人稱說明這些課是用 Muse 把 GitHub 工具做成的，沒有連到 Muse。可見文字不寫「魏得恩整理」。中文導覽加入「線上課程」。英文站沒有對應頁，這些頁的語言切換連到英文首頁，hreflang 只列 zh-Hant 與 x-default。企業內訓頁與兩篇 AI Agent 指南加入內連。sitemap、llms.txt、llms-full.txt 由建置帶入。Person、sameAs 不變。
+新增繁體中文「線上課程」專區 /courses/，以及 SkillSpector 線上課程 /courses/skillspector/。課程說明 NVIDIA 開源的 AI agent skill 安全掃描器 SkillSpector。內容改寫自 NVIDIA/SkillSpector 的 README（2026-12-17 讀取，Apache License 2.0），並附 GitHub 與授權連結。專區首頁與課程頁用第一人稱說明這些課是用 Muse 把 GitHub 工具做成的，沒有連到 Muse。可見文字不寫「魏得恩整理」。中文導覽加入「線上課程」。英文站沒有對應頁，這些頁的語言切換連到英文首頁，hreflang 只列 zh-Hant 與 x-default。企業內訓頁與兩篇 AI Agent 指南加入內連。sitemap、llms.txt、llms-full.txt 由建置帶入。Person、sameAs 不變。
+
+---
+
+# 2026-12-17（可見文字改為第一人稱）
+
+指南作者列拿掉「作者：」和英文 By。常見問題與指南導言裡用全名推薦自己的句子改成第一人稱，括號職稱拿掉。演講頁與內訓頁拿掉「講者：」「講師：」及英文 Speaker、Instructor 標籤。區塊標題改為「我的相關經歷」，連到關於頁的連結改為「關於我」，英文都改為 About me。研究頁導言改為「我的研究計畫與共同研究成果。」常見問題裡邀約、聯絡、講題與顧問流程的問句，改成訪客對本人的說法。頁面 title、meta、og、Person 姓名職稱、關於頁簡介、指南 BACKGROUND 簡介、實驗室介紹、論文署名與頁首頁尾姓名維持不變。有改到可見文字的頁面，sitemap lastmod 與指南 modified 改為 2026-12-17。
 
 ---
 

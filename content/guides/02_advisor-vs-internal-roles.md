@@ -2,6 +2,7 @@
 
 - slug：`/guides/advisor-vs-internal-roles/`
 - title：企業主資安幕僚和內部職務差在哪｜魏得恩 Wilbur Wei
+- modified：2026-12-17
 - meta description（62 字，≤160）：資訊安全長和資安專責人員是公司內部的正式職務；企業主資安幕僚站在老闆身邊幫忙看懂與排先後，不能代替法規要求公司自己設置的人。
 - 狀態：中文定稿，2026-11-16（Asia/Taipei）。供後續程式代理人寫入網站並開 PR。頁面正文與來源表已去掉未核實陳述，不再保留待補項目。英文版建議在中文上線後另做 `/en/guides/advisor-vs-internal-roles/`。
 
@@ -56,11 +57,11 @@
 
 當老闆需要有人把「內部該設的職務」和「外面能協助的事」分開講清楚，或公司還沒有專責人員、又已經碰到問卷、董事會詢問或事件。外面的幕僚不取代法規要求公司自己設置的人。開始的方式見[企業主資安幕僚](/advisor/)。
 
-## 魏得恩的相關經歷
+## 我的相關經歷
 
 魏得恩（Wilbur Wei，學術署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab。他受衛生福利部聘任為資安稽核委員，並擔任台灣中小企業資訊安全協會名譽理事長。歷年研發成果包含 2022 R&D 100 Awards 獲獎經歷。稽核工作是衛生福利部的聘任。這裡只寫聘任本身，用來說明他為什麼聽得懂管理責任，不是一份客戶名單。
 
-延伸閱讀：[關於魏得恩](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
+延伸閱讀：[關於我](/about/)、[M1RAGE Lab](/lab/)、[元智資工教師介紹](https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei)。
 
 ## 常見問題
 
