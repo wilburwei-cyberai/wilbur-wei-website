@@ -26,7 +26,7 @@ from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS,
 from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
 from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
-from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, catalog_slugs
+from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, RAW_COURSE_DETAILS, catalog_slugs, raw_course_nodes
 from skillspector_course import COURSE_FAQ, course_nodes
 from skill_basics_course import FAQ as SKILL_BASICS_FAQ, skill_basics_nodes
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
@@ -704,7 +704,7 @@ def guide_article(c):
 
 def courses_index(c):
     cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
-    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
+    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+paragraph('另外我也做了 Casbin Editor 與 OpenRefine 兩門課，分別帶你寫授權規則，以及清理髒資料。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
     return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
@@ -876,6 +876,9 @@ def schema(c):
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
     if c.slug=='courses/skill-basics':
         graph.extend(skill_basics_nodes(c, pid))
+        next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
+    if c.slug in RAW_COURSE_DETAILS:
+        graph.extend(raw_course_nodes(c, pid))
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#course'}
     if c.slug.startswith('guides/'):
         graph.append({'@type':'BreadcrumbList','itemListElement':[
@@ -1145,7 +1148,7 @@ def llms_txt(base):
         if s=='lab':
             desc=desc+' '+community_llms_suffix(c.lang)
         if s=='courses':
-            desc='魏得恩整理的繁體中文線上課程。目前開設 SkillSpector，教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
+            desc='我整理的繁體中文線上課程。目前開設 Skill 入門、SkillSpector、Casbin Editor 與 OpenRefine。SkillSpector 教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
         elif s=='courses/skillspector':
             desc='NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'+COURSE_NOTE
         return f"- [{c.t(PAGES[s]['label'])}]({c.url(s)}): {desc}"
@@ -1193,9 +1196,13 @@ def llms_full_txt(base):
                   'SkillSpector 是 NVIDIA 開源的 AI agent skill 安全掃描器，以 Apache License 2.0 授權：https://github.com/NVIDIA/SkillSpector',
                   'SkillSpector 線上課程由魏得恩整理，改寫自該專案 README（2026-12-17 讀取）。指令與數字以官方文件最新版為準。',
                   'Skill 入門線上課程由魏得恩製作，從 skill 是什麼講到怎麼使用、怎麼挑、自己做第一個，以及為什麼安裝前要安檢。路徑與指令查證於 2026-12-17。',
+                  'Casbin Editor 線上課程由魏得恩製作，從授權概念、PERM 模型、policy 寫法，到 ACL、RBAC、ABAC、matcher 函數與整合上線。內容查證於 2026-12-18。',
+                  'OpenRefine 線上課程由魏得恩製作，從安裝、匯入、Facet、Cluster、GREL，到 Reconciliation、匯出與操作歷史重用。內容查證於 2026-12-18。',
                   f'專區：{base}courses/',
                   f'入門課：{base}courses/skill-basics/',
-                  f'課程：{base}courses/skillspector/','']
+                  f'課程：{base}courses/skillspector/',
+                  f'Casbin Editor：{base}courses/casbin-editor/',
+                  f'OpenRefine：{base}courses/openrefine/','']
         out+=['','### '+c.l('照片','Photos'),'']+photo_llms_lang(c, base)
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']
@@ -1213,11 +1220,15 @@ def llms_full_txt(base):
 RAW_COURSE_FILES={
     'courses/skill-basics':'skill-basics.html',
     'courses/skillspector':'skillspector.html',
+    'courses/casbin-editor':'casbin-editor.html',
+    'courses/openrefine':'openrefine.html',
 }
 MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
 RAW_COURSE_SHA256={
     'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
     'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
+    'casbin-editor.html':'0e8f7ad01e537a0ecefbdbc483b9f4b59ca64cf3973fe4ef9d4a66aa394788a4',
+    'openrefine.html':'25e0fce375b52f396829084d72f9bda9115d572f857993fc61778fc549a4e532',
 }
 
 def publish_raw_course(c):
