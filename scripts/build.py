@@ -268,16 +268,21 @@ AWARD_PHOTOS=[
          about_id=GOLDEN_SHIELD_TEAM_ID),
 ]
 
+def award_photo_figure(c, ph):
+    """Same figure markup as the About page award photos."""
+    if ph['credit_url']:
+        credit=f'<a class="award-photo-credit" href="{e(ph["credit_url"],quote=True)}" target="_blank" rel="noopener">{e(c.t(ph["credit"]))} ↗</a>'
+    else:
+        credit=f'<span class="award-photo-credit">{e(c.t(ph["credit"]))}</span>'
+    return (f'<figure class="award-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
+            f'<figcaption><span class="award-photo-caption">{e(c.t(ph["caption"]))}</span> '
+            f'{credit}</figcaption></figure>')
+
+def golden_shield_photo():
+    return next(ph for ph in AWARD_PHOTOS if ph['id']=='photo-golden-shield-2026')
+
 def award_photos_section(c):
-    figs=''
-    for ph in AWARD_PHOTOS:
-        if ph['credit_url']:
-            credit=f'<a class="award-photo-credit" href="{e(ph["credit_url"],quote=True)}" target="_blank" rel="noopener">{e(c.t(ph["credit"]))} ↗</a>'
-        else:
-            credit=f'<span class="award-photo-credit">{e(c.t(ph["credit"]))}</span>'
-        figs+=(f'<figure class="award-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
-               f'<figcaption><span class="award-photo-caption">{e(c.t(ph["caption"]))}</span> '
-               f'{credit}</figcaption></figure>')
+    figs=''.join(award_photo_figure(c, ph) for ph in AWARD_PHOTOS)
     head=c.heading(c.l('獲獎照片 / AWARD PHOTOS','AWARD PHOTOS'),c.l('兩張獲獎照片','Two award photos'))
     # APO-35: speaking photos will be added here once Wilbur provides them. No placeholder image is shown.
     return c.section(head+'<div class="award-photos">'+figs+'</div>',id='award-photos',tinted=True)
@@ -384,6 +389,16 @@ def achievement_figure(c,a):
             f'<img src="{c.asset(stem+".jpg")}" width="{img["width"]}" height="{img["height"]}" loading="lazy" decoding="async" alt="{e(c.t(img["alt"]),quote=True)}"></picture>'
             f'<figcaption>{e(c.t(img["caption"]))}</figcaption></figure>')
 
+def achievement_figures(c,a):
+    """Result graphic, with the Golden Shield team photo beside it on /lab/.
+
+    The photo is the same file as the About page. award-photos stacks to one column on narrow screens.
+    """
+    graphic=achievement_figure(c,a)
+    if a['id']!='goldenshield-2026':
+        return graphic
+    return '<div class="award-photos">'+award_photo_figure(c, golden_shield_photo())+graphic+'</div>'
+
 def student_achievements_section(c):
     """Render /lab/ student competition results (team names only, with sources)."""
     if not STUDENT_ACHIEVEMENTS:
@@ -392,7 +407,7 @@ def student_achievements_section(c):
     for a in STUDENT_ACHIEVEMENTS:
         sources=c.l('、',' · ').join(f'<a href="{e(url,quote=True)}" rel="noopener">{e(c.t(label))}</a>' for label,url in a['sources'])
         cards.append(f'<article class="card" id="{a["id"]}"><span class="tag">{a["year"]}</span><h3>{e(c.t(a["title"]))}</h3><p><strong>{c.l("隊伍：","Team: ")}</strong>{e(a["team"])}</p>'
-                     +paragraph(c.t(a['statement']))+paragraph(c.t(a['context']))+achievement_figure(c,a)
+                     +paragraph(c.t(a['statement']))+paragraph(c.t(a['context']))+achievement_figures(c,a)
                      +f'<p class="status-note">{c.l("競賽資訊來源：","Competition details: ")}{sources}</p></article>')
     body=c.heading('STUDENT ACHIEVEMENTS',c.l('學生競賽成果','Student competition results'))
     body+=paragraph(c.l('M1RAGE Lab 的學生以攻防實作參與國內資安競賽。以下列出競賽名稱、組別、名次與隊伍名稱。','M1RAGE Lab students take part in national cybersecurity competitions through hands-on offence and defence work. Each entry lists the competition, division, placing and team name.'))
@@ -735,6 +750,12 @@ def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, 
         node['description']=description
     return node
 
+def award_photo_node(c, ph):
+    """ImageObject shared with the About page: same @id, contentUrl and about links."""
+    return image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
+                      caption=c.t(ph['caption']), credit=c.t(ph['credit']),
+                      about_ids=['#person', ph['about_id']], description=c.t(ph['alt']))
+
 def portrait_jsonld(c):
     """Person image. About uses the visible figcaption. The homepage has no figcaption, so its caption repeats the alt."""
     if c.slug=='about':
@@ -756,9 +777,7 @@ def attach_photo_entities(c, graph):
         media.append({'@id':c.base+'#portrait'})
     if c.slug=='about':
         for ph in AWARD_PHOTOS:
-            node=image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
-                            caption=c.t(ph['caption']), credit=c.t(ph['credit']),
-                            about_ids=['#person', ph['about_id']], description=c.t(ph['alt']))
+            node=award_photo_node(c, ph)
             graph.append(node)
             media.append({'@id':node['@id']})
         rd_name=next(a for a in c.t(AWARDS) if 'R&D 100' in a)
@@ -835,6 +854,13 @@ def schema(c):
                 graph[-1]['image']={'@type':'ImageObject','contentUrl':f"{c.base}assets/{img['file']}.webp",
                                     'encodingFormat':'image/webp','width':img['width'],'height':img['height'],
                                     'caption':c.t(img['caption']),'description':c.t(img['alt'])}
+            if a['id']=='goldenshield-2026':
+                # Same ImageObject @id as the About page. The finals graphic stays on image.
+                photo=award_photo_node(c, golden_shield_photo())
+                graph[-1]['associatedMedia']={'@id':photo['@id']}
+                graph.append(photo)
+                page=next(n for n in graph if n.get('@id')==c.url()+'#webpage')
+                page['associatedMedia']=[{'@id':photo['@id']}]
         for ev in COMMUNITY_EVENTS:
             graph.append(community_event_schema(ev, page_url=c.url('lab'), lab_id=lab_id, lang=c.lang))
     if c.slug=='guides':
@@ -1048,6 +1074,9 @@ def sitemap_images(c):
     elif c.slug=='training':
         for ph in TRAINING_PHOTOS:
             rows.append((absolute_asset(c, ph['file']), c.t(ph['caption'])))
+    elif c.slug=='lab':
+        ph=golden_shield_photo()
+        rows.append((absolute_asset(c, ph['file']), c.t(ph['caption'])))
     return rows
 
 def photo_llms_bilingual(base):
@@ -1071,7 +1100,8 @@ def photo_llms_lang(c, base):
         page='About'
         train='Training'
     for ph in AWARD_PHOTOS:
-        lines.append(f'- {ph["caption"][c.lang]} {base}assets/{ph["file"]} ({page})')
+        where=c.l('關於頁與實驗室頁','About and Lab') if ph['id']=='photo-golden-shield-2026' else page
+        lines.append(f'- {ph["caption"][c.lang]} {base}assets/{ph["file"]} ({where})')
     for ph in TRAINING_PHOTOS:
         lines.append(f'- {ph["caption"][c.lang]} {base}assets/{ph["file"]} ({train})')
     return lines
@@ -1143,6 +1173,9 @@ def llms_full_txt(base):
                 out+=['- '+c.t(a['statement'])+c.l('',' ')+f'{c.t(a["context"])}'+c.l('競賽資訊來源：',' Competition details: ')+', '.join(url for _,url in a['sources'])]
                 if a.get('image'):
                     out+=['  '+c.l('說明圖：','Graphic: ')+c.t(a['image']['caption'])+' '+f"{base}assets/{a['image']['file']}.webp"]
+                if a['id']=='goldenshield-2026':
+                    ph=golden_shield_photo()
+                    out+=['  '+c.l('照片：','Photo: ')+c.t(ph['caption'])+' '+f"{base}assets/{ph['file']}"]
             out+=['']
         out+=['### '+c.l('社群合作','Community partnerships'),'',community_llms_suffix(lang),'']
         out+=['### '+c.l('研究計畫','Research projects'),'']+[f'- {c.t(p["title"])}｜{c.t(p["agency"])}｜{p["fiscal_year"]} ({p["year"]})' for p in RESEARCH_PROJECTS]+['']

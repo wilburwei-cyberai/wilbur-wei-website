@@ -433,6 +433,46 @@ for lang,prefix in [('zh',''),('en','en/')]:
         assert image_node and image_node['@type']=='ImageObject' and image_node['contentUrl']==f"https://wilburwei.com/assets/{img['file']}.webp", lang
         assert image_node['caption']==img['caption'][lang] and image_node['description']==img['alt'][lang], lang
         assert f"https://wilburwei.com/assets/{img['file']}.webp" in llms_full, lang
+        if a['id']=='goldenshield-2026':
+            photo_file='wilbur-wei-m1rage-lab-golden-shield-2026-third.webp'
+            photo_path=ROOT/'assets'/photo_file
+            assert photo_path.is_file() and photo_path.stat().st_size>10_000, lang
+            photo_cap={
+                'zh':'2026 年第 21 屆資安技能金盾獎，我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名。',
+                'en':'At the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026, Nullptrtracefishdeleted, the M1RAGE Lab student team I advised, won third place in the university and college division.',
+            }
+            photo_credit={'zh':'照片提供：魏得恩','en':'Photo: courtesy of Wilbur Wei'}
+            assert '<div class="award-photos">' in card, lang
+            assert html_escape(photo_cap[lang], quote=False) in card, lang
+            assert html_escape(photo_credit[lang], quote=False) in card, lang
+            photo_fig=re.search(r'<figure class="award-photo"><img src="([^"]+)" width="1024" height="682" loading="lazy" decoding="async" alt="([^"]*)">', card)
+            assert photo_fig and photo_file in photo_fig.group(1), lang
+            photo_alt=unescape(photo_fig.group(2))
+            if lang=='zh':
+                assert '魏得恩 Wilbur Wei' in photo_alt and 'M1RAGE Lab' in photo_alt and '金盾獎' in photo_alt, photo_alt
+                for dash in ('—','–','－','―'):
+                    assert dash not in photo_cap['zh'] and dash not in photo_alt
+            else:
+                assert 'Wilbur Wei (魏得恩)' in photo_alt and 'M1RAGE Lab' in photo_alt and 'Golden Shield' in photo_alt, photo_alt
+            for term in STUDENT_BANNED:
+                assert term not in photo_alt and term not in photo_cap[lang], (lang, term)
+            photo_ld=next(n for n in graph if n.get('@id')=='https://wilburwei.com/#photo-golden-shield-2026')
+            assert photo_ld['@type']=='ImageObject', lang
+            assert photo_ld['contentUrl']=='https://wilburwei.com/assets/'+photo_file, lang
+            assert photo_ld['caption']==photo_cap[lang] and photo_ld['creditText']==photo_credit[lang], lang
+            assert photo_ld['width']==1024 and photo_ld['height']==682, lang
+            about_ids=[item['@id'] for item in photo_ld['about']]
+            assert about_ids==['https://wilburwei.com/#person','https://wilburwei.com/lab/#goldenshield-2026'], lang
+            about_graph=docs[ROOT/(prefix+'about/index.html')].ld[0]['@graph']
+            about_photo=next(n for n in about_graph if n.get('@id')==photo_ld['@id'])
+            assert about_photo['contentUrl']==photo_ld['contentUrl'] and about_photo['caption']==photo_ld['caption'], lang
+            assert team.get('associatedMedia')=={'@id':photo_ld['@id']}, lang
+            assert image_node['contentUrl'].endswith('goldenshield-2026-finals-results-highlight.webp'), lang
+            sm_ns='{http://www.google.com/schemas/sitemap-image/1.1}'
+            lab_url='https://wilburwei.com/'+prefix+'lab/'
+            sm_url=next(n for n in root.findall('{*}url') if n.find('{*}loc').text==lab_url)
+            images=sm_url.findall(sm_ns+'image')
+            assert any(im.find(sm_ns+'loc') is not None and im.find(sm_ns+'loc').text==photo_ld['contentUrl'] and im.find(sm_ns+'caption') is not None and im.find(sm_ns+'caption').text==photo_cap[lang] for im in images), lang
     assert 'og:image" content="https://wilburwei.com/assets/social-card-v2.png"' in page, lang
 
 # OPEN LAB 2026 Community Partner block on /lab/ (and English). The Event is
