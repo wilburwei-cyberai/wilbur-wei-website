@@ -27,8 +27,8 @@ from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, relate
 from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
 from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, catalog_slugs
-from skillspector_course import COURSE_FAQ, course_nodes, render_skillspector
-from skill_basics_course import FAQ as SKILL_BASICS_FAQ, render_skill_basics, skill_basics_nodes
+from skillspector_course import COURSE_FAQ, course_nodes
+from skill_basics_course import FAQ as SKILL_BASICS_FAQ, skill_basics_nodes
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
 WHO_TO_CALL_PUBLISHED = '2026-11-15'
 WHO_TO_CALL_MODIFIED = '2026-12-17'
@@ -598,7 +598,7 @@ def courses_index(c):
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
     return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
-RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index,'courses/skillspector':render_skillspector,'courses/skill-basics':render_skill_basics}
+RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index}
 for _guide in GUIDES:
     RENDERERS[_guide.slug] = guide_article
 
@@ -958,6 +958,82 @@ def llms_full_txt(base):
                 out+=[f'**Q: {c.t(q)}**',f'A: {c.t(a)}','']
     return '\n'.join(out)
 
+# Verified Muse single-file exports. build copies them; it does not render a template.
+# The skill-basics export contains one muse.ai course link. Publishing rewrites that
+# link and rejects any remaining "muse" text. Head tags and the corner links are added
+# around the original document; the export's own head and body stay in place.
+RAW_COURSE_FILES={
+    'courses/skill-basics':'skill-basics.html',
+    'courses/skillspector':'skillspector.html',
+}
+MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
+RAW_COURSE_SHA256={
+    'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
+    'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
+}
+
+def publish_raw_course(c):
+    name=RAW_COURSE_FILES[c.slug]
+    source=ROOT/'content'/'courses_raw'/name
+    raw=source.read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest!=RAW_COURSE_SHA256[name]:
+        raise ValueError(f'{name} sha256 {digest} does not match the Muse export')
+    text=raw.decode('utf-8')
+    text=text.replace(MUSE_COURSE_LINK,'/courses/skillspector/')
+    if re.search(r'muse',text,re.I):
+        raise ValueError(f'{c.slug} still contains muse after the link rewrite')
+    title=c.t(PAGES[c.slug]['title'])
+    description=c.t(PAGES[c.slug]['description'])
+    url=c.url()
+    linked=schema(c)
+    # The export body does not repeat the old FAQ block, so the FAQ node is left off.
+    linked['@graph']=[node for node in linked['@graph'] if node.get('@type')!='FAQPage']
+    ld=json.dumps(linked,ensure_ascii=False).replace('</','<\\/')
+    head=(
+        f'<title>{e(title)}</title>\n'
+        f'<meta name="description" content="{e(description,quote=True)}">\n'
+        f'<link rel="canonical" href="{e(url,quote=True)}">\n'
+        f'<link rel="alternate" hreflang="zh-Hant" href="{e(url,quote=True)}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{e(url,quote=True)}">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="Wilbur Wei · AI Security">\n'
+        f'<meta property="og:title" content="{e(title,quote=True)}">\n'
+        f'<meta property="og:description" content="{e(description,quote=True)}">\n'
+        f'<meta property="og:url" content="{e(url,quote=True)}">\n'
+        '<meta property="og:locale" content="zh_TW">\n'
+        f'<meta property="og:image" content="{c.base}assets/social-card-v2.png">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:alt" content="Wilbur Wei — AI Security · Speaking · Training · Consulting">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{e(title,quote=True)}">\n'
+        f'<meta name="twitter:description" content="{e(description,quote=True)}">\n'
+        f'<meta name="twitter:image" content="{c.base}assets/social-card-v2.png">\n'
+        f'<script type="application/ld+json">{ld}</script>\n'
+    )
+    if 'ww-back' in text:
+        raise ValueError(f'{c.slug} already contains the corner link marker')
+    text,n=re.subn(r'(<head\b[^>]*>)',r'\1\n'+head,text,count=1,flags=re.I)
+    if n!=1:
+        raise ValueError(f'{c.slug} has no head element')
+    corner=(
+        '<style>\n'
+        '.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:40;margin:0;'
+        'font:12px/1.35 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;opacity:0.55}\n'
+        '.ww-back a{color:inherit;text-decoration:none}\n'
+        '.ww-back a+a{margin-left:0.75rem}\n'
+        '.ww-back:hover,.ww-back:focus-within{opacity:1}\n'
+        'header.top,header.tabs{top:1.7rem}\n'
+        'body{padding-top:1.7rem}\n'
+        '</style>\n'
+        '<p class="ww-back"><a href="/courses/">← 線上課程</a><a href="/">wilburwei.com</a></p>\n'
+    )
+    idx=text.lower().rfind('</body>')
+    if idx<0:
+        raise ValueError(f'{c.slug} has no body element')
+    return text[:idx]+corner+text[idx:]
+
 def build(base):
     base=base.rstrip('/')+'/'
     parts=urlsplit(base)
@@ -976,7 +1052,7 @@ def build(base):
             c=Page(slug,lang,base)
             dst=ROOT/directory(slug,lang)/'index.html'
             dst.parent.mkdir(parents=True,exist_ok=True)
-            dst.write_text(render(c))
+            dst.write_text(publish_raw_course(c) if slug in RAW_COURSE_FILES else render(c))
             urls.append(c.url())
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('xhtml','http://www.w3.org/1999/xhtml')

@@ -1,3 +1,9 @@
+# 2026-12-17（線上課程換成 Muse 匯出原版）
+
+/courses/skill-basics/ 與 /courses/skillspector/ 改為直接使用 Muse 匯出的單檔 HTML，不再用模板重寫。網址不變。入門課裡原本連到 muse.ai 的 SkillSpector 連結改為 /courses/skillspector/。兩頁加上與原本相同的 title、description、canonical、og、twitter、hreflang 與 Course JSON-LD，並在角落放回網站的小連結。課程正文維持原檔。列表、sitemap、導覽與 llms 描述不變。
+
+---
+
 # 2026-12-17（Skill 入門線上課程）
 
 線上課程專區新增第二門課 /courses/skill-basics/。六課、結構探索器、兩組判斷練習、SKILL.md 產生器、紅旗圖鑑、18 題小測驗與 12 項清單都在同一頁。列表把入門課放在 SkillSpector 前面，並寫明建議先上入門。沒有 muse 連結。可見中文不用破折號。
