@@ -60,6 +60,16 @@
 - [M1RAGE Lab](https://wilburwei.com/en/lab/): M1RAGE Lab at Yuan Ze University, directed by Wilbur Wei, studies AI agent security, red teaming and zero trust, with planned drone, robot and PUF research. M1RAGE Lab at Yuan Ze University’s Department of Computer Science and Engineering was a Community Partner of AI郵報 OPEN LAB 2026. Saturday 5 December 2026, 13:30–19:40, 台北瓶蓋工廠 Building F (Nangang), Taipei. https://openlab.aiposthub.com/
 - [Teaching Approach](https://wilburwei.com/en/teaching/): How Wilbur Wei designs security courseware: source verification, learner-environment testing, scenario exercises, AI-assisted drafting and human review.
 
+## 照片 / Photos
+
+- 形象照 / Portrait: https://wilburwei.com/assets/wilbur-wei-portrait.webp（首頁與關於頁 / homepage and about。首頁沒有可見圖說，替代文字與 JSON-LD 有說明 / the homepage hero has no visible caption; alt text and JSON-LD describe it）
+- 2022 年我在資策會資安所擔任中心主任，團隊的勒索軟體智能獵捕平台獲得 R&D 100 Awards，右二是我。 / In 2022, while I was a center director at the Cybersecurity Technology Institute (CSTI) of the Institute for Information Industry, our team’s ransomware intelligent hunting platform (勒索軟體智能獵捕平台) won a 2022 R&D 100 Award. I am second from the right. https://wilburwei.com/assets/wilbur-wei-rd100-awards-2022-team.webp
+- 2026 年第 21 屆資安技能金盾獎，我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名。 / At the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026, Nullptrtracefishdeleted, the M1RAGE Lab student team I advised, won third place in the university and college division. https://wilburwei.com/assets/wilbur-wei-m1rage-lab-golden-shield-2026-third.webp
+- 我在自強基金會的電腦教室示範用 ollama 下載並執行本地模型 gemma3:4b。 / I demonstrate how to download and run the local model gemma3:4b with Ollama in a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST). https://wilburwei.com/assets/wilbur-wei-ctci-training-ollama.webp
+- 我在自強基金會的電腦教室講解投影片「LLM 作為防禦工具與其風險」。 / I go through the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) with a class at TCFST. https://wilburwei.com/assets/wilbur-wei-ctci-training-llm-defense.webp
+- 我在自強基金會說明投影片「六大 LLM 使用模式（跨場景）」，學員在座位上跟著操作。 / I explain the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios) at TCFST while participants work at their computers. https://wilburwei.com/assets/wilbur-wei-ctci-training-llm-usage-patterns.webp
+- 實作時間，我走到學員座位旁，一起看操作畫面。 / During the hands-on part of the class, I go over to a participant’s desk to look at their work together. https://wilburwei.com/assets/wilbur-wei-ctci-training-hands-on.webp
+
 ## Optional
 
 - [llms-full.txt](https://wilburwei.com/llms-full.txt): 完整的經歷、論文與常見問題文字版 / Full text of profile, records, publications and FAQs

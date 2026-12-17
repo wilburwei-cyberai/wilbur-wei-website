@@ -228,32 +228,44 @@ def page_hero(c, headline, lead, anchors=None, crumbs=None, eyebrow=None, byline
     return '<section class="page-hero"><div class="wrap">'+f'<div class="breadcrumbs">{trail}</div><span class="eyebrow">{e(eye)}</span><h1>{e(headline)}</h1>'+after_title+paragraph(lead,'lead')+byline_html+links+'</div></section>'
 
 PORTRAIT_FILE='wilbur-wei-portrait.webp'
-PORTRAIT_ALT=bi('魏得恩，元智大學資訊工程學系助理教授、M1RAGE Lab 主持人',
-               'Wilbur Wei, Assistant Professor, Yuan Ze University; Director, M1RAGE Lab')
+PORTRAIT_ALT=bi('魏得恩 Wilbur Wei 的形象照，元智大學資訊工程學系助理教授、M1RAGE Lab 主持人',
+               'Headshot of Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University and Director of M1RAGE Lab')
+# Visible only on the About page. The homepage hero has no figcaption.
+PORTRAIT_CAPTION=bi('魏得恩 Wilbur Wei，元智大學資訊工程學系助理教授、M1RAGE Lab 主持人。',
+                    'Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University and Director of M1RAGE Lab.')
+COURTESY=bi('照片提供：魏得恩','Photo: courtesy of Wilbur Wei')
+RD100_AWARD_ID='#award-rd100-2022'
+GOLDEN_SHIELD_TEAM_ID='lab/#goldenshield-2026'
 
-def portrait(c, cls, eager=True):
+def portrait(c, cls, eager=True, caption=False):
     load='fetchpriority="high"' if eager else 'loading="lazy"'
+    cap=''
+    if caption:
+        cap=(f'<figcaption><span class="portrait-caption">{e(c.t(PORTRAIT_CAPTION))}</span> '
+             f'<span class="portrait-credit">{e(c.t(COURTESY))}</span></figcaption>')
     return (f'<figure class="portrait {cls}"><img src="{c.asset(PORTRAIT_FILE)}" width="800" height="800" {load} decoding="async" '
-            f'alt="{e(c.t(PORTRAIT_ALT),quote=True)}"></figure>')
+            f'alt="{e(c.t(PORTRAIT_ALT),quote=True)}">{cap}</figure>')
 
 # APO-35 award photos.
 # R&D 100: photo supplied by Wilbur, identical to the one published by the MOEA Department of Industrial Technology (DOIT) case page; the DOIT file is slightly sharper, so it is used.
 # Golden Shield: photo supplied by Wilbur of the third-place team only. Public articles show the same scene from a different frame, so the credit is Wilbur.
 AWARD_PHOTOS=[
-    dict(file='rd100-2022-team-wilbur.webp', width=2000, height=1472,
-         alt=bi('2022 R&D 100 Awards 獲獎記者會，資策會團隊五人戴口罩合影，手持「2022 R&D 100 WINNER」牌，桌前長牌寫著「勒索軟體智能獵捕平台」，右二為光頭、戴眼鏡的魏得恩',
-                'Five masked members of the III team at the 2022 R&D 100 Awards press conference, holding “2022 R&D 100 WINNER” signs in front of a banner reading 「勒索軟體智能獵捕平台」; Wilbur Wei, bald and wearing glasses, is second from the right'),
+    dict(id='photo-rd100-2022', file='wilbur-wei-rd100-awards-2022-team.webp', width=2000, height=1472,
+         alt=bi('2022 R&D 100 Awards 獲獎記者會，資策會團隊五人戴口罩合影，手持「2022 R&D 100 WINNER」牌，桌前長牌寫著「勒索軟體智能獵捕平台」，右二為光頭、戴眼鏡的魏得恩 Wilbur Wei',
+                'Five masked members of the III team at the 2022 R&D 100 Awards press conference, holding “2022 R&D 100 WINNER” signs in front of a banner reading 「勒索軟體智能獵捕平台」; Wilbur Wei (魏得恩), bald and wearing glasses, is second from the right'),
          caption=bi('2022 年我在資策會資安所擔任中心主任，團隊的勒索軟體智能獵捕平台獲得 R&D 100 Awards，右二是我。',
                     'In 2022, while I was a center director at the Cybersecurity Technology Institute (CSTI) of the Institute for Information Industry, our team’s ransomware intelligent hunting platform (勒索軟體智能獵捕平台) won a 2022 R&D 100 Award. I am second from the right.'),
          credit=bi('照片來源：經濟部產業技術司','Photo source: Department of Industrial Technology, Ministry of Economic Affairs'),
-         credit_url='https://www.moea.gov.tw/MNS/doit/achievement/AchieveCase.aspx?menu_id=5391&ac_id=1733'),
-    dict(file='goldenshield-2026-third-nullptrtracefishdeleted.webp', width=1024, height=682,
-         alt=bi('2026 資安技能金盾獎頒獎台上，三位學生與頒獎人合影，手持「大專校院組 第三名」與寫有「元智大學 Nullptrtracefishdeleted」的牌子',
-                'Award presentation at the 2026 Cybersecurity Skills Golden Shield Award: three students with the presenter, holding signs reading 「大專校院組 第三名」 (third place, university and college division) and 「元智大學 Nullptrtracefishdeleted」'),
+         credit_url='https://www.moea.gov.tw/MNS/doit/achievement/AchieveCase.aspx?menu_id=5391&ac_id=1733',
+         about_id=RD100_AWARD_ID),
+    dict(id='photo-golden-shield-2026', file='wilbur-wei-m1rage-lab-golden-shield-2026-third.webp', width=1024, height=682,
+         alt=bi('2026 資安技能金盾獎頒獎台上，魏得恩 Wilbur Wei 所指導的元智大學 M1RAGE Lab 學生隊伍與頒獎人合影，三位學生手持「大專校院組 第三名」與寫有「元智大學 Nullptrtracefishdeleted」的牌子',
+                'Award presentation at the 2026 Golden Shield cybersecurity skills competition: three students from M1RAGE Lab at Yuan Ze University, the team advised by Wilbur Wei (魏得恩), with the presenter, holding signs reading 「大專校院組 第三名」 (third place, university and college division) and 「元智大學 Nullptrtracefishdeleted」'),
          caption=bi('2026 年第 21 屆資安技能金盾獎，我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得大專校院組第三名。',
                     'At the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎) in 2026, Nullptrtracefishdeleted, the M1RAGE Lab student team I advised, won third place in the university and college division.'),
-         credit=bi('照片提供：魏得恩','Photo: courtesy of Wilbur Wei'),
-         credit_url=None),
+         credit=COURTESY,
+         credit_url=None,
+         about_id=GOLDEN_SHIELD_TEAM_ID),
 ]
 
 def award_photos_section(c):
@@ -273,30 +285,30 @@ def award_photos_section(c):
 # APO-36 training photos: 自強基金會 computer-lab classes, supplied by Wilbur on 2026-12-17 (credit 「照片提供：魏得恩」, no link).
 # Source files 08, 09, 12 and 06 in /workspace/geo/photos_src/ctci_training_wilbur_provided/. Captions use only what the photos show; no dates or course names.
 TRAINING_PHOTOS=[
-    dict(file='ctci-training-ollama-demo.webp', width=1600, height=1200,
-         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室手持麥克風授課，身後投影畫面是 Ubuntu 虛擬機終端機執行 ollama pull gemma3:4b，前方學員背對鏡頭坐在電腦前',
-                'Wilbur Wei, Assistant Professor, Yuan Ze University, holding a microphone while teaching in a computer classroom at TCFST; the projected screen shows a terminal running ollama pull gemma3:4b, and participants sit at their computers with their backs to the camera'),
+    dict(id='photo-ctci-ollama', file='wilbur-wei-ctci-training-ollama.webp', width=1600, height=1200,
+         alt=bi('元智大學助理教授魏得恩 Wilbur Wei 在自強基金會電腦教室手持麥克風授課，身後投影畫面是 Ubuntu 虛擬機終端機執行 ollama pull gemma3:4b，前方學員背對鏡頭坐在電腦前',
+                'Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University, holding a microphone while teaching in a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST); the projected screen shows a terminal running ollama pull gemma3:4b, and participants sit at their computers with their backs to the camera'),
          caption=bi('我在自強基金會的電腦教室示範用 ollama 下載並執行本地模型 gemma3:4b。',
                     'I demonstrate how to download and run the local model gemma3:4b with Ollama in a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST).')),
-    dict(file='ctci-training-llm-defense-slide.webp', width=1600, height=1200,
-         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室前方講解，投影片標題為「LLM 作為防禦工具與其風險」，學員背對鏡頭坐在各自的電腦前',
-                'Wilbur Wei teaching at the front of a computer classroom at TCFST, with the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) on the screen and participants seated at their computers'),
+    dict(id='photo-ctci-llm-defense', file='wilbur-wei-ctci-training-llm-defense.webp', width=1600, height=1200,
+         alt=bi('元智大學助理教授魏得恩 Wilbur Wei 在自強基金會電腦教室前方講解，投影片標題為「LLM 作為防禦工具與其風險」，學員背對鏡頭坐在各自的電腦前',
+                'Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University, teaching at the front of a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST), with the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) on the screen and participants seated at their computers'),
          caption=bi('我在自強基金會的電腦教室講解投影片「LLM 作為防禦工具與其風險」。',
                     'I go through the slide 「LLM 作為防禦工具與其風險」 (LLMs as a defensive tool and their risks) with a class at TCFST.')),
-    dict(file='ctci-training-llm-usage-patterns-slide.webp', width=1600, height=1200,
-         alt=bi('魏得恩 Wilbur Wei 站在自強基金會電腦教室前方，投影片標題為「六大 LLM 使用模式（跨場景）」，學員坐在電腦前，桌上有講義',
-                'Wilbur Wei standing at the front of a computer classroom at TCFST beside the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios), with participants at their computers and handouts on the desks'),
+    dict(id='photo-ctci-llm-usage', file='wilbur-wei-ctci-training-llm-usage-patterns.webp', width=1600, height=1200,
+         alt=bi('元智大學助理教授魏得恩 Wilbur Wei 站在自強基金會電腦教室前方，投影片標題為「六大 LLM 使用模式（跨場景）」，學員坐在電腦前，桌上有講義',
+                'Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University, standing at the front of a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST) beside the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios), with participants at their computers and handouts on the desks'),
          caption=bi('我在自強基金會說明投影片「六大 LLM 使用模式（跨場景）」，學員在座位上跟著操作。',
                     'I explain the slide 「六大 LLM 使用模式（跨場景）」 (six LLM usage patterns across scenarios) at TCFST while participants work at their computers.')),
-    dict(file='ctci-training-hands-on-lab.webp', width=1477, height=1108,
-         alt=bi('魏得恩 Wilbur Wei 在自強基金會電腦教室前方俯身查看學員的電腦畫面，其他學員背對鏡頭在各自的電腦前實作',
-                'Wilbur Wei leaning over to look at a participant’s screen at the front of a computer classroom at TCFST, while other participants work at their own computers'),
+    dict(id='photo-ctci-hands-on', file='wilbur-wei-ctci-training-hands-on.webp', width=1477, height=1108,
+         alt=bi('元智大學助理教授魏得恩 Wilbur Wei 在自強基金會電腦教室前方俯身查看學員的電腦畫面，其他學員背對鏡頭在各自的電腦前實作',
+                'Wilbur Wei (魏得恩), Assistant Professor at Yuan Ze University, leaning over to look at a participant’s screen at the front of a computer classroom at the Tze-Chiang Foundation of Science & Technology (TCFST), while other participants work at their own computers'),
          caption=bi('實作時間，我走到學員座位旁，一起看操作畫面。',
                     'During the hands-on part of the class, I go over to a participant’s desk to look at their work together.')),
 ]
 
 def training_photos_section(c):
-    credit=c.l('照片提供：魏得恩','Photo: courtesy of Wilbur Wei')
+    credit=c.t(COURTESY)
     figs=''
     for ph in TRAINING_PHOTOS:
         figs+=(f'<figure class="training-photo"><img src="{c.asset(ph["file"])}" width="{ph["width"]}" height="{ph["height"]}" loading="lazy" decoding="async" alt="{e(c.t(ph["alt"]),quote=True)}">'
@@ -355,7 +367,7 @@ def home(c):
 
 def lab_feature(c):
     return f'''<section class="lab-feature" id="mirage-lab"><div class="wrap lab-feature-grid">
-<div class="lab-feature-logo"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" loading="lazy" alt="M1RAGE Lab Logo"></div>
+<div class="lab-feature-logo"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" loading="lazy" decoding="async" alt="M1RAGE Lab Logo"></div>
 <div><span class="eyebrow">YUAN ZE UNIVERSITY / CSE</span><h2>M1RAGE Lab</h2>
 <p class="lab-feature-name">{c.l(LAB_ZH,'AI agent security · Red teaming · Zero trust')}</p>
 {paragraph(c.l('元智大學資訊工程學系。研究 AI 代理人授權與攻防驗證，並規劃拓展至無人機、機器人通訊資安，以及 PUF 硬體資安應用。','Based in Computer Science and Engineering at Yuan Ze University. Research on AI agent authorisation and defence, with planned directions in communication security for drones and robots, and PUF hardware security applications.'))}
@@ -418,8 +430,8 @@ def lab(c):
 <p class="lab-subtitle">{LAB_ZH}</p><p class="lab-affiliation">{e(c.t(LAB_AFFILIATION))}</p>
 <p class="lab-statement">{c.l('理解攻擊如何發生，<br>驗證防禦如何成立。','Understand the attack.<br>Evaluate the defence.')}</p>
 <div class="anchor-nav"><a href="#lab-profile">{c.l('認識實驗室','About the lab')}</a><a href="#lab-directions">{c.l('研究方向','Research areas')}</a><a href="#projects">{c.l('研究計畫','Projects')}</a><a href="#emerging-directions">{c.l('未來方向','Future directions')}</a><a href="#student-achievements">{c.l('學生成果','Student results')}</a><a href="#openlab-2026">{c.l('社群合作','Community')}</a><a href="#lab-collaboration">{c.l('研究合作','Collaborate')}</a></div></div>
-<div class="lab-emblem"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" alt="M1RAGE Lab — {LAB_ZH}"><span>AI AGENTS · RED TEAMING · ZERO TRUST</span></div></div></div></section>'''
-    profile=f'''<div class="lab-profile-grid"><div><span class="eyebrow">THE LAB</span><h2>{c.l('從攻防情境，提出可以驗證的問題。','Turn attack and defence scenarios into testable questions.')}</h2></div><div>{paragraph(c.t(LAB_INTRO),'lead')}<div class="lab-advisor"><img src="{c.asset('mirage-logo-dark.png')}" width="688" height="764" loading="lazy" alt="M1RAGE Lab Logo"><span>{c.l('主持','Director')}</span><strong>{c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei')}</strong><p>{c.l('元智大學資訊工程學系助理教授','Assistant Professor, Computer Science and Engineering, Yuan Ze University')}</p>{c.link('about',c.l('教師經歷與專業背景','Faculty background'))}</div></div></div>'''
+<div class="lab-emblem"><img src="{c.asset('mirage-logo-white.png')}" width="688" height="764" decoding="async" alt="M1RAGE Lab — {LAB_ZH}"><span>AI AGENTS · RED TEAMING · ZERO TRUST</span></div></div></div></section>'''
+    profile=f'''<div class="lab-profile-grid"><div><span class="eyebrow">THE LAB</span><h2>{c.l('從攻防情境，提出可以驗證的問題。','Turn attack and defence scenarios into testable questions.')}</h2></div><div>{paragraph(c.t(LAB_INTRO),'lead')}<div class="lab-advisor"><img src="{c.asset('mirage-logo-dark.png')}" width="688" height="764" loading="lazy" decoding="async" alt="M1RAGE Lab Logo"><span>{c.l('主持','Director')}</span><strong>{c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei')}</strong><p>{c.l('元智大學資訊工程學系助理教授','Assistant Professor, Computer Science and Engineering, Yuan Ze University')}</p>{c.link('about',c.l('教師經歷與專業背景','Faculty background'))}</div></div></div>'''
     result+=c.section(profile,id='lab-profile')
     result+=student_achievements_section(c)
     directions=[]
@@ -543,7 +555,7 @@ def third_party_html(c):
     return f'<h3 id="third-party">{e(head)}</h3><ul class="source-list">{items}</ul>'
 
 def about(c):
-    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'),side=portrait(c,'portrait-about'))
+    result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'),side=portrait(c,'portrait-about',caption=True))
     result+=profile_section(c,id='perspective')
     result+=achievements_section(c)
     result+=award_photos_section(c)
@@ -702,6 +714,72 @@ def inquiry_dialog(c):
 <p class="notice">{c.l('準備好後，請到郵件頁面按「寄出」。這個視窗不會直接寄信；重新整理頁面後，填寫內容會清除。','Send the message from your email app when ready. This window does not send email; reloading the page clears your edits.')}</p>
 </dialog>'''
 
+def absolute_asset(c, filename):
+    return c.base+'assets/'+filename
+
+def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, description=None):
+    """ImageObject for a photo. about_ids are paths relative to the site base, such as #person."""
+    node={
+        '@type':'ImageObject',
+        '@id':c.base+image_id,
+        'contentUrl':absolute_asset(c, file),
+        'encodingFormat':'image/webp',
+        'width':width,
+        'height':height,
+        'creditText':credit,
+        'about':[{'@id':c.base+ref} for ref in about_ids],
+    }
+    if caption:
+        node['caption']=caption
+    if description:
+        node['description']=description
+    return node
+
+def portrait_jsonld(c):
+    """Person image. About uses the visible figcaption. The homepage has no figcaption, so its caption repeats the alt."""
+    if c.slug=='about':
+        caption=c.t(PORTRAIT_CAPTION)
+    elif c.slug=='':
+        caption=c.t(PORTRAIT_ALT)
+    else:
+        caption=None
+    return image_node(c, image_id='#portrait', file=PORTRAIT_FILE, width=800, height=800,
+                      caption=caption, credit=c.t(COURTESY), about_ids=['#person'], description=c.t(PORTRAIT_ALT))
+
+def attach_photo_entities(c, graph):
+    """ImageObject nodes for photos actually shown on this page, linked to existing awards."""
+    if c.slug not in ('','about','training'):
+        return
+    page=next(n for n in graph if n.get('@id')==c.url()+'#webpage')
+    media=[]
+    if c.slug in ('','about'):
+        media.append({'@id':c.base+'#portrait'})
+    if c.slug=='about':
+        for ph in AWARD_PHOTOS:
+            node=image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
+                            caption=c.t(ph['caption']), credit=c.t(ph['credit']),
+                            about_ids=['#person', ph['about_id']], description=c.t(ph['alt']))
+            graph.append(node)
+            media.append({'@id':node['@id']})
+        rd_name=next(a for a in c.t(AWARDS) if 'R&D 100' in a)
+        graph.append({'@type':'Thing','@id':c.base+RD100_AWARD_ID,'name':rd_name,
+                      'associatedMedia':{'@id':c.base+'#photo-rd100-2022'},
+                      'subjectOf':{'@id':c.base+'#photo-rd100-2022'}})
+        ach=next(a for a in STUDENT_ACHIEVEMENTS if a['id']=='goldenshield-2026')
+        graph.append({'@type':'Organization','@id':c.base+GOLDEN_SHIELD_TEAM_ID,'name':ach['team'],
+                      'award':c.t(ach['award']),
+                      'associatedMedia':{'@id':c.base+'#photo-golden-shield-2026'},
+                      'subjectOf':{'@id':c.base+'#photo-golden-shield-2026'}})
+    if c.slug=='training':
+        for ph in TRAINING_PHOTOS:
+            node=image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
+                            caption=c.t(ph['caption']), credit=c.t(COURTESY),
+                            about_ids=['#person'], description=c.t(ph['alt']))
+            graph.append(node)
+            media.append({'@id':node['@id']})
+    if media:
+        page['associatedMedia']=media
+
 def schema(c):
     pid=c.base+'#person'
     lang='zh-Hant' if c.lang=='zh' else 'en'
@@ -711,6 +789,13 @@ def schema(c):
     person_description=with_positioning_zh(c.t(SUMMARY)) if c.lang=='zh' else with_positioning_en(c.t(SUMMARY))
     association={'@type':'Organization','@id':ASSOCIATION['url']+'#organization','name':c.t(ASSOCIATION['name']),'alternateName':ASSOCIATION['alternate'],'url':ASSOCIATION['url']}
     mohw={'@type':'GovernmentOrganization','@id':MOHW['url']+'#organization','name':c.t(MOHW['name']),'url':MOHW['url']}
+    if c.slug in RAW_COURSE_FILES:
+        image_field={}
+    elif c.slug.startswith('courses'):
+        # Course pages keep the previous image URL string.
+        image_field={'image':c.base+'assets/'+PORTRAIT_FILE}
+    else:
+        image_field={'image':portrait_jsonld(c)}
     person={'@type':'Person','@id':pid,'name':'魏得恩' if c.lang=='zh' else 'Wilbur Wei','alternateName':['Wilbur Wei','Te-En Wei','魏得恩'],'url':c.url('about'),'description':person_description,
             'jobTitle':c.t(TITLE),
             'hasOccupation':[{'@type':'Occupation','name':c.l('助理教授','Assistant Professor')},{'@type':'Occupation','name':c.l('AI 資安講師與顧問','AI security speaker and consultant')}],
@@ -720,7 +805,7 @@ def schema(c):
             'memberOf':[{'@type':'OrganizationRole','roleName':c.t(ASSOCIATION['role']),'memberOf':association},
                         {'@type':'OrganizationRole','roleName':c.t(MOHW['role']),'memberOf':mohw}],
             'knowsAbout':c.t(KNOWS_ABOUT),'award':c.t(AWARDS),'email':EMAIL,'sameAs':SAME_AS,
-            **({} if c.slug in RAW_COURSE_FILES else {'image':c.base+'assets/'+PORTRAIT_FILE})}
+            **image_field}
     if c.slug=='about':
         person['subjectOf']=[{'@type':'WebPage','url':url,'name':c.t(name),'description':c.t(says)} for url,name,says in THIRD_PARTY]
     graph=[person,
@@ -825,6 +910,7 @@ def schema(c):
                 graph.append({'@type':'Course','@id':c.url()+'#'+r['id'],'url':c.url()+'#'+r['id'],'name':c.t(r['title']),'description':c.t(r['description']),
                               'provider':{'@type':'Organization','name':c.t(r['org'])},
                               'hasCourseInstance':{'@type':'CourseInstance','instructor':{'@id':pid}}})
+    attach_photo_entities(c, graph)
     return {'@context':'https://schema.org','@graph':graph}
 
 def guide_index_entries(c):
@@ -947,6 +1033,49 @@ def render(c):
 {analytics_beacon()}</body></html>
 '''
 
+def sitemap_images(c):
+    """Absolute image URLs shown on this page, with the visible caption when one exists.
+
+    The homepage hero has no figcaption. Its sitemap caption repeats the alt text.
+    """
+    rows=[]
+    if c.slug=='':
+        rows.append((absolute_asset(c, PORTRAIT_FILE), c.t(PORTRAIT_ALT)))
+    elif c.slug=='about':
+        rows.append((absolute_asset(c, PORTRAIT_FILE), c.t(PORTRAIT_CAPTION)))
+        for ph in AWARD_PHOTOS:
+            rows.append((absolute_asset(c, ph['file']), c.t(ph['caption'])))
+    elif c.slug=='training':
+        for ph in TRAINING_PHOTOS:
+            rows.append((absolute_asset(c, ph['file']), c.t(ph['caption'])))
+    return rows
+
+def photo_llms_bilingual(base):
+    lines=['','## 照片 / Photos','',
+           f'- 形象照 / Portrait: {base}assets/{PORTRAIT_FILE}（首頁與關於頁 / homepage and about。首頁沒有可見圖說，替代文字與 JSON-LD 有說明 / the homepage hero has no visible caption; alt text and JSON-LD describe it）']
+    for ph in AWARD_PHOTOS:
+        lines.append(f'- {ph["caption"]["zh"]} / {ph["caption"]["en"]} {base}assets/{ph["file"]}')
+    for ph in TRAINING_PHOTOS:
+        lines.append(f'- {ph["caption"]["zh"]} / {ph["caption"]["en"]} {base}assets/{ph["file"]}')
+    return lines
+
+def photo_llms_lang(c, base):
+    if c.lang=='zh':
+        lines=[f'- 形象照：{PORTRAIT_ALT["zh"]} {base}assets/{PORTRAIT_FILE}',
+               '  首頁上方的形象照沒有圖說。關於頁圖說：'+PORTRAIT_CAPTION['zh']]
+        page='關於頁'
+        train='企業內訓頁'
+    else:
+        lines=[f'- Portrait: {PORTRAIT_ALT["en"]} {base}assets/{PORTRAIT_FILE}',
+               '  The homepage hero has no visible caption. About caption: '+PORTRAIT_CAPTION['en']]
+        page='About'
+        train='Training'
+    for ph in AWARD_PHOTOS:
+        lines.append(f'- {ph["caption"][c.lang]} {base}assets/{ph["file"]} ({page})')
+    for ph in TRAINING_PHOTOS:
+        lines.append(f'- {ph["caption"][c.lang]} {base}assets/{ph["file"]} ({train})')
+    return lines
+
 def robots_txt(base):
     lines=['# Crawler rules for Wilbur Wei · 魏得恩.',
            '# Served at the host root of the custom domain ('+base+'robots.txt),',
@@ -993,6 +1122,7 @@ def llms_txt(base):
     out+=[llms_line(zh,s) for s in llms_slugs('zh')]
     out+=['','## English pages','']
     out+=[llms_line(en,s) for s in llms_slugs('en')]
+    out+=photo_llms_bilingual(base)
     out+=['','## Optional','',f'- [llms-full.txt]({base}llms-full.txt): 完整的經歷、論文與常見問題文字版 / Full text of profile, records, publications and FAQs',
           f'- [Sitemap]({base}sitemap.xml)','']
     return '\n'.join(out)
@@ -1033,6 +1163,7 @@ def llms_full_txt(base):
                   f'專區：{base}courses/',
                   f'入門課：{base}courses/skill-basics/',
                   f'課程：{base}courses/skillspector/','']
+        out+=['','### '+c.l('照片','Photos'),'']+photo_llms_lang(c, base)
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']
         if lang=='zh':
@@ -1140,8 +1271,10 @@ def build(base):
             urls.append(c.url())
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('xhtml','http://www.w3.org/1999/xhtml')
+    ET.register_namespace('image','http://www.google.com/schemas/sitemap-image/1.1')
     ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
     xns='{http://www.w3.org/1999/xhtml}'
+    ins='{http://www.google.com/schemas/sitemap-image/1.1}'
     tree=ET.Element(ns+'urlset')
     for lang in ['zh','en']:
         for slug in PAGES:
@@ -1152,6 +1285,11 @@ def build(base):
             alternates=[('zh-Hant','zh'),('x-default','zh')] if slug in ZH_ONLY or slug in ZH_ONLY_COURSES else [('zh-Hant','zh'),('en','en'),('x-default','zh')]
             for hl,l in alternates:
                 ET.SubElement(node,xns+'link',{'rel':'alternate','hreflang':hl,'href':c.url(lang=l)})
+            for loc,caption in sitemap_images(c):
+                image=ET.SubElement(node,ins+'image')
+                ET.SubElement(image,ins+'loc').text=loc
+                if caption:
+                    ET.SubElement(image,ins+'caption').text=caption
     ET.ElementTree(tree).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     (ROOT/'robots.txt').write_text(robots_txt(base))
     (ROOT/'llms.txt').write_text(llms_txt(base))
