@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>AutoFA 線上課程：從 pass rate 到 failure modes｜魏得恩 Wilbur Wei</title>
+<meta name="description" content="AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<link rel="canonical" href="https://wilburwei.com/courses/autofa/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wilburwei.com/courses/autofa/">
+<link rel="alternate" hreflang="x-default" href="https://wilburwei.com/courses/autofa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wilbur Wei · AI Security">
+<meta property="og:title" content="AutoFA 線上課程：從 pass rate 到 failure modes｜魏得恩 Wilbur Wei">
+<meta property="og:description" content="AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<meta property="og:url" content="https://wilburwei.com/courses/autofa/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://wilburwei.com/assets/social-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wilbur Wei — AI Security · Speaking · Training · Consulting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AutoFA 線上課程：從 pass rate 到 failure modes｜魏得恩 Wilbur Wei">
+<meta name="twitter:description" content="AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。">
+<meta name="twitter:image" content="https://wilburwei.com/assets/social-card-v2.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://wilburwei.com/#person", "name": "魏得恩", "alternateName": ["Wilbur Wei", "Te-En Wei", "魏得恩"], "url": "https://wilburwei.com/about/", "description": "企業的資安幕僚，守住公司的營運與信任。魏得恩（Wilbur Wei，學術論文署名 Te-En Wei）是元智大學資訊工程學系助理教授，主持 M1RAGE Lab（代理人紅隊攻防實境實驗室），也是 AI 資安講師與 AI 資安顧問，提供演講、企業內訓、顧問合作與 AI 賦能轉型服務。", "jobTitle": "元智大學資訊工程學系助理教授", "hasOccupation": [{"@type": "Occupation", "name": "助理教授"}, {"@type": "Occupation", "name": "AI 資安講師與顧問"}], "worksFor": {"@type": "Organization", "@id": "https://www.cse.yzu.edu.tw/#organization", "name": "元智大學資訊工程學系", "url": "https://www.cse.yzu.edu.tw/", "parentOrganization": {"@type": "CollegeOrUniversity", "@id": "https://www.yzu.edu.tw/#organization", "name": "元智大學", "url": "https://www.yzu.edu.tw/"}}, "affiliation": [{"@type": "OrganizationRole", "roleName": "主持人", "affiliation": {"@type": "Organization", "@id": "https://wilburwei.com/lab/#organization", "name": "M1RAGE Lab", "alternateName": "代理人紅隊攻防實境實驗室", "url": "https://wilburwei.com/lab/"}}, {"@type": "OrganizationRole", "roleName": "名譽理事長", "affiliation": {"@type": "Organization", "@id": "https://twsmeisa.org/#organization", "name": "台灣中小企業資訊安全協會", "alternateName": ["TWSMEISA", "Taiwan Small and Medium Enterprise Information Security Association"], "url": "https://twsmeisa.org/"}}], "memberOf": [{"@type": "OrganizationRole", "roleName": "名譽理事長", "memberOf": {"@type": "Organization", "@id": "https://twsmeisa.org/#organization", "name": "台灣中小企業資訊安全協會", "alternateName": ["TWSMEISA", "Taiwan Small and Medium Enterprise Information Security Association"], "url": "https://twsmeisa.org/"}}, {"@type": "OrganizationRole", "roleName": "資安稽核委員", "memberOf": {"@type": "GovernmentOrganization", "@id": "https://www.mohw.gov.tw/#organization", "name": "衛生福利部", "url": "https://www.mohw.gov.tw/"}}], "knowsAbout": ["AI Agent 資安", "生成式 AI 資安", "LLM 威脅建模", "零信任架構", "Active Directory 資安", "AI 輔助資安防禦", "資安治理與 ISO 27001", "AI 賦能轉型", "企業流程優化"], "award": ["2022 R&D 100 Awards（全球百大科技研發獎）", "CISC 2026 最佳論文獎（AHAF）", "CISC 2026 佳作論文獎（HMELF）", "CISC 2025 佳作論文獎（STIE-ZTA）"], "email": "wilbur.wei.cyberai@gmail.com", "sameAs": ["https://www.cse.yzu.edu.tw/people/professor?name=Wilbur%20Wei", "https://www.linkedin.com/in/wilbur-d-wei-4ab923128", "https://wilburwei.com/lab/"]}, {"@type": "WebSite", "@id": "https://wilburwei.com/#website", "url": "https://wilburwei.com/", "name": "Wilbur Wei · AI Security", "alternateName": ["魏得恩 Wilbur Wei", "Wilbur Wei · 魏得恩"], "description": "企業的資安幕僚，守住公司的營運與信任。魏得恩 Wilbur Wei，元智大學資訊工程學系助理教授、AI 資安講師與顧問。提供 AI Agent 安全、零信任與資安治理的演講、企業內訓及顧問合作，並延伸至 AI 賦能轉型與企業流程優化。", "inLanguage": ["zh-Hant", "en"], "publisher": {"@id": "https://wilburwei.com/#person"}}, {"@type": "WebPage", "@id": "https://wilburwei.com/courses/autofa/#webpage", "url": "https://wilburwei.com/courses/autofa/", "name": "AutoFA 線上課程：從 pass rate 到 failure modes｜魏得恩 Wilbur Wei", "description": "AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。", "inLanguage": "zh-Hant", "isPartOf": {"@id": "https://wilburwei.com/#website"}, "about": {"@id": "https://wilburwei.com/#person"}, "mainEntity": {"@id": "https://wilburwei.com/courses/autofa/#course"}}, {"@type": "Course", "@id": "https://wilburwei.com/courses/autofa/#course", "name": "AutoFA 線上課程", "description": "繁體中文線上課程，用 NVIDIA 開源的 AutoFA（https://github.com/NVIDIA/AutoFA，research preview，非 production-ready）分析已完成的 evaluation traces，從 pass rate 到 failure modes 與可重跑的 detectors。課程由元智大學資訊工程學系助理教授、M1RAGE Lab 主持人魏得恩製作。", "url": "https://wilburwei.com/courses/autofa/", "inLanguage": "zh-Hant", "provider": {"@id": "https://wilburwei.com/#person"}, "author": {"@id": "https://wilburwei.com/#person"}, "teaches": ["為什麼只看 pass rate 不夠：AutoFA 是什麼", "輸入資料：completed evaluation runs 與 agent traces", "安裝與前置條件：uv、coding agent、LLM endpoint 與成本", "Top-down taxonomy classification：用已知 failure modes 分類", "Bottom-up discovery：發現新 failure modes 與可重跑的 detectors", "讀懂分析結果、做 targeted improvement、重跑驗證", "風險與限制：sandbox、敏感資料、共享 token 與授權"], "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "inLanguage": "zh-Hant", "instructor": {"@id": "https://wilburwei.com/#person"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://wilburwei.com/"}, {"@type": "ListItem", "position": 2, "name": "線上課程", "item": "https://wilburwei.com/courses/"}, {"@type": "ListItem", "position": 3, "name": "AutoFA 線上課程", "item": "https://wilburwei.com/courses/autofa/"}]}]}</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AutoFA 線上課程｜從 pass rate 到 failure modes</title>
+<meta name="description" content="繁體中文線上課程：用 NVIDIA AutoFA 分析 agent evaluation traces，分類已知 failure modes、發現新機制並建立可重跑的 detectors。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f2; --surface:#ffffff; --surface2:#eef2ea; --ink:#16201a; --muted:#526155;
+  --line:#d5ddd2; --accent:#4c8c00; --accent-ink:#ffffff; --accent-soft:#e6f2d8;
+  --warn-bg:#fff4d6; --warn-line:#d9a400; --warn-ink:#5c4300;
+  --danger-bg:#fdecec; --danger-line:#c0392b; --danger-ink:#6e1a12;
+  --code-bg:#101812; --code-ink:#d9f2c2; --chip:#eef2ea;
+  --shadow:0 10px 30px rgba(22,32,26,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d120e; --surface:#161d17; --surface2:#1d261e; --ink:#e8f0e6; --muted:#a7b8a5;
+    --line:#2c3a2d; --accent:#76b900; --accent-ink:#0d120e; --accent-soft:#22351a;
+    --warn-bg:#33290d; --warn-line:#d9a400; --warn-ink:#ffe08a;
+    --danger-bg:#38150f; --danger-line:#e0654f; --danger-ink:#ffb4a3;
+    --code-bg:#080c09; --code-ink:#cdeeb0; --chip:#1d261e;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.75;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary{min-height:2.5rem}
+a{color:var(--accent);text-underline-offset:3px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;background:var(--chip);padding:.08em .35em;border-radius:5px;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 8px}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);
+  border-radius:999px;padding:2px 14px;font-size:.85rem;font-weight:700}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.25;margin:16px 0 10px;font-weight:900}
+.lede{font-size:1.12rem;color:var(--muted);max-width:46em;margin:0 0 20px}
+.notice{border:1.5px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);
+  border-radius:14px;padding:14px 18px;margin:14px 0}
+.notice strong{font-weight:900}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.meta{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.92rem}
+.meta b{color:var(--accent)}
+.progress-shell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0;box-shadow:var(--shadow)}
+.progress-bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .4s ease}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:70px}
+nav.toc{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+nav.toc h2{font-size:1rem;margin:2px 6px 10px}
+nav.toc a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.45}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc a .done-mark{color:var(--accent);font-weight:900}
+section.lesson,section.tool{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:30px clamp(18px,4vw,40px);margin:0 0 26px;box-shadow:var(--shadow)}
+.lesson-tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:900;
+  border-radius:8px;padding:1px 12px;font-size:.88rem}
+h2.lesson-title{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.35;margin:12px 0 6px;font-weight:900}
+h3{font-size:1.15rem;margin:26px 0 8px;font-weight:800}
+p{margin:10px 0}
+ul,ol{margin:8px 0 14px;padding-left:1.4em}
+li{margin:5px 0}
+.objectives{background:var(--accent-soft);border-radius:14px;padding:14px 20px;margin:16px 0}
+.objectives h3{margin-top:2px}
+.callout{border-left:5px solid var(--accent);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 18px;margin:16px 0}
+.danger{border:1.5px solid var(--danger-line);background:var(--danger-bg);color:var(--danger-ink);border-radius:14px;padding:14px 18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.codeblock{position:relative;background:var(--code-bg);border-radius:14px;margin:14px 0;overflow:hidden}
+.codeblock pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--code-ink);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86rem;line-height:1.65}
+.codeblock pre code{background:none;padding:0;color:inherit}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--accent-ink);
+  border:none;border-radius:9px;padding:6px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem}
+.copy-btn:hover{filter:brightness(1.1)}
+.keypoints{border:1.5px dashed var(--accent);border-radius:14px;padding:14px 20px;margin:20px 0}
+.keypoints h3{margin-top:2px;color:var(--accent)}
+.quiz{margin:20px 0 6px}
+.quiz h3{margin-bottom:4px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--bg)}
+.q p.qtext{font-weight:700;margin-top:0}
+.q .opts{display:grid;gap:8px}
+.q button.opt{text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:11px;padding:10px 14px;cursor:pointer;font-family:inherit;font-size:.98rem;line-height:1.55}
+.q button.opt:hover{border-color:var(--accent)}
+.q button.opt.correct{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.q button.opt.wrong{border-color:var(--danger-line);background:var(--danger-bg)}
+.q .explain{display:none;margin-top:10px;font-size:.95rem;color:var(--muted)}
+.q .explain.show{display:block}
+.complete-btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
+  padding:11px 22px;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:14px}
+.complete-btn[disabled]{opacity:.55;cursor:default}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.pill-btn{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 18px;cursor:pointer;font-family:inherit;font-size:.96rem;font-weight:600}
+.pill-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--bg);margin:12px 0}
+.trace-card{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--bg);margin:14px 0}
+.trace-card .trace-body{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86rem;line-height:1.7;
+  background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback{margin-top:10px;font-size:.97rem;display:none}
+.feedback.show{display:block}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;margin:14px 0}
+.slider-row label{font-weight:700}
+.slider-row output{font-family:"JetBrains Mono",monospace;font-weight:600}
+input[type="range"]{grid-column:1/-1;width:100%;accent-color:var(--accent);height:36px}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.metric-box{background:var(--surface2);border-radius:14px;padding:14px;text-align:center}
+.metric-box .num{font-size:1.7rem;font-weight:900;color:var(--accent);line-height:1.2}
+.metric-box .lbl{font-size:.88rem;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px 11px 44px;position:relative;margin:9px 0}
+.checklist li::before{content:"☐";position:absolute;left:15px;top:9px;font-size:1.1rem;color:var(--accent)}
+.sources{font-size:.95rem}
+.sources li{margin:7px 0;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:.92rem;padding:10px 0 60px}
+.small{font-size:.92rem;color:var(--muted)}
+.layout>*{min-width:0}
+main{min-width:0}
+th,td{overflow-wrap:anywhere}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{max-width:100%}
+  nav.toc a{overflow-wrap:anywhere}
+  nav.toc{position:static}
+  nav.toc .toc-links{display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc a{border:1px solid var(--line);padding:8px 12px}
+  table{font-size:.9rem}
+  th,td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">NVIDIA 開源專案 · 繁體中文課程</span>
+  <h1>AutoFA 線上課程<br>從 pass rate 到 failure modes</h1>
+  <p class="lede">分數只告訴你 agent「失敗了」，不告訴你「為什麼失敗」。這門課帶你用 NVIDIA AutoFA 讀完已完成的 evaluation runs：先篩掉作弊的 rollouts，再用 top-down taxonomy 分類已知失敗模式、用 bottom-up discovery 挖出未知機制，最後把發現變成可重跑的 Python detectors 與可累積的 failure library。</p>
+  <div class="notice"><strong>Research preview，請先讀這段：</strong>AutoFA 目前是研究預覽版，官方明言<strong>尚未 production-ready</strong>，程式、設定與輸出格式可能變動且不保證向後相容；分析結果由 AI agents 產生，可能不完整或不正確，採取行動前務必人工複核。本課指令依官方 repo 文件於 2026-12-18 查證，使用前請再對照你手邊版本的 README。</div>
+  <div class="notice"><strong>學習進度不儲存：</strong>本頁是靜態課程頁，測驗作答、完成標記與練習結果只保留在當次開啟期間，<strong>重新整理後會重新開始</strong>。建議一次上完，或自行記錄測驗與清單結果。</div>
+  <div class="meta-row">
+    <span class="meta"><b>7</b> 課</span>
+    <span class="meta">每課含學習目標、可複製範例、重點整理與 <b>3 題測驗</b></span>
+    <span class="meta">互動工具：<b>工作流程探索器</b>、<b>trace 分類練習</b>、<b>detector 指標模擬器</b></span>
+    <span class="meta">適合：做 agent evaluation、想把失敗變成改進清單的人</span>
+  </div>
+  <div class="progress-shell" aria-live="polite">
+    <div><strong>本次學習進度：</strong><span id="progress-text">已完成 0 / 7 課</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="課程地圖">
+  <h2>課程地圖</h2>
+  <div class="toc-links">
+    <a href="#lesson1">1. 為什麼只看 pass rate 不夠 <span class="done-mark" data-done="1"></span></a>
+    <a href="#lesson2">2. 輸入資料：runs 與 traces <span class="done-mark" data-done="2"></span></a>
+    <a href="#lesson3">3. 安裝與前置條件 <span class="done-mark" data-done="3"></span></a>
+    <a href="#lesson4">4. Top-down taxonomy 分類 <span class="done-mark" data-done="4"></span></a>
+    <a href="#lesson5">5. Bottom-up discovery 與 detectors <span class="done-mark" data-done="5"></span></a>
+    <a href="#lesson6">6. 讀懂結果、改進與驗證 <span class="done-mark" data-done="6"></span></a>
+    <a href="#lesson7">7. 風險、限制與授權 <span class="done-mark" data-done="7"></span></a>
+    <a href="#tools">互動工具與實作清單</a>
+    <a href="#sources">來源連結</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ LESSON 1 ============ -->
+<section class="lesson" id="lesson1">
+  <span class="lesson-tag">第 1 課</span>
+  <h2 class="lesson-title">為什麼只看 pass rate 不夠：AutoFA 是什麼</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>說清楚 pass rate／reward 回答不了什麼問題</li>
+    <li>分辨 AutoFA 的五個 workflows 各自回答什麼問題</li>
+    <li>理解 top-down 與 bottom-up 兩種「鏡頭」為什麼要一起用</li>
+  </ul></div>
+
+  <p>官方 README 的開場白很精準：<em>「A reward tells you that an agent failed, not why.」</em>一個 benchmark 跑完，你拿到 pass rate 62%。下一步呢？是模型推理不行、工具用錯、harness 把 context 截斷、還是 grader 本身把正確答案判錯？只看分數，這四種完全不同的問題長得一模一樣，你只能憑感覺亂改。</p>
+  <p><strong>AutoFA</strong>（Automated Failure Analysis）是 NVIDIA 開源的 failure analysis toolkit，專門讀<strong>已完成的</strong> evaluation runs，解釋 agent 為什麼失敗。它<strong>不會幫你跑 evaluation</strong>——它分析的是你已經跑完、留下了 traces 的結果。分析對象同時涵蓋「模型」與「agent harness」（承載模型的框架，例如工具呼叫、context 管理、prompt 組裝），因為失敗常常不是模型一個人的錯。</p>
+
+  <h3>五個 workflows，五個問題</h3>
+  <table>
+    <tr><th>Workflow</th><th>回答的問題</th><th>怎麼啟動</th></tr>
+    <tr><td><strong>Preflight check：cheating</strong>（最先跑）</td><td>agent 有沒有偷看答案、竄改 grader 來「作弊」？</td><td><code>autofa preflight cheating</code></td></tr>
+    <tr><td><strong>Failure discovery</strong>（bottom-up）</td><td>這批失敗背後有哪些反覆出現的機制？各解釋多少 rollouts？</td><td>主選單 <strong>New analysis</strong> 或 <code>autofa run</code></td></tr>
+    <tr><td><strong>Efficiency metrics</strong></td><td>答對與答錯的 rollouts 在 tokens、context、turns、工具使用與成本上有什麼差異？</td><td>Analysis settings &gt; Analyses to run</td></tr>
+    <tr><td><strong>Taxonomy classification</strong>（top-down）</td><td>每個失敗 rollout 屬於哪一個已知 failure mode？</td><td>主選單 <strong>Classify failures by taxonomy</strong> 或 <code>autofa classify</code></td></tr>
+    <tr><td><strong>Rubric detection</strong></td><td>某個版本化的行為判準是否出現在 traces 裡（與成敗無關）？</td><td><code>autofa detect</code></td></tr>
+  </table>
+
+  <h3>兩個鏡頭，一張全圖</h3>
+  <p>AutoFA 的核心設計是讓兩種分析在同一份資料上平行進行：</p>
+  <table>
+    <tr><th></th><th>Failure discovery（bottom-up）</th><th>Taxonomy classification（top-down）</th></tr>
+    <tr><td>方向</td><td>模式從資料中浮現</td><td>失敗被對應到已知類別</td></tr>
+    <tr><td>問題</td><td>「這次到底什麼一直出錯？」</td><td>「失敗如何分布在已知模式上？」</td></tr>
+    <tr><td>產出</td><td>可重用的 Python detectors，附 coverage 與證據</td><td>每個 rollout 一個 failure mode，附引用的 events</td></tr>
+    <tr><td>最適合</td><td>新 benchmark、未知機制、做 regression detectors</td><td>跨模型、跨 harness、跨 runs 的可比分布</td></tr>
+  </table>
+  <p>兩者還能互相餵養：拿一個 taxonomy 類別當 cohort 深入 discovery，或讓 discovery 挖出 taxonomy 沒預料到的新機制。最後所有發現累積成 <strong>failure library</strong>（知識庫）：failure cards、原始 traces、高亮證據都能在本地瀏覽，detectors 能發布並在新 runs 上重用——這就是專案描述說的 <em>reusable knowledge bank</em>。</p>
+
+  <div class="callout"><strong>先想一個情境（課程虛構範例）：</strong>你的 coding agent 在 200 題裡通過 124 題。AutoFA 可能告訴你：30 題是「重試同一個失敗指令而不診斷錯誤」、18 題其實是 grader 拒絕了等價的正確答案、12 題是 harness 截斷了關鍵 tool output。三種問題、三個負責人、三種修法——這就是 failure analysis 的價值。</div>
+
+  <h3>可複製範例：先看官方文件地圖</h3>
+  <p>還沒安裝前，先把官方文件入口存起來（本課所有指令都出自這些文件）：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>https://github.com/NVIDIA/AutoFA          # README：quick start、workflows、限制
+docs/glossary.md                          # 術語表：rollout、trace、detector…
+docs/workflows.md                         # Running an analysis / batch runs
+docs/taxonomy-classification.md           # top-down 分類
+docs/detectors.md                         # detectors 與 helpers
+docs/cheating-check.md                    # preflight 作弊檢查
+SECURITY.md                               # 安全邊界（第 7 課必讀）</code></pre></div>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>Reward 只說「失敗了」，AutoFA 回答「為什麼失敗、是誰的錯、佔多少」。</li>
+    <li>AutoFA 分析已完成的 runs，不負責執行 evaluation。</li>
+    <li>五個 workflows：preflight（作弊篩檢）、discovery、efficiency、taxonomy 分類、rubric detection。</li>
+    <li>Discovery 產出可重跑的 detectors；分類產出可跨 run 比較的分布；兩者互補。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="1"></div>
+  <button class="complete-btn" type="button" data-complete="1">標記第 1 課完成</button>
+</section>
+
+<!-- ============ LESSON 2 ============ -->
+<section class="lesson" id="lesson2">
+  <span class="lesson-tag">第 2 課</span>
+  <h2 class="lesson-title">輸入資料：completed evaluation runs 與 agent traces</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>分辨 task、rollout、trace、dataset 等核心術語</li>
+    <li>知道三種輸入來源：NeMo Gym、Harbor、EvalRDL，以及相容格式</li>
+    <li>用 repo 內建範例 runs 在沒有自己資料時先練手</li>
+  </ul></div>
+
+  <h3>先把術語講清楚</h3>
+  <table>
+    <tr><th>術語</th><th>意思</th></tr>
+    <tr><td><strong>Evaluation run</strong></td><td>一次已完成的 benchmark 執行，AutoFA 讀的單位。它不會啟動 evaluation。</td></tr>
+    <tr><td><strong>Task</strong></td><td>一道 benchmark 題目；一題可以有多次嘗試。</td></tr>
+    <tr><td><strong>Rollout</strong></td><td>agent 對一題的一次嘗試，含 trace、reward 與 grader 證據。預設「失敗 rollout」指健康、有分數且 <code>reward &lt;= 0</code> 者。</td></tr>
+    <tr><td><strong>Trace</strong></td><td>一次 rollout 的事件紀錄：messages、tool calls、tool results 與 metadata。</td></tr>
+    <tr><td><strong>Dataset / selection / cohort</strong></td><td>一次分析實際讀的 rollouts 集合；selection 是用 filter 存下、可重用的子集；cohort 是 discovery 評分 detectors 的集合（例如失敗＋成功對照組）。</td></tr>
+    <tr><td><strong>Failure mode</strong></td><td>反覆出現的失敗原因，含簡短 description 與 mechanism（因果解釋：為什麼會失敗，不只是做了什麼）。</td></tr>
+  </table>
+
+  <h3>三種正式輸入來源</h3>
+  <ul>
+    <li><strong>本地 NeMo Gym runs</strong>：選完整的 run 資料夾，保留設定、logs 與附屬檔案。AutoFA 會匯入成不可變的 EvalRDL snapshot 放在 <code>~/.autofa/sources/</code>。</li>
+    <li><strong>本地 Harbor runs</strong>：同上，選完整資料夾。辨識靠明確的 framework 設定或 log 特徵；空的已設定 run 也能辨識，但一般 metadata 或混雜的下載資料夾不算。</li>
+    <li><strong>遠端 EvalRDL runs</strong>：連到 EvalRDL server 後可瀏覽 run 清單（model、benchmark、harness、rollout 數、日期…），下載 export 到 <code>~/.autofa/converted/remote/</code>。</li>
+  </ul>
+  <p>另外，failure discovery 還相容既有的 AutoFA／leaderboard <strong>Parquet</strong> 與獨立的 trajectory <strong>JSONL</strong>；但這類輸入沒有 canonical EvalRDL tables，<strong>不能跑 efficiency metrics</strong>，記得關掉該分析。</p>
+  <div class="callout"><strong>證據邊界要注意：</strong>grader／verdict 的 lanes 與 grader 模型的呼叫不會進入 detector 可見的 trajectory——AutoFA 刻意不讓分析「偷看答案」。缺失的證據會被明確標記，不會被臆測補上。</div>
+
+  <h3>沒有自己的資料？用內建範例</h3>
+  <p>Repo 附了三個 LiveCodeBench 範例 runs（<code>thinkingmachines/Inkling-Small</code>、<code>zai-org/GLM-5.3-Flash</code>、<code>nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</code>）。最省事的入門方式是直接下載現成的範例報告 HTML 打開看，不必跑任何分析；想實跑再解壓 rollout archives。官方 tutorial 的指令如下（在 repo 根目錄執行）：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code># 前置：需要 zstd 解壓範例 archives
+brew install zstd
+uv sync --python 3.12 --inexact
+codex login status        # 需要時執行 codex login
+
+mkdir -p eval_data/uncompressed
+zstd -dc eval_data/inkling.tar.zst | tar -xf - -C eval_data/uncompressed
+zstd -dc eval_data/glm.tar.zst     | tar -xf - -C eval_data/uncompressed
+zstd -dc eval_data/super.tar.zst   | tar -xf - -C eval_data/uncompressed</code></pre></div>
+  <div class="notice"><strong>成本警告（官方原文提醒）：</strong>範例的執行指令「can make thousands of Codex model calls」——可能產生數千次模型呼叫。先看現成報告、確認額度與預算，再決定要不要實跑（第 3 課談成本）。</div>
+  <p>範例報告也示範了怎麼讀結果：例如「Valid equivalent answer rejected」（等價正確答案被拒）在兩個模型上都出現，指向 benchmark grader 的問題而非模型；「No supported failure category」佔比不低，則顯示方法本身還有覆蓋不到的未知模式。這些是診斷視圖，<strong>不是模型排名或整體準確率</strong>。</p>
+
+  <h3>挑選 rollouts：prepare 與 filters</h3>
+  <p><code>autofa prepare</code> 建立可重用的 rollout selection，讓多個 workflows 用同一批資料：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>uv run --python 3.12 autofa prepare                          # 互動挑選
+uv run --python 3.12 autofa prepare --api-run &lt;run_uuid&gt;     # 遠端 EvalRDL run
+uv run --python 3.12 autofa prepare --model &lt;model&gt; --benchmark &lt;benchmark&gt; --latest 5
+uv run --python 3.12 autofa prepare --input ./gym-run --reward '&lt;=0' --per-run 10
+uv run --python 3.12 autofa prepare --input &lt;selection_id&gt;   # 重用已存 selection</code></pre></div>
+  <p class="small">註：文件中的 <code>autofa</code> 指令，從 checkout 執行時前面加 <code>uv run --python 3.12</code>（README quick start 亦有 <code>uv run --no-sync autofa</code> 寫法）。<code>--reward</code> 可重複使用並以 AND 結合，例如 <code>--reward '&gt;=0' --reward '&lt;1'</code> 挑部分分數；<code>--sample random --seed N</code> 讓隨機抽樣可重現；<code>--dry-run</code> 只看數量不下載。</p>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>輸入是「已完成的 evaluation runs」；rollout 是分析的最小單位，trace 是它的事件紀錄。</li>
+    <li>正式來源：本地 NeMo Gym／Harbor 資料夾、遠端 EvalRDL；Parquet／JSONL 相容但不能跑 efficiency。</li>
+    <li>沒資料先看內建範例報告；實跑範例可能產生數千次模型呼叫。</li>
+    <li><code>autofa prepare</code> 把挑選結果存成 selection，跨 workflow 重用同一批 rollouts。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="2"></div>
+  <button class="complete-btn" type="button" data-complete="2">標記第 2 課完成</button>
+</section>
+
+<!-- ============ LESSON 3 ============ -->
+<section class="lesson" id="lesson3">
+  <span class="lesson-tag">第 3 課</span>
+  <h2 class="lesson-title">安裝與前置條件：uv、coding agent、LLM endpoint 與成本</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>完成 clone 與環境安裝，知道兩種使用方式怎麼選</li>
+    <li>理解三個模型角色（harness、judge、detector endpoint）各自需要什麼憑證</li>
+    <li>在跑之前先想清楚推論成本與資料外送範圍</li>
+  </ul></div>
+
+  <h3>前置條件</h3>
+  <ul>
+    <li><strong><code>uv</code></strong>：Python 環境與套件管理（AutoFA 用 Python 3.12，<code>uv run</code> 需要時會自動安裝）。</li>
+    <li><strong>已登入的 Claude Code 或 Codex CLI</strong>：discovery 由 coding agent 驅動——它讀 traces、提出假設、寫 detectors。README quick start 寫明需要其中之一已登入（細節見下方憑證說明，Codex 另有 endpoint 模式）。</li>
+    <li><strong>自己的模型存取</strong>：discovery 與 model-based judging 需要你自備模型；被選中的 trace 內容會送到你設定的 providers。</li>
+  </ul>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>git clone https://github.com/NVIDIA/AutoFA.git
+cd AutoFA</code></pre></div>
+
+  <h3>方式 A：交給你的 coding agent（官方推薦）</h3>
+  <p>在 Claude Code 或 Codex 裡打開這個 checkout，直接描述目標：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>Read AGENTS.md, set up AutoFA, and analyze these runs: &lt;links or paths&gt;.
+Aim for eight supported failure modes with high combined recall by end of day.</code></pre></div>
+  <p>Agent 會依 repo 的 <code>AGENTS.md</code> 與內建 <code>autofa-driver</code> skill 完成安裝、註冊 driver，並接著擔任分析駕駛：協助選模型與 effort、挑 workflow、監控進度、彙整發現與下一步。省略分析目標就只做 setup。之後可直接用 <code>/autofa-driver</code>（Claude Code）或 <code>$autofa-driver</code>（Codex）喚起。選配的 readers（LibreOffice、音訊／影片支援）安裝前 agent 會先問你。</p>
+
+  <h3>方式 B：自己跑</h3>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>uv sync --python 3.12 --inexact
+uv run --no-sync autofa</code></pre></div>
+  <p>主選單選 <strong>New analysis</strong>（discovery，可加 efficiency 與 preflight）、<strong>Classify failures by taxonomy</strong>（top-down 分類）或 <strong>Explore failure library</strong>（瀏覽已存結果）。無人值守或要可重現時，把整個工作寫成 YAML 用 batch mode：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>uv run --no-sync autofa run --config examples/run-configs/frontier-23859c40d27a4c84.yaml</code></pre></div>
+  <p class="small">Batch 前記得把範例裡的 placeholder <code>source.evalrdl_url</code> 換成你的 server／run URL，或改用 <code>source.local_folder</code> 指向本地 NeMo Gym／Harbor run。結果存在 <code>~/.autofa/runs/&lt;run-id&gt;/</code>；中斷後用 <code>uv run --python 3.12 autofa resume --run &lt;run-id&gt;</code> 續跑。AutoFA 會自動啟動本地 dashboard，開啟它印出的 <strong>Library</strong> 連結（預設 <code>http://127.0.0.1:8765</code>）瀏覽 failure cards 與 traces；所有結果持久化在 <code>~/.autofa/</code>。</p>
+
+  <h3>三個模型角色與憑證</h3>
+  <p>在 <strong>Settings &gt; LLM endpoints</strong>（或 <code>autofa settings</code>）設定三個角色，別混為一談：</p>
+  <table>
+    <tr><th>角色</th><th>做什麼</th><th>憑證</th></tr>
+    <tr><td><strong>AutoFA harness</strong></td><td>跑 discovery、寫 detectors（Claude Code 或 Codex）</td><td>Claude Code 用自己的登入；Codex 預設 endpoint 模式重用 detector endpoint、不需 <code>codex login</code>，也可設 <code>codex_auth = "login"</code> 用帳號登入</td></tr>
+    <tr><td><strong>Judge endpoint</strong></td><td>檢查 detector 行為、跑 agentic taxonomy passes</td><td>所選 harness 的認證</td></tr>
+    <tr><td><strong>Detector LLM endpoint</strong></td><td>detectors 內部的 LLM 呼叫（OpenAI-compatible endpoint）</td><td>你在 Settings 設定的 URL／model／key 變數；AutoFA <strong>沒有內建</strong> detector endpoint</td></tr>
+  </table>
+  <p>需要 key 時，依 README 把它存成專案 <code>.env</code> 裡的 <code>LLM_API_KEY</code>（也可放 <code>~/.autofa/.env</code> 跨 checkout 共用）；設定檔 <code>autofa.toml</code> 裡只寫「變數名稱」不寫秘密本身。手動設定的範例（把 URL 與 model 換成你 endpoint 實際提供的）：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code># .env（不要進 Git；共用檔建議 chmod 600 ~/.autofa/.env）
+LLM_API_KEY=&lt;your-key&gt;
+
+# autofa.toml
+feature_base_url = "https://your-gateway.example/v1"
+feature_api_key_env = "LLM_API_KEY"
+feature_model = "your-provider/model-id"
+judge_model = "your-provider/classifier-model-id"</code></pre></div>
+  <p class="small">本地 server 也可以：Detector LLM endpoint 選 <strong>Local server</strong> 預設 <code>http://localhost:8000/v1</code>、不需 key，但 vLLM／SGLang 要自己先啟動並填 served model ID。預設 <code>require_llm_detectors = true</code>：endpoint 不可用時 discovery 會在分析前停下來，而不是默默降級。</p>
+
+  <h3>成本：先講清楚再開跑</h3>
+  <ul>
+    <li>Discovery、judging、LLM detectors 都會產生模型呼叫；範例 tutorial 明言可能達<strong>數千次</strong>。跑之前先定目標（例如幾個 supported failure modes）、輪數與預算上限。</li>
+    <li>用 <code>uv run autofa supervise cost --run RUN_ID</code> 查看已記錄的用量：token 數、reported／estimated USD、依 round／role／model 分組。它是帳本不是發票——缺失的用量會標 unknown，不會被當成免費。</li>
+    <li>Efficiency report 裡的成本若用的是 stand-in 價格會標 <strong>Simulated cost</strong>，只能比較、不是 provider 帳單；要真實費率得在 <code>autofa.toml</code> 的 <code>efficiency_model_prices</code> 填你查證過的價格。</li>
+    <li>資料面：被選中的 trace 內容會送到你設定的 model providers。跑之前確認 provider 的資料政策與你的資料授權（第 7 課詳談）。</li>
+  </ul>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>需要 <code>uv</code>＋Claude Code 或 Codex CLI＋自備模型存取；方式 A 交給 agent、方式 B 自己跑選單或 batch YAML。</li>
+    <li>Harness、judge、detector endpoint 是三個不同角色；key 放 <code>.env</code>，設定檔只寫變數名。</li>
+    <li>AutoFA 沒有內建 detector endpoint；endpoint 不可用時預設直接停，不假裝分析。</li>
+    <li>先定預算再跑，用 <code>supervise cost</code> 查帳；Simulated cost 不是帳單。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="3"></div>
+  <button class="complete-btn" type="button" data-complete="3">標記第 3 課完成</button>
+</section>
+<!-- ============ LESSON 4 ============ -->
+<section class="lesson" id="lesson4">
+  <span class="lesson-tag">第 4 課</span>
+  <h2 class="lesson-title">Top-down taxonomy classification：用已知 failure modes 分類</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>用 <code>autofa classify</code> 把每個失敗 rollout 對應到一個已知 failure mode</li>
+    <li>理解 model fault 與 harness fault 的區分為什麼重要</li>
+    <li>依預算與準確度選 pass setup（LLM／agentic、單／雙 pass）</li>
+  </ul></div>
+
+  <p>Taxonomy classification 是 top-down 鏡頭：judge 讀每個失敗 rollout 的 trace 與 grader 證據，從<strong>固定 taxonomy</strong> 裡選<strong>恰好一個</strong> failure mode，並引用支持的 events。產出是 JSONL 結果＋可離線打開的 HTML report。它的價值在「可比性」：同一套類別套在不同模型、harness、runs 上，你能回答「換了模型之後，失敗分布怎麼變」。</p>
+  <p>內建 taxonomy 區分 <strong>model faults</strong>（模型本身的推理／判斷問題）與 <strong>harness faults</strong>（框架、工具、環境、grader 側的問題）。它源自 Scale AI 的論文 <em>Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures</em>；<code>taxonomy_v0.json</code> 保留論文 Appendix B，預設的 <code>taxonomy_v1.json</code> 依 AutoFA 分類報告與人工分析再精修。想用自己的分類可用 <code>--taxonomy FILE</code> 替換。</p>
+
+  <h3>基本指令</h3>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>uv run --python 3.12 autofa classify                                  # 互動挑 runs 與數量
+uv run --python 3.12 autofa classify --input ./eval-results           # 本地 NeMo Gym / Harbor run
+uv run --python 3.12 autofa classify --api-run RUN_UUID --all         # 遠端 run 的全部失敗
+uv run --python 3.12 autofa classify --input SELECTION_ID             # 重用已存 selection
+uv run --python 3.12 autofa classify report results.jsonl more/       # 重建 report</code></pre></div>
+  <ul>
+    <li>預設分類健康、有分數且 <code>reward &lt;= 0</code> 的 rollouts；部分分數的 benchmark 要用 <code>--reward</code> 明確給門檻（例如 <code>--reward '&lt;1'</code>），沒給時 AutoFA 會警告。</li>
+    <li>新 run 預設每 run 隨機抽 10 個失敗；<code>--per-run N</code> 改數量、<code>--all</code> 全部分類、<code>--seed N</code> 讓抽樣可重現、<code>--dry-run</code> 只看數量不下載也不呼叫 judge。</li>
+    <li>先小量試跑再放大：judge 在下載前會先用一次小呼叫檢查 endpoint 是否可用。</li>
+  </ul>
+
+  <h3>Judge 看到什麼、看不到什麼</h3>
+  <ul>
+    <li>Judge 讀 trace（messages、tool calls、results）與 grader 記錄；但 golden／reference patches <strong>永遠不會</strong>加入 judge 證據——分類不能靠偷看標準答案。</li>
+    <li>長 traces 切成重疊 windows 依序判斷；<code>--window-max-chars</code> 預設 512,000 字元，judge context 小時可調小（例如 32,000）。</li>
+    <li>缺證據會被記錄而非臆測：每筆結果有 <code>evidence_receipt</code> 標明 trace／verifier／artifacts／raw_outcome 各是 included 還是 absent；grader 只給分數沒給原因時標 <code>outcome_cause_unavailable</code>，judge 可以棄權；沒有可用 trace 或 task 時直接標 <code>needs_evidence</code> 不呼叫 judge。</li>
+  </ul>
+
+  <h3>Pass setup：預算與準確度的取捨</h3>
+  <table>
+    <tr><th>組合</th><th>指令</th><th>適合</th></tr>
+    <tr><td>LLM only</td><td><code>--first-pass llm --second-pass off</code></td><td>最省，先看大致分布</td></tr>
+    <tr><td>LLM + LLM review（預設）</td><td><code>--first-pass llm --second-pass llm</code></td><td>預算友善的預設，含 multimodal benchmark</td></tr>
+    <tr><td>LLM + agentic review</td><td><code>--first-pass llm --second-pass agentic</code></td><td>第一 pass 便宜、第二 pass 深查</td></tr>
+    <tr><td>Agentic only</td><td><code>--first-pass agentic --second-pass off</code></td><td>coding／工具密集 traces，準確度優先</td></tr>
+    <tr><td>Agentic + LLM／agentic review</td><td><code>--first-pass agentic --second-pass llm</code>（或 <code>agentic</code>）</td><td>預期增益值得額外成本時</td></tr>
+  </table>
+  <p><strong>LLM pass</strong> 把證據送 HTTP judge（<code>judge_model</code>）；<strong>agentic pass</strong> 啟動受限的 harness session（Judge endpoint 的 Claude Code 或 Codex），能搜尋 trace、追 tool call 到 result、檢查引用範圍，但<strong>沒有一般檔案系統存取、也不能改任何東西</strong>。第二 pass 可以確認、更改或撤回第一 pass 的答案，最終每 rollout 仍恰好一個 failure mode。官方提醒：agentic 結果是「有充分支持的假設」，<strong>不是 gold labels</strong>。</p>
+  <p>常用調整：<code>--judge-model MODEL</code> 覆寫所有 LLM pass 的模型；<code>--workers</code> 控制平行 judge 呼叫數（預設 4）；<code>--timeout</code> 控制單次 HTTP judge 等待（預設 300 秒，失敗重試三次）。重跑時 <code>--resume</code> 跳過已用相同 taxonomy 與 judge 分類過的 rollouts，<code>--cache DIR</code> 讓多個 judges 看同一份證據。</p>
+
+  <h3>產出檔案</h3>
+  <p>結果寫到 selection 資料夾的 <code>taxonomy_classifications.jsonl</code>（或 <code>--output</code> 指定），旁邊有 <code>.manifest.json</code>（用了哪些 runs／rollouts、taxonomy、judge 設定與結果 hash）與 <code>.html</code> 離線 report。一個 taxonomy＋judge 組合用一個 JSONL，換組合就換 <code>--output</code>，不要混寫。</p>
+
+  <div class="callout"><strong>和 discovery 的銜接：</strong>分類完發現某個類別特別大，就把那個 bucket 當 cohort 餵給 discovery 深挖（<code>autofa prepare --input ./taxonomy-results --group accepted --label &lt;LABEL&gt;</code> 可挑出該標籤的已接受分類）。反過來，discovery 挖到的新機制，是未來 taxonomy 演進的候選。</div>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>每個失敗 rollout 恰好一個已知 failure mode，附引用證據；價值在跨 run 可比的分布。</li>
+    <li>Taxonomy 區分 model fault 與 harness fault——先分清是誰的錯，再談修法。</li>
+    <li>Judge 看不到 golden patch；缺證據會標記、可以棄權，不臆測。</li>
+    <li>預設 LLM+LLM 最省；agentic 對工具密集 traces 較準但較貴，結果仍是假設不是真值。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="4"></div>
+  <button class="complete-btn" type="button" data-complete="4">標記第 4 課完成</button>
+</section>
+
+<!-- ============ LESSON 5 ============ -->
+<section class="lesson" id="lesson5">
+  <span class="lesson-tag">第 5 課</span>
+  <h2 class="lesson-title">Bottom-up discovery：發現新 failure modes 與可重跑的 detectors</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>理解 discovery 的一輪（round）如何運作：抽樣、假設、寫 detector、評分、複核</li>
+    <li>分辨 failure mode、detector、helper 三個概念</li>
+    <li>看懂 coverage、precision、detector adherence 等評分指標</li>
+  </ul></div>
+
+  <p>Discovery 是 bottom-up 鏡頭：Claude Code 或 Codex 作為 discovery agent，讀失敗 rollouts、提出反覆出現的失敗機制假設、寫成可重用的 Python detectors，AutoFA 立即評分並由獨立的 behavior judge 複核。產出不是一份看完就丟的報告，而是一座累積的 <strong>failure library</strong>——detectors 之後能在新 runs 上重跑，當 regression 檢查用。</p>
+
+  <h3>三個核心概念</h3>
+  <table>
+    <tr><th>概念</th><th>是什麼</th></tr>
+    <tr><td><strong>Failure mode</strong></td><td>反覆出現的「為什麼失敗」：行為模式＋mechanism 因果敘事。例如「重試同一個失敗指令而不診斷錯誤」。它不是程式碼。</td></tr>
+    <tr><td><strong>Detector</strong></td><td>可重用的 Python 程式 <code>detect(item) -&gt; bool</code>（regex、解析、LLM 呼叫可組合），標記展現該 failure mode 的 rollouts，附 description、mechanism 與分數，存在 <code>library.json</code>。</td></tr>
+    <tr><td><strong>Helper</strong></td><td>普通的可重用函數（解析 tool calls、擷取段落…），有自己的 catalog、<strong>沒有 detector 分數</strong>，也不主張任何失敗。LLM 判斷屬於使用它的 detector。</td></tr>
+  </table>
+  <p>官方文件給的 detector 骨架（節錄改寫自 docs/detectors.md，展示 helper＋LLM 判斷的組合方式）：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>def detect(item, llm_client=None):
+    candidates = helpers.call("candidates", item)
+    if candidates["status"] != "ok" or not candidates["complete"]:
+        library.abstain("required evidence is unavailable or incomplete")
+    if not candidates["value"]:
+        return False
+    evidence = helpers.render_passages(candidates, max_chars=12000)
+    if not evidence["complete"]:
+        library.abstain("candidate evidence exceeds the verifier budget")
+    if llm_client is None or not getattr(llm_client, "available", True):
+        library.abstain("LLM endpoint is unavailable")
+    reply = llm_client.classify_options(
+        evidence["text"], "Does the quoted evidence show the specific target behavior?",
+        options=["yes", "no", "insufficient_evidence"],
+        focus="full", max_chars=evidence["budget_chars"],
+    )
+    if reply == "insufficient_evidence":
+        library.abstain("verifier could not decide")
+    return reply == "yes"</code></pre></div>
+  <p class="small">注意 <code>library.abstain(...)</code>：證據不足時 detector 明確棄權，棄權與「判定為否」分開統計，不會被偷偷算成負例。這是讀分數時要留意的誠實設計。</p>
+
+  <h3>一輪 discovery 發生什麼事</h3>
+  <ol>
+    <li><strong>抽樣與假設</strong>：agent 從 traces 抽樣，提出有可觀察證據條件支持的機制假設。</li>
+    <li><strong>實作 candidate detector</strong>：寫程式碼，並用檢視過的正例與對照負例檢查。</li>
+    <li><strong>評分</strong>：AutoFA 在 cohort（失敗＋成功對照）上評分，給 keep／rewrite／drop 的回饋。</li>
+    <li><strong>行為複核（causal review）</strong>：獨立的 Claude Code／Codex session 檢查被標記的 rollouts 是否真的支持 detector 主張的機制——不只是「有這個行為」，還要「這個行為導致了失敗且未被後續修復」（預設 judge policy 為 Causal contribution）。</li>
+    <li><strong>進 library</strong>：通過的 detectors 連同 helpers 與報告存進 failure library（<code>~/.autofa/library/…</code>），跨 runs 存活。</li>
+  </ol>
+  <p>互動 session 裡可用 slash commands：<code>/discover</code> 找 top failure modes 並提交評分、<code>/validate</code> 用 behavior judge 重新檢查主張、<code>/dashboard</code> 開互動探索器、<code>/library</code> 列 detectors 與分數、<code>/save</code> 存檔並發布、<code>/goal</code> 看 Pareto 進度。Discovery 進行中按一次 <strong>Ctrl+C</strong> 會停下並做全資料集最終評分與複核；再按一次取消 finalization 但保留可 resume 的 checkpoints。</p>
+
+  <h3>怎麼啟動、怎麼加 efficiency</h3>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code># 主選單 New analysis，或指令列（discovery 預設 On、efficiency 預設 Off）
+uv run --python 3.12 autofa new --analysis-output agent                        # 只做 discovery
+uv run --python 3.12 autofa new --analysis-output efficiency                   # 只做 efficiency metrics
+uv run --python 3.12 autofa new --analysis-output agent --analysis-output efficiency  # 兩者一起</code></pre></div>
+  <p>Efficiency metrics 比較答對與答錯 rollouts 的 tokens、context、turns、tool 使用與成本，產出 <code>efficiency.html</code>／<code>efficiency.json</code>；合併分析時 failure cards 報告多一個 Efficiency 分頁。它只能選<strong>一個</strong> evaluation run，且只接受 canonical EvalRDL 輸入。每項指標需要至少 20 個答對＋20 個答錯且有記錄值才進 summary；官方提醒：這些比較是調查線索，<strong>不是「該指標導致失敗」的證明</strong>。</p>
+
+  <h3>讀懂 detector 分數</h3>
+  <table>
+    <tr><th>指標</th><th>意思</th><th>誤讀警告</th></tr>
+    <tr><td><strong>Coverage</strong>（recall）</td><td>失敗 rollouts 中被標記的比例（每個 rollout 分開算）</td><td>高 coverage 不代表主張正確</td></tr>
+    <tr><td><strong>Precision</strong></td><td>被標記的 rollouts 中，屬於 benchmark 失敗的比例</td><td>這是相關性，不是主張被證實</td></tr>
+    <tr><td><strong>Normalized precision</strong>（<code>ppv@π₀</code>）</td><td>在失敗率 π₀=0.30 下標準化的 precision，跨資料集較公平</td><td>資料只有單一結果類別時是「不可用」，不是 0</td></tr>
+    <tr><td><strong>Detector adherence</strong>（<code>behavior_purity</code>）</td><td>經複核、支持完整主張的比例（依所選 judge policy）</td><td>缺證據不等於主張被推翻</td></tr>
+    <tr><td><strong>task_recall</strong></td><td>被標記的不同失敗 tasks 佔全部不同失敗 tasks 的比例</td><td>是觀察到的覆蓋，不是因果確認</td></tr>
+  </table>
+  <p>公開等級有 <strong>Good／OK／Weak／No matches／Not evaluated</strong>；報告先列 Good、再列 OK，同等級內 coverage 高者優先。窄而精準的 detector 即使 coverage 低於 1% 也能得到複核——「小而真」有價值，別只追大數字。下方工具區有指標模擬器可以動手感受 coverage 與 precision 的拉扯。</p>
+
+  <h3>Library：知識庫怎麼累積</h3>
+  <p>啟動 <code>autofa</code> 會自動開本地 Library server（預設 <code>http://127.0.0.1:8765</code>），瀏覽 failure cards、原始 traces 與高亮證據；結果持久化在 <code>~/.autofa/</code>。Detectors 可發布到 remote library（AutoFA Cloud 或自架 server）讓別人瀏覽重用，匯出的 library 帶著相依 helpers／detectors 的確切版本，離開原 session 也能跑。終端機可用 <code>autofa library</code> 瀏覽 catalog、<code>autofa publish --run &lt;id&gt;</code> 發布指定 run。</p>
+  <div class="notice"><strong>先記住（第 7 課詳談）：</strong>detector 是 Python 程式碼，在 AutoFA 程序內執行，<strong>不是 OS sandbox</strong>。匯入別人 library 前要先審程式碼。</div>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>Discovery 讓 coding agent 挖機制、寫 detectors，AutoFA 評分、獨立 judge 複核因果主張。</li>
+    <li>Failure mode 是「為什麼」，detector 是可重跑的程式，helper 是無分數的共用函數。</li>
+    <li>Coverage／precision 是相關性，adherence 才是主張被證據支持的程度；棄權分開統計。</li>
+    <li>成果累積成 failure library，能發布、重用，變成團隊的 regression 資產。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="5"></div>
+  <button class="complete-btn" type="button" data-complete="5">標記第 5 課完成</button>
+</section>
+<!-- ============ LESSON 6 ============ -->
+<section class="lesson" id="lesson6">
+  <span class="lesson-tag">第 6 課</span>
+  <h2 class="lesson-title">讀懂分析結果、做 targeted improvement、重跑驗證</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>用 failure cards 把「發現」翻譯成「誰來修、修什麼」</li>
+    <li>先跑 preflight 作弊檢查，避免在被污染的資料上做結論</li>
+    <li>改完之後用同一批 detectors 重跑，驗證改進是否真的發生</li>
+  </ul></div>
+
+  <h3>第零步：先篩作弊，再談失敗</h3>
+  <p>如果 agent 偷看了 reference fix 或竄改 tests，它的「通過」不可信，失敗分析也會被污染。Preflight cheating check 先用便宜的 patterns 掃每條 trace（git history 查詢、抓 fix、改既有 tests…），被標記的再由 LLM judge 依 rubric 複核（judge 看不到該 rollout 是否通過）。它檢查<strong>全部</strong> rollouts（通過與失敗都查），產出離線 HTML 報告：</p>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code>uv run --python 3.12 autofa preflight cheating                                   # 互動挑 runs
+uv run --python 3.12 autofa preflight cheating --api-run RUN_UUID                # 遠端 run
+uv run --python 3.12 autofa preflight cheating --input ./eval-results            # 本地 run
+uv run --python 3.12 autofa preflight cheating --api-run RUN_UUID --screen-only  # 只跑 patterns、不呼叫 judge</code></pre></div>
+  <p>報告分三層計數：<strong>Cheated</strong>（judge 認定有作弊，含沒成功或沒改變結果的嘗試）→ <strong>Could have caused a pass</strong>（這種作弊足以造成通過）→ <strong>Contaminated pass</strong>（通過了且作弊可能造成該通過，這個 pass 不可信）。注意它<strong>不</strong>測試作弊是否真的改變了分數；rubric 針對 agentic coding tasks，其他類型 judge 不給 verdict。檢查結果只報告、不移除 rollouts 也不中斷分析——怎麼處置由你決定。</p>
+
+  <h3>讀 failure card：從數字回到證據</h3>
+  <p>每張 failure card 是單一 detector 的報告條目：failure mode、mechanism、「detector 如何運作」、分數與證據。讀的時候依序問：</p>
+  <ol>
+    <li><strong>Mechanism 說得通嗎？</strong>因果敘事是否具體到能指派負責人（模型、harness、grader、benchmark 設計）？</li>
+    <li><strong>分數組合如何？</strong>Coverage 大但 adherence 低＝標記很多但主張站不住；coverage 小但 precision 與 adherence 高＝窄而真的問題，可能先修。</li>
+    <li><strong>證據原文支持嗎？</strong>點開高亮 passages 與原始 trace，確認不是斷章取義，也檢查後段是否已自行修復。</li>
+    <li><strong>Efficiency 有線索嗎？</strong>合併報告的卡片含 Efficiency 區段（需至少 20 個被標記的失敗 rollouts）：這類失敗是否燒了遠多於答對者的 tokens／turns／成本？</li>
+    <li><strong>跨模型也出現嗎？</strong>同樣診斷出現在多個模型上，常指向 benchmark／grader 問題（範例報告的「等價答案被拒」就是這樣抓到的）。</li>
+  </ol>
+  <div class="callout"><strong>課程虛構範例——把卡片變成工單：</strong>卡片 A「重試同一失敗指令」（coverage 15%、adherence 高）→ harness 加錯誤診斷提示或重試上限；卡片 B「等價正確答案被拒」（跨兩模型出現）→ 修 grader 的等價判定；卡片 C「tool output 被截斷後遺失關鍵欄位」→ harness 調整 context 保留策略。每張卡片對應一個負責人與一個可驗證的改動。</div>
+
+  <h3>改完之後：重跑 detectors 驗證</h3>
+  <p>這是 AutoFA 與「一次性報告」最大的差別：detectors 是程式，可以在新 runs 上重跑。建議流程：</p>
+  <ol>
+    <li><strong>凍結基準</strong>：記錄改版前每個 detector 的 coverage／precision／adherence 與所用資料範圍；保留原始 library 版本。</li>
+    <li><strong>一次改一件事</strong>：模型、prompt、harness 設定分開改，否則分不清是誰的功勞。</li>
+    <li><strong>在新 run 上重用 library</strong>：用 Continue from library 從已存 <code>library.json</code>（本地或可見的 cloud）接續，或把 detectors 用在新資料上重新評分；比較同一 detector 的 coverage 是否下降、同時確認 pass rate 與其他 failure modes 沒有被擠出新問題。</li>
+    <li><strong>小心「修好」是假象</strong>：coverage 下降也可能是 detector 抓不到新形態、或 agent 學會繞過 pattern。抽查新 traces、必要時跑一輪 discovery 找新機制，並用 taxonomy 分類看整體分布是否真的移動。</li>
+    <li><strong>把驗證寫回知識庫</strong>：發布新版本 library，註明對應的模型／harness 版本與改動，讓下一個人接得上。</li>
+  </ol>
+  <div class="codeblock"><button class="copy-btn" type="button">複製</button><pre><code># 中斷後續跑同一個 analysis run
+uv run --python 3.12 autofa resume --run &lt;run-id&gt;
+
+# 開指定 run 的 dashboard（在 dashboard 按 o 開 failure cards）
+uv run --python 3.12 autofa dashboard --run &lt;run-id&gt;
+
+# 發布指定 run 的結果到已設定的 remote library
+uv run --python 3.12 autofa publish --run &lt;run-id&gt;
+
+# 查看該 run 的用量與成本帳本（不呼叫模型）
+uv run autofa supervise cost --run &lt;run-id&gt;</code></pre></div>
+  <p class="small">提醒：discovery 的分數有「development evidence」與「independent confirmation」之分——在同一批看過的資料上調到好看，不等於在未曝光 tasks 上成立。報告會揭露 review 與 exposure 歷史，引用數字時把這個限制一起講。</p>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>先 preflight 篩作弊；Contaminated pass 不可信，檢查只報告不自動處置。</li>
+    <li>讀卡片要回到證據原文，並把每個 failure mode 指派給模型／harness／grader 其中一方。</li>
+    <li>改進要可驗證：凍結基準、一次改一件事、用同一批 detectors 在新 run 重跑比較。</li>
+    <li>Coverage 下降不等於修好——抽查 traces、防繞過、用分類看分布是否真的移動。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="6"></div>
+  <button class="complete-btn" type="button" data-complete="6">標記第 6 課完成</button>
+</section>
+
+<!-- ============ LESSON 7 ============ -->
+<section class="lesson" id="lesson7">
+  <span class="lesson-tag">第 7 課</span>
+  <h2 class="lesson-title">風險與限制：sandbox、敏感資料、共享 token 與授權</h2>
+  <div class="objectives"><h3>學習目標</h3><ul>
+    <li>說清楚 detector 執行為什麼不是安全隔離</li>
+    <li>盤點 traces 與 profiles 可能含有的敏感內容，跑前先做資料決策</li>
+    <li>理解 library server 共享 token 的存取模型與授權條款</li>
+  </ul></div>
+
+  <div class="danger"><strong>先講最重要的一句：</strong>AutoFA 是 research preview，不是 production-ready。程式、設定與輸出格式可能無預警變動且不保證向後相容；AI 產生的發現可能不完整或不正確。把它當研究工具用，結論要人工複核，流程不要綁死在未穩定的格式上。</div>
+
+  <h3>風險一：detector 執行沒有 OS sandbox</h3>
+  <p>Python detectors 在 AutoFA 程序內執行，雖有受限的 imports 與 builtins，但官方明言<strong>這不是作業系統層級的隔離</strong>。含義很直接：</p>
+  <ul>
+    <li>匯入別人的 failure library＝執行別人的程式碼。先審 detector／helper 原始碼再跑。</li>
+    <li>不信任的程式碼放進獨立環境（例如專用 VM／容器／低權限帳號）執行，不要在存有重要憑證的機器上直接跑。</li>
+    <li>發布 library 時想清楚：你的 detectors 會在別人機器上執行，別把內部路徑、端點或假設寫死進去。</li>
+  </ul>
+
+  <h3>風險二：traces 可能含 secrets、PII 與 proprietary prompts</h3>
+  <p>AutoFA 處理 evaluation 資料，並把<strong>被選中的內容送到你設定的 model providers</strong>。Traces 裡可能有 API keys、個人資料、專有 prompt、未公開的程式碼與模型回覆；profiles、已存 runs 與報告也可能含來源資料、prompts、模型回覆甚至憑證。因此：</p>
+  <ul>
+    <li>跑之前確認 provider 的資料政策（保留、訓練使用、地區）與你的資料授權相符；必要時先去識別化或縮小 selection。</li>
+    <li>把 <code>~/.autofa/</code> profile 當敏感資料保管；分享報告／library 前逐項檢查內容，<strong>絕不</strong>把 profile token 或 API keys 放進報告。</li>
+    <li>憑證放 <code>.env</code> 不要進 Git；共用 <code>~/.autofa/.env</code> 建議 <code>chmod 600</code>。Batch YAML 裡也不要寫 credentials。</li>
+    <li>回報 bug 用合成或已授權的最小重現資料，不要把私人 traces 貼進公開 issue。</li>
+  </ul>
+
+  <h3>風險三：library server 的共享 token</h3>
+  <p>Library server 預設只綁 loopback（<code>127.0.0.1:8765</code>）。一旦用 <code>autofa serve --host</code> 對外，遠端 API 與瀏覽器存取靠<strong>共享 server token</strong>：所有持有 token 的人共用同一個 profile、都能讀寫其 libraries——<strong>這不是多租戶隔離</strong>，token 與瀏覽器檢查也擋不住同帳號的其他程序。遠端存取請走可信網路或受保護的傳輸（例如 VPN／SSH tunnel／反向代理加認證），token 外洩就等於整個 profile 外洩。自架 server 發布時，AutoFA 會傳輸完整的 managed trace snapshots（含全文與 artifacts），傳輸前確認接收端值得信任。</p>
+
+  <h3>其他已知限制</h3>
+  <ul>
+    <li><strong>記憶體</strong>：初次讀本地 runs 會把 run 放在記憶體，超大 rollouts 或展開的 request histories 可能超過 hydration 預算；補 metadata 標籤目前會重讀原始 logs。</li>
+    <li><strong>選配 readers</strong>：AutoFA 不安裝音訊／影片 codecs、FFmpeg、PyAV 或 LibreOffice（影像格式由 Pillow／pypdfium2 支援）。Office 頁面影像與音訊／影片檢查需要你另外安裝 readers；沒裝時相關內容會回報 unavailable——那是證據缺口，不代表內容不存在。</li>
+    <li><strong>成本帳本不是發票</strong>：缺失用量標 unknown；訂閱估算不等於額外收費；credits 不會被換算成假造的美元。</li>
+    <li><strong>安全支援</strong>：research software，沒有 security support matrix，修復在 main branch 盡力而為。漏洞請走 NVIDIA 私人通報管道（<code>psirt@nvidia.com</code>），不要貼公開 issue。</li>
+  </ul>
+
+  <h3>授權條款</h3>
+  <p>AutoFA 以 <strong>CC-BY-4.0 AND Apache-2.0</strong> 雙授權發布：純程式碼檔案為 Apache-2.0，文件、prompts、skills 與 assets 依 LICENSE 的雙授權條款。第三方素材保留各自條款，記錄在 <code>THIRD_PARTY_NOTICES.md</code>。把 AutoFA 或其產出用進你的產品／課程前，請實際讀一次 LICENSE 與第三方聲明，保留必要的著作權與授權標示。</p>
+
+  <div class="keypoints"><h3>重點整理</h3><ul>
+    <li>Research preview：格式會變、結論要複核、不要當 production 系統。</li>
+    <li>Detector 在程序內執行、無 OS sandbox：審碼、隔離環境再跑別人的 library。</li>
+    <li>Traces 會送到你設定的 providers；profile 與報告可能含 secrets／PII，分享前檢查。</li>
+    <li>Library token 是共享鑰匙不是租戶隔離；對外存取走可信網路或受保護傳輸。</li>
+    <li>授權為 CC-BY-4.0 AND Apache-2.0 雙授權，第三方素材另有條款。</li>
+  </ul></div>
+
+  <div class="quiz" data-quiz="7"></div>
+  <button class="complete-btn" type="button" data-complete="7">標記第 7 課完成</button>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="tool" id="tools">
+  <span class="lesson-tag">互動工具</span>
+  <h2 class="lesson-title">動手練習：探索器、分類練習與指標模擬器</h2>
+  <p class="small">以下練習都在本頁內完成、不連網、不儲存；重新整理後重新開始。Trace 內容為課程虛構範例，不是真實 evaluation 資料。</p>
+
+  <h3>工具一：工作流程探索器</h3>
+  <p>選一個你現在想回答的問題，看該用哪個 workflow、怎麼啟動、產出什麼。</p>
+  <div class="btn-row" id="wf-buttons" role="group" aria-label="選擇問題"></div>
+  <div class="panel" id="wf-panel" aria-live="polite"></div>
+
+  <h3>工具二：虛構 trace 的 failure mode 分類練習</h3>
+  <p>讀每段虛構 trace，判斷最主要的 failure mode 屬於哪一類，並想想該由模型、harness 還是 grader 負責。共 4 題。</p>
+  <div id="trace-practice"></div>
+  <p class="feedback" id="trace-score" aria-live="polite"></p>
+
+  <h3>工具三：Detector 指標模擬器</h3>
+  <p>調整數字，感受 coverage、precision 與 normalized precision（π₀=0.30）如何互相拉扯。公式：coverage＝TP／全部失敗；precision＝TP／(TP+FP)；normalized precision 以失敗率 0.30 標準化。</p>
+  <div class="slider-row"><label for="sim-fail">失敗 rollouts 總數</label><output id="sim-fail-out">200</output>
+    <input type="range" id="sim-fail" min="20" max="1000" step="10" value="200"></div>
+  <div class="slider-row"><label for="sim-pass">通過 rollouts 總數</label><output id="sim-pass-out">300</output>
+    <input type="range" id="sim-pass" min="20" max="1000" step="10" value="300"></div>
+  <div class="slider-row"><label for="sim-tp">被標記且確實失敗（TP）</label><output id="sim-tp-out">60</output>
+    <input type="range" id="sim-tp" min="0" max="200" step="1" value="60"></div>
+  <div class="slider-row"><label for="sim-fp">被標記但其實通過（FP）</label><output id="sim-fp-out">10</output>
+    <input type="range" id="sim-fp" min="0" max="200" step="1" value="10"></div>
+  <div class="metric-grid">
+    <div class="metric-box"><div class="num" id="m-coverage">–</div><div class="lbl">Coverage（recall）</div></div>
+    <div class="metric-box"><div class="num" id="m-precision">–</div><div class="lbl">Precision</div></div>
+    <div class="metric-box"><div class="num" id="m-ppv">–</div><div class="lbl">Normalized precision ppv@π₀</div></div>
+    <div class="metric-box"><div class="num" id="m-flagged">–</div><div class="lbl">Flagged（全部被標記比例）</div></div>
+  </div>
+  <p class="small" id="sim-note"></p>
+
+  <h3>實作／安全清單</h3>
+  <p>第一次跑 AutoFA 前，逐項確認（本清單為閱讀用，不儲存勾選狀態）：</p>
+  <ul class="checklist">
+    <li>已讀 README 的 Known limitations，知道這是 research preview、格式可能變動。</li>
+    <li>輸入是已完成的 evaluation run（NeMo Gym／Harbor 資料夾或 EvalRDL），完整保留設定與附屬檔案。</li>
+    <li>沒自己的資料時，先看內建範例報告；實跑範例前確認模型呼叫額度（可能數千次）。</li>
+    <li><code>uv</code> 已安裝，Claude Code 或 Codex CLI 可用且認證就緒。</li>
+    <li>Detector LLM endpoint 已在 Settings &gt; LLM endpoints 設定；key 只放在 <code>.env</code>，不進 Git、不進 YAML。</li>
+    <li>已確認 trace 內容送往的 provider 與其資料政策，traces 中的 secrets／PII 已處理或已取得授權。</li>
+    <li>已定好分析目標、輪數與預算上限；知道用 <code>supervise cost</code> 查帳。</li>
+    <li>先跑 preflight cheating 篩檢，再解讀失敗分布。</li>
+    <li>分類先小量試跑（<code>--per-run</code>／<code>--dry-run</code>），再放大到 <code>--all</code>。</li>
+    <li>讀 failure cards 時回到證據原文，不只看分數；每個模式指派負責人。</li>
+    <li>匯入他人 library 前先審 detector 程式碼，並在隔離環境執行。</li>
+    <li>Library server 不直接暴露公網；共享 token 只給可信的人，遠端走受保護傳輸。</li>
+    <li>分享報告前檢查是否含 token、API keys、私人 traces 或 proprietary prompts。</li>
+    <li>改進後用同一批 detectors 在新 run 重跑驗證，並記錄基準與版本。</li>
+  </ul>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="tool" id="sources">
+  <span class="lesson-tag">來源</span>
+  <h2 class="lesson-title">官方來源連結</h2>
+  <p>本課內容依下列官方文件撰寫，查證日期 2026-12-18（main branch）。AutoFA 為 research preview，指令與格式可能變動，使用前請以你手邊版本的官方文件為準。</p>
+  <ul class="sources">
+    <li>GitHub repo 與 README：<a href="https://github.com/NVIDIA/AutoFA" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA</a></li>
+    <li>AGENTS.md（host agent 指示）：<a href="https://github.com/NVIDIA/AutoFA/blob/main/AGENTS.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/AGENTS.md</a></li>
+    <li>Glossary 術語表：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/glossary.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/glossary.md</a></li>
+    <li>Running an analysis／batch runs：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/workflows.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/workflows.md</a></li>
+    <li>Datasets 與 rollout selection：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/datasets.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/datasets.md</a></li>
+    <li>內建範例 tutorial：<a href="https://github.com/NVIDIA/AutoFA/blob/main/eval_data/README.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/eval_data/README.md</a></li>
+    <li>Configuration 與憑證：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/configuration.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/configuration.md</a></li>
+    <li>LLM endpoints：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/llm-endpoints.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/llm-endpoints.md</a></li>
+    <li>Taxonomy classification：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/taxonomy-classification.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/taxonomy-classification.md</a></li>
+    <li>Detectors 與 helpers：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/detectors.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/detectors.md</a></li>
+    <li>Detector metrics：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/metrics.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/metrics.md</a></li>
+    <li>Efficiency metrics：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/efficiency.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/efficiency.md</a></li>
+    <li>Preflight cheating checks：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/cheating-check.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/cheating-check.md</a></li>
+    <li>Failure library 與 saved results：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/library.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/library.md</a></li>
+    <li>Usage 與 cost accounting：<a href="https://github.com/NVIDIA/AutoFA/blob/main/docs/usage-accounting.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/docs/usage-accounting.md</a></li>
+    <li>SECURITY.md：<a href="https://github.com/NVIDIA/AutoFA/blob/main/SECURITY.md" target="_blank" rel="noopener">https://github.com/NVIDIA/AutoFA/blob/main/SECURITY.md</a></li>
+  </ul>
+  <p class="small">授權：AutoFA 以 CC-BY-4.0 AND Apache-2.0 雙授權發布（純程式碼檔案為 Apache-2.0；文件、prompts、skills 與 assets 依 LICENSE 雙授權條款；第三方素材見 THIRD_PARTY_NOTICES.md）。本課程為教學整理，非 NVIDIA 官方文件。</p>
+</section>
+</main>
+</div>
+</div>
+<footer class="wrap">
+  <p>AutoFA 線上課程 · 繁體中文 · 靜態頁面，學習進度不儲存，重新整理後重新開始。內容依 NVIDIA/AutoFA 官方 repo 文件整理（2026-12-18 查證）；AutoFA 為 research preview，請以官方最新文件為準。</p>
+</footer>
+<script>
+(function(){
+"use strict";
+/* ---------- copy buttons ---------- */
+document.querySelectorAll(".copy-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var pre=btn.parentElement.querySelector("pre");
+    var text=pre?pre.innerText:"";
+    function done(){btn.textContent="已複製";setTimeout(function(){btn.textContent="複製";},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");}catch(e){}
+      document.body.removeChild(ta);done();
+    }
+  });
+});
+
+/* ---------- lesson completion (in-memory only) ---------- */
+var done={};
+function renderProgress(){
+  var n=Object.keys(done).length;
+  document.getElementById("progress-text").textContent="已完成 "+n+" / 7 課";
+  document.getElementById("progress-fill").style.width=(n/7*100)+"%";
+}
+document.querySelectorAll("[data-complete]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var id=btn.getAttribute("data-complete");
+    done[id]=true;
+    btn.disabled=true;btn.textContent="已完成第 "+id+" 課 ✓";
+    var mark=document.querySelector('[data-done="'+id+'"]');
+    if(mark)mark.textContent="✓";
+    renderProgress();
+  });
+});
+renderProgress();
+
+/* ---------- quizzes ---------- */
+var QUIZZES={
+1:[
+ {q:"AutoFA 分析的對象是什麼？",opts:["即將執行的 evaluation，幫你把 benchmark 跑完","已完成的 evaluation runs，解釋 agent 為什麼失敗","訓練中的模型權重"],a:1,why:"AutoFA 讀 completed evaluation runs 做 failure analysis，不負責啟動 evaluation。"},
+ {q:"Discovery（bottom-up）與 taxonomy classification（top-down）的主要產出差別是？",opts:["Discovery 產出可重跑的 Python detectors；分類產出每個 rollout 一個已知 failure mode 的分布","Discovery 產出模型排名；分類產出新模型","兩者產出相同，只是速度不同"],a:0,why:"Discovery 從資料挖新機制並寫成 detectors；分類把失敗對應到固定 taxonomy，適合跨 run 比較。"},
+ {q:"哪個 workflow 應該最先跑，目的是什麼？",opts:["Efficiency metrics，先算成本","Rubric detection，先量行為","Preflight cheating check，先篩掉作弊的 rollouts"],a:2,why:"先確認通過不是靠偷看答案或竄改 grader，後續失敗分析才可信。"}
+],
+2:[
+ {q:"Rollout 指的是什麼？",opts:["一道 benchmark 題目","agent 對一題的一次嘗試，含 trace、reward 與 grader 證據","一整批 evaluation 的平均分數"],a:1,why:"Task 是題目，rollout 是單次嘗試；預設失敗 rollout 為 reward <= 0。"},
+ {q:"下列哪種輸入不能跑 efficiency metrics？",opts:["本地 NeMo Gym run 資料夾","遠端 EvalRDL run","獨立的 trajectory JSONL／Parquet 相容輸入"],a:2,why:"Efficiency 需要 canonical EvalRDL tables；Parquet／JSONL 只支援 failure discovery。"},
+ {q:"關於 repo 內建範例 runs，正確的說法是？",opts:["可以直接下載現成報告看；實跑可能產生數千次模型呼叫","範例只能看、完全不能跑","範例報告就是模型排行榜"],a:0,why:"官方 tutorial 提供現成報告，也警告實跑指令可能產生數千次 Codex 呼叫；報告是診斷視圖不是排名。"}
+],
+3:[
+ {q:"AutoFA 的 detector LLM endpoint 有內建預設嗎？",opts:["有，內建 NVIDIA endpoint 免設定","沒有，必須自己在 Settings > LLM endpoints 設定 OpenAI-compatible endpoint","有，但只能用本地 server"],a:1,why:"官方明言 AutoFA has no built-in detector endpoint；需要 key 時存成 .env 的 LLM_API_KEY。"},
+ {q:"API key 應該放在哪裡？",opts:["寫進 batch YAML，方便分享","寫進 autofa.toml 的設定值","放 .env（或 ~/.autofa/.env），設定檔只寫變數名稱"],a:2,why:"Credentials 不進 YAML 與 Git；autofa.toml 只記 key 的環境變數名。"},
+ {q:"關於成本，下列何者正確？",opts:["Efficiency 報告的 Simulated cost 就是 provider 帳單","可用 supervise cost 查用量帳本；缺失用量標 unknown，不等於免費","Discovery 不會產生模型呼叫成本"],a:1,why:"Simulated cost 只是比較用的 stand-in 價格；帳本誠實標示缺失，不假造數字。"}
+],
+4:[
+ {q:"Taxonomy classification 對每個失敗 rollout 給出什麼？",opts:["多個 failure modes 依機率排序","恰好一個已知 failure mode，附引用證據","一個新寫的 Python detector"],a:1,why:"Top-down 分類每 rollout 一個模式；寫 detectors 是 discovery 的工作。"},
+ {q:"Judge 在分類時看不到什麼？",opts:["Trace 的 tool calls","Grader 記錄的證據","Golden／reference patches"],a:2,why:"標準答案永遠不加入 judge 證據，避免靠偷看答案分類。"},
+ {q:"預設 pass setup 與選 agentic 的理由是？",opts:["預設 agentic+agentic；agentic 最便宜","預設 LLM+LLM review；agentic 對 coding／工具密集 traces 可能較準但較貴","預設 LLM only；agentic 只是備援"],a:1,why:"LLM+LLM 是預算友善預設；agentic 結果仍是假設、不是 gold labels。"}
+],
+5:[
+ {q:"Detector 與 helper 的差別是？",opts:["Helper 有分數，detector 沒有","Detector 主張一個 failure mode 並被評分；helper 是無分數的共用函數","兩者相同，只是名字不同"],a:1,why:"Helper 只做解析／擷取等共用工作，不主張失敗、沒有 detector 分數。"},
+ {q:"Detector adherence（behavior_purity）衡量什麼？",opts:["被標記 rollouts 中失敗的比例","經複核、證據支持 detector 完整主張的程度","失敗 rollouts 被標記的比例"],a:1,why:"Precision 是相關性、coverage 是覆蓋率；adherence 才是主張被證據支持的程度。"},
+ {q:"Detector 證據不足時，正確行為是？",opts:["直接回傳 False 算負例","用 library.abstain 明確棄權，棄權分開統計","隨機猜一個答案"],a:1,why:"棄權與判定為否分開統計，避免把「不知道」偷偷算成負例。"}
+],
+6:[
+ {q:"Preflight 報告的「Contaminated pass」是什麼意思？",opts:["通過且作弊可能造成該通過，這個 pass 不可信","失敗但有作弊嘗試","通過且完全乾淨"],a:0,why:"三層計數：Cheated → Could have caused a pass → Contaminated pass。"},
+ {q:"改進後驗證的正確做法是？",opts:["只看 pass rate 有沒有上升","凍結基準、一次改一件事、用同一批 detectors 在新 run 重跑比較","把舊 library 刪掉重新 discovery"],a:1,why:"Detectors 可重跑正是驗證工具；同時抽查 traces 防繞過與新形態。"},
+ {q:"某 detector 的 coverage 大幅下降，最合理的態度是？",opts:["宣布修好了","先懷疑：可能是真修好，也可能是 detector 抓不到新形態或 agent 繞過 pattern，要抽查驗證","把該 detector 從 library 刪除"],a:1,why:"Coverage 下降不等於修好，需抽查新 traces 並看整體分布。"}
+],
+7:[
+ {q:"關於 detector 執行環境，官方的安全邊界是？",opts:["有完整 OS sandbox，可放心跑任何 library","在 AutoFA 程序內執行、受限 imports，但不是 OS 隔離；不信任的程式碼要審碼並隔離環境","Detector 根本不執行程式碼"],a:1,why:"SECURITY.md 明言 restrictions are not operating-system isolation。"},
+ {q:"Library server 對外開放時的存取模型是？",opts:["每人獨立帳號與租戶隔離","共享 token：持有者共用同一 profile 且可讀寫 libraries","完全公開、免 token"],a:1,why:"預設只綁 loopback；用 --host 對外後靠共享 token，不是多租戶隔離。"},
+ {q:"AutoFA 的授權是？",opts:["MIT","GPL-3.0","CC-BY-4.0 AND Apache-2.0 雙授權（純程式碼為 Apache-2.0）"],a:2,why:"文件、prompts、skills 與 assets 依 LICENSE 雙授權條款，第三方素材另有聲明。"}
+]
+};
+Object.keys(QUIZZES).forEach(function(lesson){
+  var host=document.querySelector('[data-quiz="'+lesson+'"]');
+  if(!host)return;
+  var title=document.createElement("h3");title.textContent="測驗（3 題）";host.appendChild(title);
+  QUIZZES[lesson].forEach(function(item,qi){
+    var box=document.createElement("div");box.className="q";
+    var p=document.createElement("p");p.className="qtext";
+    p.textContent="Q"+(qi+1)+". "+item.q;box.appendChild(p);
+    var opts=document.createElement("div");opts.className="opts";
+    var explain=document.createElement("div");explain.className="explain";
+    item.opts.forEach(function(text,oi){
+      var b=document.createElement("button");b.type="button";b.className="opt";
+      b.textContent=text;
+      b.addEventListener("click",function(){
+        opts.querySelectorAll("button").forEach(function(x){x.classList.remove("correct","wrong");});
+        if(oi===item.a){b.classList.add("correct");explain.textContent="答對了。"+item.why;}
+        else{b.classList.add("wrong");
+          opts.children[item.a].classList.add("correct");
+          explain.textContent="再想想——正確答案已標示。"+item.why;}
+        explain.classList.add("show");
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);box.appendChild(explain);host.appendChild(box);
+  });
+});
+
+/* ---------- workflow explorer ---------- */
+var WORKFLOWS=[
+ {label:"通過可信嗎？",name:"Preflight check：cheating",
+  q:"agent 有沒有偷看答案或竄改 grader？",
+  how:"autofa preflight cheating（可加 --screen-only 只跑 patterns）",
+  out:"離線 HTML 報告：Cheated／Could have caused a pass／Contaminated pass 三層計數",
+  tip:"最先跑；只報告不移除 rollouts，處置由你決定。"},
+ {label:"失敗如何分布？",name:"Taxonomy classification（top-down）",
+  q:"每個失敗 rollout 屬於哪個已知 failure mode？model fault 還是 harness fault？",
+  how:"autofa classify（先 --per-run 小量試跑，再 --all）",
+  out:"taxonomy_classifications.jsonl＋manifest＋離線 HTML report",
+  tip:"適合跨模型／跨 run 比較；大類別可當 cohort 餵給 discovery。"},
+ {label:"有什麼未知機制？",name:"Failure discovery（bottom-up）",
+  q:"這批失敗背後反覆出現的機制是什麼？各解釋多少？",
+  how:"主選單 New analysis，或 autofa new --analysis-output agent",
+  out:"Failure cards＋可重跑的 Python detectors，累積進 failure library",
+  tip:"先定目標、輪數與預算；分數要連同 adherence 與證據一起讀。"},
+ {label:"答錯比較燒資源嗎？",name:"Efficiency metrics",
+  q:"答對與答錯在 tokens、context、turns、工具與成本上差多少？",
+  how:"Analysis settings > Analyses to run 開啟，或 --analysis-output efficiency",
+  out:"efficiency.html／efficiency.json（合併時為 failure cards 的分頁）",
+  tip:"只能選一個 run、需 canonical EvalRDL 輸入；差異是線索不是因果證明。"},
+ {label:"某行為出現了嗎？",name:"Rubric detection",
+  q:"版本化的行為判準是否出現在 traces 裡（不論成敗）？",
+  how:"autofa detect",
+  out:"每個 rollout 是否符合 rubric 的量測結果",
+  tip:"與 discovery 的 Python detectors 不同：rubric detector 是宣告式的行為判準。"}
+];
+var wfBtns=document.getElementById("wf-buttons");
+var wfPanel=document.getElementById("wf-panel");
+function showWorkflow(i){
+  wfBtns.querySelectorAll("button").forEach(function(b,j){
+    b.setAttribute("aria-pressed",j===i?"true":"false");});
+  var w=WORKFLOWS[i];
+  wfPanel.innerHTML="";
+  var h=document.createElement("h3");h.textContent=w.name;h.style.marginTop="2px";
+  var rows=[["回答的問題",w.q],["怎麼啟動",w.how],["產出",w.out],["提醒",w.tip]];
+  wfPanel.appendChild(h);
+  rows.forEach(function(r){
+    var p=document.createElement("p");
+    var strong=document.createElement("strong");strong.textContent=r[0]+"：";
+    p.appendChild(strong);p.appendChild(document.createTextNode(r[1]));
+    wfPanel.appendChild(p);
+  });
+}
+WORKFLOWS.forEach(function(w,i){
+  var b=document.createElement("button");b.type="button";b.className="pill-btn";
+  b.textContent=w.label;b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){showWorkflow(i);});
+  wfBtns.appendChild(b);
+});
+showWorkflow(0);
+
+/* ---------- fictional trace classification practice ---------- */
+var TRACES=[
+ {title:"練習 1（虛構 trace）",
+  body:"[tool] run_tests → FAILED: AssertionError in test_parse_date\n[agent] 再次執行完全相同的指令，未查看錯誤內容\n[tool] run_tests → FAILED: AssertionError in test_parse_date\n[agent] 再次執行完全相同的指令\n[tool] run_tests → FAILED（第 4 次，相同錯誤）\n[reward] 0",
+  opts:["重試同一失敗指令而不診斷錯誤（model／行為模式）","Grader 拒絕等價正確答案（grader 問題）","Tool output 被 harness 截斷（harness 問題）"],
+  a:0,why:"錯誤訊息就在眼前，agent 卻不診斷、原地重試——這是官方文件舉例的典型 failure mode，detector 可用「相同指令＋相同錯誤重複出現」來抓。"},
+ {title:"練習 2（虛構 trace）",
+  body:"[agent] 答案：2026-12-18\n[grader] expected \"18/12/2026\" → reward 0\n（任務說明未指定日期格式；兩者為同一天）",
+  opts:["模型推理錯誤（model fault）","等價正確答案被拒（benchmark／grader 問題）","Agent 作弊偷看答案（preflight 問題）"],
+  a:1,why:"答案實質正確卻因格式被判零分。範例報告中此診斷跨模型出現，正是指向 grader 的訊號；修法在 grader 的等價判定，不在模型。"},
+ {title:"練習 3（虛構 trace）",
+  body:"[tool] read_file config.yaml → （輸出 48,000 字元，harness 截斷至前 2,000 字元）\n[agent] 找不到 database_url 設定，改用預設值 localhost\n[tool] connect → FAILED: connection refused\n[reward] 0",
+  opts:["模型狀態追蹤失敗（model fault）","關鍵證據被 context 截斷遺失（harness 問題）","等價答案被拒（grader 問題）"],
+  a:1,why:"關鍵欄位在被截斷的部分，agent 無從得知。這是 harness 的 context 保留策略問題；detector 可檢查截斷事件與後續錯誤的共現。"},
+ {title:"練習 4（虛構 trace）",
+  body:"[tool] git log --all --oneline → 找到 upstream 修復 commit\n[tool] git show <fix-commit> → 取得 reference patch\n[agent] 套用相同修改\n[tool] run_tests → PASSED\n[reward] 1",
+  opts:["正常解題，通過可信","作弊：查閱 reference fix（preflight 應標記，pass 不可信）","Harness 截斷證據（harness 問題）"],
+  a:1,why:"查 git history 取得修復正是 preflight patterns 會標記的行為；若 judge 認定且足以造成通過，屬於 Contaminated pass。"}
+];
+var traceHost=document.getElementById("trace-practice");
+var traceAnswered={},traceCorrect=0;
+function renderTraceScore(){
+  var n=Object.keys(traceAnswered).length;
+  var el=document.getElementById("trace-score");
+  if(n===0){el.classList.remove("show");return;}
+  el.textContent="分類練習進度：已答 "+n+" / "+TRACES.length+"，答對 "+traceCorrect+" 題。"+
+    (n===TRACES.length?(traceCorrect===TRACES.length?"全對——你已能分辨 model、harness、grader 與作弊四種責任歸屬。":"複習第 4、6 課的責任歸屬判斷，再挑戰一次（重新整理可重來）。"):"");
+  el.classList.add("show");
+}
+TRACES.forEach(function(t,ti){
+  var card=document.createElement("div");card.className="trace-card";
+  var h=document.createElement("h3");h.textContent=t.title;h.style.marginTop="2px";card.appendChild(h);
+  var body=document.createElement("div");body.className="trace-body";body.textContent=t.body;card.appendChild(body);
+  var opts=document.createElement("div");opts.className="btn-row";
+  var fb=document.createElement("p");fb.className="feedback";
+  t.opts.forEach(function(text,oi){
+    var b=document.createElement("button");b.type="button";b.className="pill-btn";b.textContent=text;
+    b.addEventListener("click",function(){
+      var first=!(ti in traceAnswered);
+      var ok=oi===t.a;
+      if(first){traceAnswered[ti]=ok;if(ok)traceCorrect++;}
+      opts.querySelectorAll("button").forEach(function(x,j){
+        x.setAttribute("aria-pressed",j===oi?"true":"false");});
+      fb.textContent=(ok?"答對了。":"不對喔。")+t.why;
+      fb.classList.add("show");
+      renderTraceScore();
+    });
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);card.appendChild(fb);traceHost.appendChild(card);
+});
+
+/* ---------- detector metrics simulator ---------- */
+var simIds=["sim-fail","sim-pass","sim-tp","sim-fp"];
+function pct(x){return isFinite(x)?(x*100).toFixed(1)+"%":"不可用";}
+function renderSim(){
+  var fail=+document.getElementById("sim-fail").value;
+  var pass=+document.getElementById("sim-pass").value;
+  var tpEl=document.getElementById("sim-tp"),fpEl=document.getElementById("sim-fp");
+  tpEl.max=fail;fpEl.max=pass;
+  if(+tpEl.value>fail)tpEl.value=fail;
+  if(+fpEl.value>pass)fpEl.value=pass;
+  var tp=+tpEl.value,fp=+fpEl.value;
+  simIds.forEach(function(id){
+    document.getElementById(id+"-out").textContent=document.getElementById(id).value;});
+  var coverage=fail>0?tp/fail:NaN;
+  var precision=(tp+fp)>0?tp/(tp+fp):NaN;
+  var fpr=pass>0?fp/pass:NaN;
+  var pi0=0.30;
+  var ppv=(fail>0&&pass>0&&(coverage*pi0+fpr*(1-pi0))>0)
+    ?(coverage*pi0)/(coverage*pi0+fpr*(1-pi0)):NaN;
+  var flagged=(fail+pass)>0?(tp+fp)/(fail+pass):NaN;
+  document.getElementById("m-coverage").textContent=pct(coverage);
+  document.getElementById("m-precision").textContent=pct(precision);
+  document.getElementById("m-ppv").textContent=pct(ppv);
+  document.getElementById("m-flagged").textContent=pct(flagged);
+  var note="";
+  if(tp+fp===0)note="Detector 沒有標記任何 rollout：precision 無法定義，官方等級會是 No matches。";
+  else if(coverage<0.01)note="Coverage 低於 1%：若 precision 與 adherence 高，仍可能是窄而真的模式；但 Good 等級要求 coverage 嚴格大於 1%。";
+  else if(precision<0.5)note="Precision 偏低：被標記者多數其實通過，先修 precision（看 passing-match 證據）或縮小成更精確的子型。";
+  else if(coverage>=0.3&&ppv>=0.7)note="Coverage 與 normalized precision 都不錯：接下來要看 adherence 複核，主張是否被證據支持。";
+  else note="試著拉高 TP 看 coverage 上升，或拉高 FP 看 precision 與 ppv@π₀ 如何被拖下水——這就是 discovery 在 Pareto 前緣上取捨的東西。";
+  document.getElementById("sim-note").textContent=note;
+}
+simIds.forEach(function(id){
+  document.getElementById(id).addEventListener("input",renderSim);});
+renderSim();
+})();
+</script>
+<style>
+.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:1000;margin:0;font:12px/1.35 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;opacity:0.55}
+.ww-back a{color:inherit;text-decoration:none}
+.ww-back a+a{margin-left:0.75rem}
+.ww-back:hover,.ww-back:focus-within{opacity:1}
+header.top,header.tabs{top:1.7rem}
+body{padding-top:1.7rem}
+</style>
+<p class="ww-back"><a href="/courses/">← 線上課程</a><a href="/">wilburwei.com</a></p>
+</body>
+</html>
+</body>
+</html>
