@@ -704,7 +704,7 @@ def guide_article(c):
 
 def courses_index(c):
     cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
-    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+paragraph('另外我也做了 Casbin Editor 與 OpenRefine 兩門課，分別帶你寫授權規則，以及清理髒資料。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
+    body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+paragraph('另外我也做了 Casbin Editor 與 OpenRefine 兩門課，分別帶你寫授權規則，以及清理髒資料。')+paragraph('我也做了 AutoFA 這門課，帶你分析 agent 為什麼失敗。它是 NVIDIA 的開源專案，目前是 research preview，還不是 production-ready。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
     return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
@@ -1148,7 +1148,7 @@ def llms_txt(base):
         if s=='lab':
             desc=desc+' '+community_llms_suffix(c.lang)
         if s=='courses':
-            desc='我整理的繁體中文線上課程。目前開設 Skill 入門、SkillSpector、Casbin Editor 與 OpenRefine。SkillSpector 教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
+            desc='我整理的繁體中文線上課程。目前開設 Skill 入門、SkillSpector、Casbin Editor、OpenRefine 與 AutoFA 五門課。SkillSpector 教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
         elif s=='courses/skillspector':
             desc='NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'+COURSE_NOTE
         return f"- [{c.t(PAGES[s]['label'])}]({c.url(s)}): {desc}"
@@ -1198,11 +1198,13 @@ def llms_full_txt(base):
                   'Skill 入門線上課程由魏得恩製作，從 skill 是什麼講到怎麼使用、怎麼挑、自己做第一個，以及為什麼安裝前要安檢。路徑與指令查證於 2026-12-17。',
                   'Casbin Editor 線上課程由魏得恩製作，從授權概念、PERM 模型、policy 寫法，到 ACL、RBAC、ABAC、matcher 函數與整合上線。內容查證於 2026-12-18。',
                   'OpenRefine 線上課程由魏得恩製作，從安裝、匯入、Facet、Cluster、GREL，到 Reconciliation、匯出與操作歷史重用。內容查證於 2026-12-18。',
+                  'AutoFA 線上課程由魏得恩製作，用 NVIDIA 開源的 AutoFA（https://github.com/NVIDIA/AutoFA，research preview，非 production-ready）分析已完成的 evaluation traces，從 pass rate、taxonomy 分類到可重跑的 detectors。內容查證於 2026-12-18。',
                   f'專區：{base}courses/',
                   f'入門課：{base}courses/skill-basics/',
                   f'課程：{base}courses/skillspector/',
                   f'Casbin Editor：{base}courses/casbin-editor/',
-                  f'OpenRefine：{base}courses/openrefine/','']
+                  f'OpenRefine：{base}courses/openrefine/',
+                  f'AutoFA：{base}courses/autofa/','']
         out+=['','### '+c.l('照片','Photos'),'']+photo_llms_lang(c, base)
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']
@@ -1222,6 +1224,7 @@ RAW_COURSE_FILES={
     'courses/skillspector':'skillspector.html',
     'courses/casbin-editor':'casbin-editor.html',
     'courses/openrefine':'openrefine.html',
+    'courses/autofa':'autofa.html',
 }
 MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
 RAW_COURSE_SHA256={
@@ -1229,6 +1232,7 @@ RAW_COURSE_SHA256={
     'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
     'casbin-editor.html':'0e8f7ad01e537a0ecefbdbc483b9f4b59ca64cf3973fe4ef9d4a66aa394788a4',
     'openrefine.html':'25e0fce375b52f396829084d72f9bda9115d572f857993fc61778fc549a4e532',
+    'autofa.html':'9ecb22eb87ac01306b1417d77fdf993fc794bfad718b6524d58b4a1339e46d12',
 }
 
 def publish_raw_course(c):
@@ -1276,9 +1280,12 @@ def publish_raw_course(c):
     text,n=re.subn(r'(<head\b[^>]*>)',r'\1\n'+head,text,count=1,flags=re.I)
     if n!=1:
         raise ValueError(f'{c.slug} has no head element')
+    # AutoFA's nav.toc is position:sticky with z-index:auto. Only that page
+    # raises the corner links so the sticky directory cannot cover them.
+    z_index='1000' if c.slug=='courses/autofa' else '40'
     corner=(
         '<style>\n'
-        '.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:40;margin:0;'
+        '.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:'+z_index+';margin:0;'
         'font:12px/1.35 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;opacity:0.55}\n'
         '.ww-back a{color:inherit;text-decoration:none}\n'
         '.ww-back a+a{margin-left:0.75rem}\n'
@@ -1288,7 +1295,10 @@ def publish_raw_course(c):
         '</style>\n'
         '<p class="ww-back"><a href="/courses/">← 線上課程</a><a href="/">wilburwei.com</a></p>\n'
     )
-    idx=text.lower().rfind('</body>')
+    lower=text.lower()
+    # AutoFA's export repeats </body></html>. The corner links go before the
+    # first closing tag so they stay inside the document. Other exports have one.
+    idx=lower.find('</body>') if c.slug=='courses/autofa' else lower.rfind('</body>')
     if idx<0:
         raise ValueError(f'{c.slug} has no body element')
     return text[:idx]+corner+text[idx:]

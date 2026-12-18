@@ -31,6 +31,7 @@ PAGE_LASTMOD = {
     ('courses/skillspector', 'zh'): '2026-12-17',
     ('courses/casbin-editor', 'zh'): '2026-12-18',
     ('courses/openrefine', 'zh'): '2026-12-18',
+    ('courses/autofa', 'zh'): '2026-12-18',
     ('consulting', 'zh'): '2026-12-17',
     ('consulting', 'en'): '2026-12-17',
     ('advisor', 'zh'): '2026-12-17',

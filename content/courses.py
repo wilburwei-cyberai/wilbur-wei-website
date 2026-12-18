@@ -38,6 +38,11 @@ COURSES = [
         'title': 'OpenRefine 線上課程',
         'summary': '我帶你用 OpenRefine 把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 走到對照、匯出與操作重用。',
     },
+    {
+        'slug': 'courses/autofa',
+        'title': 'AutoFA 線上課程',
+        'summary': '我帶你用 NVIDIA 開源的 AutoFA（research preview，還不是 production-ready）分析已完成的 evaluation traces，從 pass rate 走到 failure modes 與可重跑的 detectors。',
+    },
 ]
 
 # JSON-LD for the single-file courses. teaches is each lesson title.
@@ -64,6 +69,19 @@ RAW_COURSE_DETAILS = {
             '用 Cluster 清理不一致的文字值',
             '用 GREL 做欄位轉換',
             'Reconciliation、匯出與操作歷史重用',
+        ],
+    },
+    'courses/autofa': {
+        'name': 'AutoFA 線上課程',
+        'description': '繁體中文線上課程，用 NVIDIA 開源的 AutoFA（https://github.com/NVIDIA/AutoFA，research preview，非 production-ready）分析已完成的 evaluation traces，從 pass rate 到 failure modes 與可重跑的 detectors。課程由元智大學資訊工程學系助理教授、M1RAGE Lab 主持人魏得恩製作。',
+        'teaches': [
+            '為什麼只看 pass rate 不夠：AutoFA 是什麼',
+            '輸入資料：completed evaluation runs 與 agent traces',
+            '安裝與前置條件：uv、coding agent、LLM endpoint 與成本',
+            'Top-down taxonomy classification：用已知 failure modes 分類',
+            'Bottom-up discovery：發現新 failure modes 與可重跑的 detectors',
+            '讀懂分析結果、做 targeted improvement、重跑驗證',
+            '風險與限制：sandbox、敏感資料、共享 token 與授權',
         ],
     },
 }
