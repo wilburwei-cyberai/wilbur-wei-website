@@ -468,6 +468,34 @@ for lang,prefix in [('zh',''),('en','en/')]:
             assert about_photo['contentUrl']==photo_ld['contentUrl'] and about_photo['caption']==photo_ld['caption'], lang
             assert team.get('associatedMedia')=={'@id':photo_ld['@id']}, lang
             assert image_node['contentUrl'].endswith('goldenshield-2026-finals-results-highlight.webp'), lang
+            ithome='https://www.ithome.com.tw/pr/181457'
+            ithome_title='元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三'
+            assert ithome in page, lang
+            assert ithome not in (ROOT/(prefix+'index.html')).read_text(), lang
+            press_nodes=[item for item in team.get('subjectOf') or [] if isinstance(item, dict) and item.get('@type')=='NewsArticle']
+            assert len(press_nodes)==1, lang
+            press=press_nodes[0]
+            assert press['url']==ithome and press['name']==ithome_title and press['headline']==ithome_title, lang
+            assert press['datePublished']=='2026-12-17', lang
+            assert press['publisher']['@type']=='Organization' and press['publisher']['name']=='iThome', lang
+            assert press['publisher']['url']=='https://www.ithome.com.tw/', lang
+            assert team.get('citation')=={'@id':press['@id']}, lang
+            about_team=next(n for n in about_graph if n.get('@id')==team['@id'])
+            about_press=[item for item in about_team.get('subjectOf') or [] if isinstance(item, dict) and item.get('@type')=='NewsArticle']
+            assert len(about_press)==1 and about_press[0]['url']==ithome and about_press[0]['name']==ithome_title, lang
+            assert about_press[0]['datePublished']=='2026-12-17' and about_press[0]['publisher']['name']=='iThome', lang
+            assert about_team.get('citation')=={'@id':about_press[0]['@id']}, lang
+            about_page=(ROOT/(prefix+'about/index.html')).read_text()
+            assert ithome in about_page and 'id="goldenshield-press"' in about_page, lang
+            assert 'id="award-photos"' in about_page and ithome in about_page[about_page.index('id="award-photos"'):about_page.index('id="goldenshield-press"')], lang
+            if lang=='zh':
+                summary='iThome 於 2026 年 12 月 17 日刊登〈'+ithome_title+'〉'
+                assert summary in page and summary in about_page, lang
+                for dash in ('—','–','－','―','--'):
+                    assert dash not in summary and dash not in ithome_title, dash
+            else:
+                assert 'the M1RAGE Lab student team I advise' in page and 'the M1RAGE Lab student team I advise' in about_page, lang
+                assert ithome_title in page and ithome_title in about_page, lang
             sm_ns='{http://www.google.com/schemas/sitemap-image/1.1}'
             lab_url='https://wilburwei.com/'+prefix+'lab/'
             sm_url=next(n for n in root.findall('{*}url') if n.find('{*}loc').text==lab_url)
@@ -573,6 +601,8 @@ for _u,_d in _lastmods.items():
     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',_d),(_u,_d)
     assert _dt.date.fromisoformat(_d)<=_dt.date.today()+_dt.timedelta(days=1),(_u,'lastmod in the future')
 assert len(set(_lastmods.values()))>=4,'lastmod values must come from page history, not one build date'
+for _u in ('https://wilburwei.com/lab/','https://wilburwei.com/en/lab/','https://wilburwei.com/about/','https://wilburwei.com/en/about/'):
+    assert _lastmods[_u]=='2026-12-18',(_u,_lastmods[_u])
 def _article(path):
     return next(n for n in docs[path].ld[0]['@graph'] if n['@type']=='Article')
 _guide_pages=[ROOT/(g.slug)/'index.html' for g in GUIDES]+[ROOT/'guides/who-to-call/index.html',ROOT/'en/guides/who-to-call/index.html']
@@ -708,6 +738,9 @@ assert '線上課程' in (ROOT/'index.html').read_text().split('<nav',1)[1].spli
 assert '線上課程' not in (ROOT/'en/index.html').read_text().split('<nav',1)[1].split('</nav>',1)[0]
 assert 'id="online-courses"' in (ROOT/'training/index.html').read_text()
 assert 'id="online-courses"' not in (ROOT/'en/training/index.html').read_text()
+assert 'https://www.ithome.com.tw/pr/181457' in (ROOT/'llms.txt').read_text()
+assert 'https://www.ithome.com.tw/pr/181457' in (ROOT/'llms-full.txt').read_text()
+assert '元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三' in (ROOT/'llms.txt').read_text()
 assert 'https://wilburwei.com/courses/skillspector/' in (ROOT/'llms.txt').read_text()
 assert 'https://wilburwei.com/courses/' in (ROOT/'llms-full.txt').read_text()
 

@@ -1,3 +1,9 @@
+# 2026-12-18（iThome 金盾獎報導）
+
+實驗室頁與關於頁補上 iThome 2026 年 12 月 17 日報導〈元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三〉（https://www.ithome.com.tw/pr/181457），作為第21屆資安技能金盾獎大專校院組第三名的第三方佐證。中英文實驗室頁放在金盾獎段落，關於頁放在獲獎照片與第三方佐證。學生隊伍的 JSON-LD 以 NewsArticle 掛上 subjectOf 與 citation，含標題、iThome 與刊登日期。llms.txt 與 llms-full.txt 同步。這四頁的 sitemap lastmod 改為 2026-12-18。
+
+---
+
 # 2026-12-18（新增 AutoFA 線上課程）
 
 線上課程專區新增繁體中文課 /courses/autofa/。這頁沿用單檔原頁，建置時核對 sha256，正文不改，只在 head 開頭加入 title、description、canonical、hreflang、og、twitter 與 Course JSON-LD，並在頁尾前加上回網站的小連結。左上角連結的 z-index 設為 1000，避免被頁內 sticky 目錄蓋住。列表、sitemap 與 llms 同步更新。沒有英文課程頁，也沒有 muse.ai 連結。
