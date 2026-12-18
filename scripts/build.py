@@ -1304,10 +1304,12 @@ def llms_full_txt(base):
                 out+=[f'**Q: {c.t(q)}**',f'A: {c.t(a)}','']
     return '\n'.join(out)
 
-# Verified Muse single-file exports. build copies them; it does not render a template.
-# The skill-basics export contains one muse.ai course link. Publishing rewrites that
-# link and rejects any remaining "muse" text. Head tags and the corner links are added
-# around the original document; the export's own head and body stay in place.
+# Verified single-file course exports. build copies them; it does not render a template.
+# A leftover muse.ai course URL is rewritten to this site, and any remaining "muse"
+# text is rejected. The export <head> already has title, description, og:* and
+# twitter:card. Those tags are removed from <head> only, then the site head
+# (canonical, hreflang, og, twitter, Course JSON-LD) is inserted so the page has
+# one set. The export's bottom-left 「課程總覽」 link stays. No second back link is added.
 RAW_COURSE_FILES={
     'courses/skill-basics':'skill-basics.html',
     'courses/skillspector':'skillspector.html',
@@ -1317,12 +1319,44 @@ RAW_COURSE_FILES={
 }
 MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
 RAW_COURSE_SHA256={
-    'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
-    'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
-    'casbin-editor.html':'0e8f7ad01e537a0ecefbdbc483b9f4b59ca64cf3973fe4ef9d4a66aa394788a4',
-    'openrefine.html':'25e0fce375b52f396829084d72f9bda9115d572f857993fc61778fc549a4e532',
-    'autofa.html':'9ecb22eb87ac01306b1417d77fdf993fc794bfad718b6524d58b4a1339e46d12',
+    'skill-basics.html':'5206f1e8faf1158168b0f822d7f5e3e63ffc80807050940c6cc44f374ed43dde',
+    'skillspector.html':'2a89a4e630842ddbf3861da7514f2217d51d6fc9b9dc462f94120aaa8ac079cc',
+    'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
+    'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
+    'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
 }
+_HEAD_REGION=re.compile(r'(<head\b[^>]*>)(.*?)(</head>)', re.I|re.S)
+_HEAD_TITLE=re.compile(r'<title\b[^>]*>.*?</title>', re.I|re.S)
+_HEAD_META=re.compile(r'<meta\b[^>]*>', re.I)
+
+def _meta_attr(tag, name):
+    found=re.search(rf'\b{name}\s*=\s*(["\'])(.*?)\1', tag, re.I|re.S)
+    return found.group(2) if found else ''
+
+def strip_export_head_duplicates(text, slug):
+    """Remove title, description, og:* and twitter:* from the export <head> only."""
+    match=_HEAD_REGION.search(text)
+    if not match:
+        raise ValueError(f'{slug} has no head element')
+    inner=_HEAD_TITLE.sub('', match.group(2))
+    def keep(tag):
+        name=_meta_attr(tag, 'name').lower()
+        prop=_meta_attr(tag, 'property').lower()
+        if name=='description' or name.startswith('twitter:'):
+            return False
+        if prop.startswith('og:'):
+            return False
+        return True
+    inner=_HEAD_META.sub(lambda item: item.group(0) if keep(item.group(0)) else '', inner)
+    if re.search(r'<title\b', inner, re.I):
+        raise ValueError(f'{slug} head still has a title')
+    if re.search(r'\bname\s*=\s*["\']description["\']', inner, re.I):
+        raise ValueError(f'{slug} head still has a description')
+    if re.search(r'\bproperty\s*=\s*["\']og:', inner, re.I):
+        raise ValueError(f'{slug} head still has og metadata')
+    if re.search(r'\bname\s*=\s*["\']twitter:', inner, re.I):
+        raise ValueError(f'{slug} head still has twitter metadata')
+    return text[:match.start(2)]+inner+text[match.end(2):]
 
 def publish_raw_course(c):
     name=RAW_COURSE_FILES[c.slug]
@@ -1330,11 +1364,12 @@ def publish_raw_course(c):
     raw=source.read_bytes()
     digest=hashlib.sha256(raw).hexdigest()
     if digest!=RAW_COURSE_SHA256[name]:
-        raise ValueError(f'{name} sha256 {digest} does not match the Muse export')
+        raise ValueError(f'{name} sha256 {digest} does not match the course export')
     text=raw.decode('utf-8')
     text=text.replace(MUSE_COURSE_LINK,'/courses/skillspector/')
     if re.search(r'muse',text,re.I):
         raise ValueError(f'{c.slug} still contains muse after the link rewrite')
+    text=strip_export_head_duplicates(text, c.slug)
     title=c.t(PAGES[c.slug]['title'])
     description=c.t(PAGES[c.slug]['description'])
     url=c.url()
@@ -1364,33 +1399,16 @@ def publish_raw_course(c):
         f'<meta name="twitter:image" content="{c.base}assets/social-card-v2.png">\n'
         f'<script type="application/ld+json">{ld}</script>\n'
     )
-    if 'ww-back' in text:
-        raise ValueError(f'{c.slug} already contains the corner link marker')
     text,n=re.subn(r'(<head\b[^>]*>)',r'\1\n'+head,text,count=1,flags=re.I)
     if n!=1:
         raise ValueError(f'{c.slug} has no head element')
-    # AutoFA's nav.toc is position:sticky with z-index:auto. Only that page
-    # raises the corner links so the sticky directory cannot cover them.
-    z_index='1000' if c.slug=='courses/autofa' else '40'
-    corner=(
-        '<style>\n'
-        '.ww-back{position:fixed;left:0.7rem;top:0.28rem;z-index:'+z_index+';margin:0;'
-        'font:12px/1.35 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;opacity:0.55}\n'
-        '.ww-back a{color:inherit;text-decoration:none}\n'
-        '.ww-back a+a{margin-left:0.75rem}\n'
-        '.ww-back:hover,.ww-back:focus-within{opacity:1}\n'
-        'header.top,header.tabs{top:1.7rem}\n'
-        'body{padding-top:1.7rem}\n'
-        '</style>\n'
-        '<p class="ww-back"><a href="/courses/">← 線上課程</a><a href="/">wilburwei.com</a></p>\n'
-    )
-    lower=text.lower()
-    # AutoFA's export repeats </body></html>. The corner links go before the
-    # first closing tag so they stay inside the document. Other exports have one.
-    idx=lower.find('</body>') if c.slug=='courses/autofa' else lower.rfind('</body>')
-    if idx<0:
-        raise ValueError(f'{c.slug} has no body element')
-    return text[:idx]+corner+text[idx:]
+    # The export already has one fixed bottom-left 「課程總覽」 link. Do not add
+    # another floating back link.
+    if 'ww-back' in text:
+        raise ValueError(f'{c.slug} contains the old floating back link')
+    if text.count('← 課程總覽')!=1 or text.count('aria-label="回到課程總覽"')!=1:
+        raise ValueError(f'{c.slug} should keep exactly one 課程總覽 link')
+    return text
 
 def build(base):
     base=base.rstrip('/')+'/'

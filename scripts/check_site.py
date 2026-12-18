@@ -74,11 +74,7 @@ for p,d in docs.items():
     if not raw_course(p):
         assert d.h1==1,(p,'h1',d.h1)
     assert not d.duplicate_ids,(p,d.duplicate_ids)
-    # SkillSpector’s export already has a description meta. The site description is added in front of it.
-    if raw_course(p):
-        assert len(d.canonical)==1 and d.description,(p,'metadata')
-    else:
-        assert len(d.canonical)==1 and len(d.description)==1,(p,'metadata')
+    assert len(d.canonical)==1 and len(d.description)==1,(p,'metadata')
     zh_only=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY
     zh_course=d.lang=='zh-Hant' and page_slug(p) in ZH_ONLY_COURSES
     if zh_only or zh_course:
@@ -658,7 +654,7 @@ assert '線上課程' in _course_index and 'href="skillspector/"' in _course_ind
 assert 'CollectionPage' in _course_index and '#course-list' in _course_index
 assert '"@type": "Course"' in _course or '"@type":"Course"' in _course
 assert 'https://github.com/NVIDIA/SkillSpector' in _course
-assert 'https://www.apache.org/licenses/LICENSE-2.0' in _course
+assert 'Apache License 2.0' in _course
 assert '2026-12-17 讀取' in _course
 assert '指令與數字以官方文件最新版為準' in _course
 from courses import CATALOG_NOTE, COURSE_NOTE
@@ -688,33 +684,44 @@ assert 'id="app"' in _basics
 assert 'data-action="anatomy"' in _basics and 'data-action="quiz"' in _basics
 assert 'SKILL.md 產生器' in _basics and 'id="builder-name"' in _basics
 assert 'muse' not in _basics.lower() and 'localStorage' not in _basics
-assert 'href="/courses/"' in _basics and '← 線上課程' in _basics and 'wilburwei.com' in _basics
-assert 'href="/courses/"' in _course and '← 線上課程' in _course and 'wilburwei.com' in _course
+assert '../skillspector/' in _basics and 'skill-intro' not in _basics
 assert '建議先上入門，再上 SkillSpector（8 課）。' in _course_index
 assert 'href="casbin-editor/"' in _course_index and 'href="openrefine/"' in _course_index and 'href="autofa/"' in _course_index
 _casbin=(ROOT/'courses/casbin-editor/index.html').read_text()
 _refine=(ROOT/'courses/openrefine/index.html').read_text()
-assert 'href="/courses/"' in _casbin and '← 線上課程' in _casbin and 'wilburwei.com' in _casbin
-assert 'href="/courses/"' in _refine and '← 線上課程' in _refine and 'wilburwei.com' in _refine
 assert '"@type": "Course"' in _casbin and 'M1RAGE Lab' in _casbin and '元智大學資訊工程學系助理教授' in _casbin
 assert '"@type": "Course"' in _refine and 'M1RAGE Lab' in _refine and '元智大學資訊工程學系助理教授' in _refine
 assert 'Casbin 與 Casbin Editor 是什麼、解決什麼授權問題' in _casbin
 assert 'OpenRefine 是什麼？安裝與啟動' in _refine
 assert 'muse' not in _casbin.lower() and 'muse' not in _refine.lower()
 _autofa=(ROOT/'courses/autofa/index.html').read_text()
-assert 'href="/courses/"' in _autofa and '← 線上課程' in _autofa and 'wilburwei.com' in _autofa
 assert '"@type": "Course"' in _autofa and 'M1RAGE Lab' in _autofa and '元智大學資訊工程學系助理教授' in _autofa
 assert '為什麼只看 pass rate 不夠：AutoFA 是什麼' in _autofa
 assert 'https://github.com/NVIDIA/AutoFA' in _autofa and 'research preview' in _autofa and 'production-ready' in _autofa
-assert 'z-index:1000' in _autofa and 'z-index:40' not in _autofa
-assert 'z-index:40' in _casbin and 'z-index:1000' not in _casbin
-assert 'muse' not in _autofa.lower()
+_back_link='<a href="../" aria-label="回到課程總覽" style="position:fixed;left:14px;bottom:14px;z-index:9999;'
+for _slug,_html in {
+    'courses/skill-basics':_basics,
+    'courses/skillspector':_course,
+    'courses/casbin-editor':_casbin,
+    'courses/openrefine':_refine,
+    'courses/autofa':_autofa,
+}.items():
+    assert len(re.findall(r'<title\b', _html, flags=re.I))==1,(_slug,'title')
+    assert len(re.findall(r'<meta\b[^>]*\bname="description"', _html, flags=re.I))==1,(_slug,'description')
+    for _prop in ('og:type','og:locale','og:title','og:description','og:url','og:image'):
+        assert len(re.findall(rf'<meta\b[^>]*\bproperty="{_prop}"', _html, flags=re.I))==1,(_slug,_prop)
+    assert len(re.findall(r'<meta\b[^>]*\bname="twitter:card"', _html, flags=re.I))==1,(_slug,'twitter:card')
+    assert _html.count(_back_link)==1,(_slug,'back link')
+    assert 'ww-back' not in _html and '← 線上課程' not in _html,(_slug,'duplicate back link')
+    assert '分享版' not in _html and 'skill-intro' not in _html,(_slug,'leftover wording')
+    assert 'muse' not in _html.lower(),(_slug,'muse')
+    assert 'wilburwei.com' in _html,(_slug,'canonical host')
 _raw_sha={
-    'skill-basics.html':'40da97a4a8b060d031e97c9384312fca62f54d844d6e29a89eff7415739605a9',
-    'skillspector.html':'ad2715e661581e3cd70194e909f1201a3cf9539cb028d361bf90085ee5739194',
-    'casbin-editor.html':'0e8f7ad01e537a0ecefbdbc483b9f4b59ca64cf3973fe4ef9d4a66aa394788a4',
-    'openrefine.html':'25e0fce375b52f396829084d72f9bda9115d572f857993fc61778fc549a4e532',
-    'autofa.html':'9ecb22eb87ac01306b1417d77fdf993fc794bfad718b6524d58b4a1339e46d12',
+    'skill-basics.html':'5206f1e8faf1158168b0f822d7f5e3e63ffc80807050940c6cc44f374ed43dde',
+    'skillspector.html':'2a89a4e630842ddbf3861da7514f2217d51d6fc9b9dc462f94120aaa8ac079cc',
+    'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
+    'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
+    'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
 }
 for _name,_expect in _raw_sha.items():
     _got=hashlib.sha256((ROOT/'content'/'courses_raw'/_name).read_bytes()).hexdigest()
