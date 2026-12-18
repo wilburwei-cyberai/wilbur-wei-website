@@ -281,11 +281,79 @@ def award_photo_figure(c, ph):
 def golden_shield_photo():
     return next(ph for ph in AWARD_PHOTOS if ph['id']=='photo-golden-shield-2026')
 
+_PRESS_MONTHS=(None,'January','February','March','April','May','June','July','August','September','October','November','December')
+
+def press_date_label(c, iso):
+    year, month, day=(int(part) for part in iso.split('-'))
+    return c.l(f'{year} 年 {month} 月 {day} 日', f'{day} {_PRESS_MONTHS[month]} {year}')
+
+def press_link(c, item, blank=False):
+    label=f'{item["publisher"]}{c.l("：",": ")}{c.t(item["title"])}'
+    target=' target="_blank"' if blank else ''
+    return f'<a href="{e(item["url"],quote=True)}" rel="noopener"{target}>{e(label)}</a>'
+
+def press_articles(items):
+    """schema.org NewsArticle nodes. The Chinese title is the published headline."""
+    articles=[]
+    for item in items:
+        title=item['title']['zh']
+        articles.append({
+            '@type':'NewsArticle',
+            '@id':item['url']+'#newsarticle',
+            'url':item['url'],
+            'name':title,
+            'headline':title,
+            'inLanguage':'zh-Hant',
+            'datePublished':item['date'],
+            'publisher':{'@type':'Organization','name':item['publisher'],'url':item['publisher_url']},
+        })
+    return articles
+
+def attach_press(node, items):
+    """Hang each report on the team as subjectOf, and point citation at it.
+
+    The NewsArticle object lives on subjectOf, so the page has one copy of its
+    @id. citation refers to that same @id.
+    """
+    articles=press_articles(items)
+    if not articles:
+        return []
+    subject=node.get('subjectOf')
+    if subject is None:
+        subject_list=[]
+    elif isinstance(subject, list):
+        subject_list=list(subject)
+    else:
+        subject_list=[subject]
+    subject_list.extend(articles)
+    node['subjectOf']=subject_list
+    node['citation']={'@id':articles[0]['@id']} if len(articles)==1 else [{'@id':art['@id']} for art in articles]
+    return []
+
+def press_status_note(c, achievement, *, blank=False, with_date=False):
+    items=achievement.get('press') or []
+    if not items:
+        return ''
+    bits=[]
+    for item in items:
+        link=press_link(c, item, blank=blank)
+        if with_date:
+            link+=e(c.l(f'（{press_date_label(c, item["date"])}）', f' ({press_date_label(c, item["date"])})'))
+        bits.append(link)
+    return f'<p class="status-note">{c.l("媒體報導：","Press coverage: ")}{c.l("、"," · ").join(bits)}</p>'
+
+def press_summary_html(c, achievement):
+    return ''.join(paragraph(c.t(item['summary'])) for item in achievement.get('press') or [])
+
 def award_photos_section(c):
     figs=''.join(award_photo_figure(c, ph) for ph in AWARD_PHOTOS)
     head=c.heading(c.l('獲獎照片 / AWARD PHOTOS','AWARD PHOTOS'),c.l('兩張獲獎照片','Two award photos'))
     # APO-35: speaking photos will be added here once Wilbur provides them. No placeholder image is shown.
-    return c.section(head+'<div class="award-photos">'+figs+'</div>',id='award-photos',tinted=True)
+    note=''
+    ach=next((a for a in STUDENT_ACHIEVEMENTS if a['id']=='goldenshield-2026'), None)
+    if ach:
+        note=press_status_note(c, ach, with_date=True)
+    return c.section(head+'<div class="award-photos">'+figs+'</div>'+note,id='award-photos',tinted=True)
 
 # APO-36 training photos: 自強基金會 computer-lab classes, supplied by Wilbur on 2026-12-17 (credit 「照片提供：魏得恩」, no link).
 # Source files 08, 09, 12 and 06 in /workspace/geo/photos_src/ctci_training_wilbur_provided/. Captions use only what the photos show; no dates or course names.
@@ -408,7 +476,8 @@ def student_achievements_section(c):
         sources=c.l('、',' · ').join(f'<a href="{e(url,quote=True)}" rel="noopener">{e(c.t(label))}</a>' for label,url in a['sources'])
         cards.append(f'<article class="card" id="{a["id"]}"><span class="tag">{a["year"]}</span><h3>{e(c.t(a["title"]))}</h3><p><strong>{c.l("隊伍：","Team: ")}</strong>{e(a["team"])}</p>'
                      +paragraph(c.t(a['statement']))+paragraph(c.t(a['context']))+achievement_figures(c,a)
-                     +f'<p class="status-note">{c.l("競賽資訊來源：","Competition details: ")}{sources}</p></article>')
+                     +f'<p class="status-note">{c.l("競賽資訊來源：","Competition details: ")}{sources}</p>'
+                     +press_status_note(c, a)+press_summary_html(c, a)+'</article>')
     body=c.heading('STUDENT ACHIEVEMENTS',c.l('學生競賽成果','Student competition results'))
     body+=paragraph(c.l('M1RAGE Lab 的學生以攻防實作參與國內資安競賽。以下列出競賽名稱、組別、名次與隊伍名稱。','M1RAGE Lab students take part in national cybersecurity competitions through hands-on offence and defence work. Each entry lists the competition, division, placing and team name.'))
     return c.section(body+''.join(cards),id='student-achievements')
@@ -569,13 +638,23 @@ def third_party_html(c):
     head=c.l('其他單位公開頁面怎麼寫（2026 年 12 月 7 日查閱）','How other organisations’ public pages describe him (checked 7 December 2026)')
     return f'<h3 id="third-party">{e(head)}</h3><ul class="source-list">{items}</ul>'
 
+def goldenshield_press_html(c):
+    """Third-party press for the Golden Shield result, beside the profile-page list."""
+    achievement=next((a for a in STUDENT_ACHIEVEMENTS if a['id']=='goldenshield-2026'), None)
+    items=(achievement or {}).get('press') or []
+    if not items:
+        return ''
+    lis=''.join(f'<li>{press_link(c, item, blank=True)}{c.l("：",": ")}{e(c.t(item["summary"]))}</li>' for item in items)
+    head=c.l('金盾獎媒體報導','Press coverage of the Golden Shield result')
+    return f'<h3 id="goldenshield-press">{e(head)}</h3><ul class="source-list">{lis}</ul>'
+
 def about(c):
     result=page_hero(c,c.l('魏得恩 Wilbur Wei','Wilbur Wei / Te-En Wei'),c.l(POSITIONING_ZH+'現任'+TITLE['zh']+'，主持 M1RAGE Lab；台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員；AI 資安講師與顧問。學術論文使用 Te-En Wei 或魏得恩署名。',POSITIONING_EN+' '+TITLE['en']+' and Director of M1RAGE Lab; Honorary Chair of the Taiwan SME Information Security Association (TWSMEISA) and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare; AI security speaker and consultant. Publications appear under Te-En Wei or 魏得恩.'),side=portrait(c,'portrait-about',caption=True))
     result+=profile_section(c,id='perspective')
     result+=achievements_section(c)
     result+=award_photos_section(c)
     result+=c.section(c.heading('ADVISORY BACKGROUND',c.l('顧問與合作經歷','Advisory and collaboration background'))+paragraph(c.l('顧問與合作經歷包含長茂科技（EverMore Tech.）、中華資安國際（CHT Security）及亞洲開發銀行（Asian Development Bank, ADB）。各項合作的範圍與角色依個別經歷而定；研究合作與演講紀錄另列於相關頁面。','Advisory and collaboration experience includes EverMore Tech., CHT Security and the Asian Development Bank (ADB). Roles and scope vary by engagement; research collaborations and speaking records are listed separately.'))+'<div class="actions">'+c.button(c.l('查看演講與授課','Speaking & teaching records'),c.href('experience'))+c.button(c.l('閱讀研究成果','Research publications'),c.href('research'),True)+'</div>')
-    result+=c.section(c.heading('BACKGROUND & SOURCES',c.l('進一步認識我的工作','Further reading'))+'<ul class="source-list">'+f'<li><a href="{CV}" rel="noopener" target="_blank">{c.l("演講與專業簡歷（Google Drive PDF）","Speaker and professional CV (Google Drive PDF)")}</a></li><li><a href="{NEWS}">{c.l("元智大學：與竣盟科技推動欺敵誘捕產學合作","Yuan Ze University: deception research collaboration with Billows Tech.")}</a></li><li><a href="{FACULTY_URL}">{c.l("元智大學資工系：魏得恩教師介紹","Yuan Ze University: Wilbur Wei faculty profile")}</a></li></ul>'+third_party_html(c)+paragraph(c.l('歷年研發成果另包含 2022 R&D 100 Awards 獲獎經歷；近期共同研究論文獎詳見研究頁。','Earlier R&D experience includes a 2022 R&D 100 Awards recognition. Recent co-authored paper awards are listed on the research page.'),'notice'),tinted=True)
+    result+=c.section(c.heading('BACKGROUND & SOURCES',c.l('進一步認識我的工作','Further reading'))+'<ul class="source-list">'+f'<li><a href="{CV}" rel="noopener" target="_blank">{c.l("演講與專業簡歷（Google Drive PDF）","Speaker and professional CV (Google Drive PDF)")}</a></li><li><a href="{NEWS}">{c.l("元智大學：與竣盟科技推動欺敵誘捕產學合作","Yuan Ze University: deception research collaboration with Billows Tech.")}</a></li><li><a href="{FACULTY_URL}">{c.l("元智大學資工系：魏得恩教師介紹","Yuan Ze University: Wilbur Wei faculty profile")}</a></li></ul>'+third_party_html(c)+goldenshield_press_html(c)+paragraph(c.l('歷年研發成果另包含 2022 R&D 100 Awards 獲獎經歷；近期共同研究論文獎詳見研究頁。','Earlier R&D experience includes a 2022 R&D 100 Awards recognition. Recent co-authored paper awards are listed on the research page.'),'notice'),tinted=True)
     result+=faq(c,'about')
     return result+lab_feature(c)
 
@@ -785,10 +864,12 @@ def attach_photo_entities(c, graph):
                       'associatedMedia':{'@id':c.base+'#photo-rd100-2022'},
                       'subjectOf':{'@id':c.base+'#photo-rd100-2022'}})
         ach=next(a for a in STUDENT_ACHIEVEMENTS if a['id']=='goldenshield-2026')
-        graph.append({'@type':'Organization','@id':c.base+GOLDEN_SHIELD_TEAM_ID,'name':ach['team'],
-                      'award':c.t(ach['award']),
-                      'associatedMedia':{'@id':c.base+'#photo-golden-shield-2026'},
-                      'subjectOf':{'@id':c.base+'#photo-golden-shield-2026'}})
+        team={'@type':'Organization','@id':c.base+GOLDEN_SHIELD_TEAM_ID,'name':ach['team'],
+              'award':c.t(ach['award']),
+              'associatedMedia':{'@id':c.base+'#photo-golden-shield-2026'},
+              'subjectOf':{'@id':c.base+'#photo-golden-shield-2026'}}
+        graph.append(team)
+        graph.extend(attach_press(team, ach.get('press') or []))
     if c.slug=='training':
         for ph in TRAINING_PHOTOS:
             node=image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
@@ -844,23 +925,25 @@ def schema(c):
         if STUDENT_ACHIEVEMENTS:
             next(node for node in graph if node.get('@id')==lab_id)['award']=[c.t(a['award'])+c.l('｜學生隊伍 ',' — student team ')+a['team'] for a in STUDENT_ACHIEVEMENTS]
         for a in STUDENT_ACHIEVEMENTS:
-            graph.append({'@type':'Organization','@id':c.url('lab',lang='zh')+'#'+a['id'],'name':a['team'],
-                          'description':c.t(a['statement'])+c.l('',' ')+c.t(a['context']),
-                          'award':c.t(a['award']),
-                          'memberOf':[{'@id':lab_id},{'@id':'https://www.yzu.edu.tw/#organization'}],
-                          'subjectOf':[{'@type':'WebPage','url':url} for _,url in a['sources']]})
+            team={'@type':'Organization','@id':c.url('lab',lang='zh')+'#'+a['id'],'name':a['team'],
+                  'description':c.t(a['statement'])+c.l('',' ')+c.t(a['context']),
+                  'award':c.t(a['award']),
+                  'memberOf':[{'@id':lab_id},{'@id':'https://www.yzu.edu.tw/#organization'}],
+                  'subjectOf':[{'@type':'WebPage','url':url} for _,url in a['sources']]}
             if a.get('image'):
                 img=a['image']
-                graph[-1]['image']={'@type':'ImageObject','contentUrl':f"{c.base}assets/{img['file']}.webp",
-                                    'encodingFormat':'image/webp','width':img['width'],'height':img['height'],
-                                    'caption':c.t(img['caption']),'description':c.t(img['alt'])}
+                team['image']={'@type':'ImageObject','contentUrl':f"{c.base}assets/{img['file']}.webp",
+                               'encodingFormat':'image/webp','width':img['width'],'height':img['height'],
+                               'caption':c.t(img['caption']),'description':c.t(img['alt'])}
+            graph.append(team)
             if a['id']=='goldenshield-2026':
                 # Same ImageObject @id as the About page. The finals graphic stays on image.
                 photo=award_photo_node(c, golden_shield_photo())
-                graph[-1]['associatedMedia']={'@id':photo['@id']}
+                team['associatedMedia']={'@id':photo['@id']}
                 graph.append(photo)
                 page=next(n for n in graph if n.get('@id')==c.url()+'#webpage')
                 page['associatedMedia']=[{'@id':photo['@id']}]
+            graph.extend(attach_press(team, a.get('press') or []))
         for ev in COMMUNITY_EVENTS:
             graph.append(community_event_schema(ev, page_url=c.url('lab'), lab_id=lab_id, lang=c.lang))
     if c.slug=='guides':
@@ -1132,7 +1215,9 @@ def llms_txt(base):
          '- 其他單位公開頁面 / Third-party pages: '+'; '.join(f"{n['zh']} {u}" for u,n,_ in THIRD_PARTY),
          '- 專長 / Expertise: '+'、'.join(KNOWS_ABOUT['zh'])+' / '+', '.join(KNOWS_ABOUT['en']),
          '- 獎項 / Awards: '+'; '.join(AWARDS['en']),
-         *[f'- M1RAGE Lab 學生競賽 / Student competition: {a["statement"]["zh"]} / {a["statement"]["en"]} ({base}lab/#{a["id"]})' for a in STUDENT_ACHIEVEMENTS],
+         *[f'- M1RAGE Lab 學生競賽 / Student competition: {a["statement"]["zh"]} / {a["statement"]["en"]} ({base}lab/#{a["id"]})'
+           +('' if not a.get('press') else ' 媒體報導 / Press: '+'; '.join(f'{item["publisher"]} ({item["date"]}) {item["url"]} 「{item["title"]["zh"]}」' for item in a['press']))
+           for a in STUDENT_ACHIEVEMENTS],
          f'- 聯絡 / Contact: {EMAIL}（演講、內訓、顧問、AI 賦能轉型 / speaking, training, consulting, AI transformation）; {ACADEMIC}（學術與產學合作 / academic and research collaboration）',
          '','## 中文頁面','']
     def llms_slugs(lang):
@@ -1173,7 +1258,11 @@ def llms_full_txt(base):
         if STUDENT_ACHIEVEMENTS:
             out+=['### '+c.l('M1RAGE Lab 學生競賽成果','M1RAGE Lab student competition results'),'']
             for a in STUDENT_ACHIEVEMENTS:
-                out+=['- '+c.t(a['statement'])+c.l('',' ')+f'{c.t(a["context"])}'+c.l('競賽資訊來源：',' Competition details: ')+', '.join(url for _,url in a['sources'])]
+                line='- '+c.t(a['statement'])+c.l('',' ')+f'{c.t(a["context"])}'+c.l('競賽資訊來源：',' Competition details: ')+', '.join(url for _,url in a['sources'])
+                out+=[line]
+                for item in a.get('press') or []:
+                    out+=['  '+c.l('媒體報導：','Press coverage: ')+f'{item["publisher"]} ({item["date"]}) {item["url"]} {item["title"]["zh"]}',
+                          '  '+c.t(item['summary'])]
                 if a.get('image'):
                     out+=['  '+c.l('說明圖：','Graphic: ')+c.t(a['image']['caption'])+' '+f"{base}assets/{a['image']['file']}.webp"]
                 if a['id']=='goldenshield-2026':

@@ -74,6 +74,25 @@ STUDENT_ACHIEVEMENTS = [
             (bi('第21屆資安技能金盾獎競賽要點', 'Official competition rules, 21st edition (Chinese)'),
              'https://csc.nics.nat.gov.tw/shield.aspx'),
         ],
+        # 2026-12-18: iThome report published 2026-12-17, checked against
+        # https://www.ithome.com.tw/pr/181457 . Team name only; no student names.
+        # The Chinese title is kept in both languages.
+        press=[
+            dict(
+                url='https://www.ithome.com.tw/pr/181457',
+                publisher='iThome',
+                publisher_url='https://www.ithome.com.tw/',
+                date='2026-12-17',
+                title=bi(
+                    '元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三',
+                    '元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三',
+                ),
+                summary=bi(
+                    'iThome 於 2026 年 12 月 17 日刊登〈元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三〉，報導元智大學資訊學院的資安實戰培育成果，並寫到我指導的 M1RAGE Lab 學生隊伍 Nullptrtracefishdeleted 獲得第21屆資安技能金盾獎大專校院組第三名。文末附有實驗室頁連結。',
+                    'On 17 December 2026, iThome published 「元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三」, a report on practical cybersecurity training at Yuan Ze University’s College of Informatics. It notes that Nullptrtracefishdeleted, the M1RAGE Lab student team I advise, placed third in the university and college division of the 21st Cybersecurity Skills Golden Shield Award (資安技能金盾獎), and links to the lab page.',
+                ),
+            ),
+        ],
     ),
 ]
 
