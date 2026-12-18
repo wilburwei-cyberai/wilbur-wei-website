@@ -1,3 +1,9 @@
+# 2026-12-18（五門線上課程換成 v2 原檔）
+
+五門線上課程改用新的單檔原頁：/courses/skill-basics/、/courses/skillspector/、/courses/casbin-editor/、/courses/openrefine/、/courses/autofa/。網址不變，skill-basics 沒有改成 skill-intro。正文不改。原檔 head 裡已有的 title、description、og 與 twitter 先拿掉，再補上全站的 title、description、canonical、hreflang、og（含 og:url 與預設 og:image）、twitter 與 Course JSON-LD，每頁只留一組。原檔左下角「← 課程總覽」保留，不再另外加左上角返回連結。五門課的 sitemap lastmod 為 2026-12-18。課程總覽頁維持站內既有版本。
+
+---
+
 # 2026-12-18（iThome 金盾獎報導）
 
 實驗室頁與關於頁補上 iThome 2026 年 12 月 17 日報導〈元智大學資訊學院深耕資安實戰訓練，勇奪第21屆金盾獎大專校院組第三〉（https://www.ithome.com.tw/pr/181457），作為第21屆資安技能金盾獎大專校院組第三名的第三方佐證。中英文實驗室頁放在金盾獎段落，關於頁放在獲獎照片與第三方佐證。學生隊伍的 JSON-LD 以 NewsArticle 掛上 subjectOf 與 citation，含標題、iThome 與刊登日期。llms.txt 與 llms-full.txt 同步。這四頁的 sitemap lastmod 改為 2026-12-18。
