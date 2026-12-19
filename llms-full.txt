@@ -118,6 +118,8 @@ AutoFA 線上課程由魏得恩製作，用 NVIDIA 開源的 AutoFA（https://gi
 Casbin Editor：https://wilburwei.com/courses/casbin-editor/
 OpenRefine：https://wilburwei.com/courses/openrefine/
 AutoFA：https://wilburwei.com/courses/autofa/
+來源與授權：https://wilburwei.com/courses/notices/
+授權聲明純文字檔：https://wilburwei.com/courses/THIRD_PARTY_NOTICES.txt
 
 
 ### 照片

@@ -14,13 +14,14 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'content'))
 from guide_pages import GUIDES, plain, text_chunks
 from site_config import CF_ANALYTICS_TOKEN
-from courses import GUIDE_LINKS, catalog_slugs
+from courses import GUIDE_LINKS, NOTICES_SLUG, catalog_slugs
 GUIDE_BY_SLUG_CHECK={g.slug for g in GUIDES}
 ZH_ONLY={guide.slug for guide in GUIDES}
-ZH_ONLY_COURSES=set(catalog_slugs())
+ZH_ONLY_COURSES=set(catalog_slugs()) | {NOTICES_SLUG}
 ZH_ONLY_ALL=ZH_ONLY|ZH_ONLY_COURSES
-# Muse single-file courses are copied at build time. They are not the site template.
-RAW_COURSES={'courses/skill-basics','courses/skillspector','courses/casbin-editor','courses/openrefine','courses/autofa'}
+# Single-file exports are copied at build time. They are not the site template.
+# The license page is included because it also has no site header.
+RAW_COURSES={'courses/skill-basics','courses/skillspector','courses/casbin-editor','courses/openrefine','courses/autofa', NOTICES_SLUG}
 def raw_course(path):
     rel=path.relative_to(ROOT).as_posix()
     return page_slug(path) in RAW_COURSES and not rel.startswith('en/')
@@ -722,7 +723,47 @@ _raw_sha={
     'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
     'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
     'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
+    'notices.html':'4b6e6eac1e586cbf1664bf3b1844f6d9afb1e1d453f3862a5048107039ee6705',
+    'THIRD_PARTY_NOTICES.txt':'7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697',
 }
+_notices=(ROOT/'courses/notices/index.html').read_text()
+assert len(re.findall(r'<title\b', _notices, flags=re.I))==1, 'notices title'
+assert len(re.findall(r'<meta\b[^>]*\bname="description"', _notices, flags=re.I))==1, 'notices description'
+for _prop in ('og:type','og:locale','og:title','og:description','og:url','og:image'):
+    assert len(re.findall(rf'<meta\b[^>]*\bproperty="{_prop}"', _notices, flags=re.I))==1, ('notices', _prop)
+assert len(re.findall(r'<meta\b[^>]*\bname="twitter:card"', _notices, flags=re.I))==1, 'notices twitter'
+assert 'rel="canonical" href="https://wilburwei.com/courses/notices/"' in _notices
+assert 'hreflang="zh-Hant" href="https://wilburwei.com/courses/notices/"' in _notices
+assert 'hreflang="x-default" href="https://wilburwei.com/courses/notices/"' in _notices
+assert 'property="og:url" content="https://wilburwei.com/courses/notices/"' in _notices
+assert 'property="og:image" content="https://wilburwei.com/assets/social-card-v2.png"' in _notices
+assert 'muse' not in _notices.lower() and 'skill-intro' not in _notices
+assert _notices.count('← 課程總覽')==1 and 'href="../"' in _notices
+assert 'ww-back' not in _notices and 'aria-label="回到課程總覽"' not in _notices
+assert '本網站課程為繁體中文教學整理' in _notices
+_ntypes=[n.get('@type') for n in docs[ROOT/'courses/notices/index.html'].ld[0]['@graph']]
+assert 'WebPage' in _ntypes and 'Course' not in _ntypes, _ntypes
+_txt_out=(ROOT/'courses/THIRD_PARTY_NOTICES.txt').read_bytes()
+_txt_src=(ROOT/'content/courses_raw/THIRD_PARTY_NOTICES.txt').read_bytes()
+assert _txt_out==_txt_src, 'THIRD_PARTY_NOTICES.txt output differs from the source file'
+assert hashlib.sha256(_txt_out).hexdigest()=='7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697'
+assert 'muse' not in _txt_out.decode('utf-8').lower()
+assert '<p><a class="text-link" href="notices/">來源與授權標示' in _course_index
+assert '<p><a class="text-link" href="THIRD_PARTY_NOTICES.txt">授權聲明純文字檔' in _course_index
+assert '五門課的開源來源與授權條款，我另外寫成一頁，也放了一份純文字聲明。' in _course_index
+assert 'https://wilburwei.com/courses/notices/' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/THIRD_PARTY_NOTICES.txt' in (ROOT/'llms.txt').read_text()
+assert 'https://wilburwei.com/courses/notices/' in (ROOT/'llms-full.txt').read_text()
+for _course_url in (
+    'https://wilburwei.com/courses/skill-basics/',
+    'https://wilburwei.com/courses/skillspector/',
+    'https://wilburwei.com/courses/casbin-editor/',
+    'https://wilburwei.com/courses/openrefine/',
+    'https://wilburwei.com/courses/autofa/',
+):
+    assert _lastmods[_course_url]=='2026-12-18', (_course_url, _lastmods[_course_url])
+assert _lastmods['https://wilburwei.com/courses/']=='2026-12-19', _lastmods['https://wilburwei.com/courses/']
+assert _lastmods['https://wilburwei.com/courses/notices/']=='2026-12-19', _lastmods['https://wilburwei.com/courses/notices/']
 for _name,_expect in _raw_sha.items():
     _got=hashlib.sha256((ROOT/'content'/'courses_raw'/_name).read_bytes()).hexdigest()
     assert _got==_expect,(_name,'export bytes changed',_got)

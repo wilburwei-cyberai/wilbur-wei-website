@@ -1,0 +1,6 @@
+來源與授權標示（詳見 notices/ 頁面）
+- SkillSpector (NVIDIA/SkillSpector): Apache-2.0
+- AutoFA (NVIDIA/AutoFA): CC-BY-4.0 AND Apache-2.0; 第三方素材見上游 THIRD_PARTY_NOTICES.md
+- OpenRefine (OpenRefine/OpenRefine): 程式 BSD-3-Clause; 文件 CC BY 4.0
+- Casbin Editor (apache/casbin-editor): Apache-2.0
+本課程為繁體中文教學整理, 非各專案官方文件, 亦不代表原專案背書。

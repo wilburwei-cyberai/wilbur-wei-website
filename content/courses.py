@@ -10,7 +10,13 @@ The public catalog is /courses/. Each course is a child page such as
 4. Add a sitemap lastmod in content/lastmod.py.
 
 Slugs listed here are Chinese only. The index page is Chinese only too.
+
+/courses/notices/ is the license page (NOTICES_SLUG). It is not a course,
+so it is not listed in COURSES.
 """
+
+# License page. Chinese only. Not a course, so it stays out of COURSES.
+NOTICES_SLUG = 'courses/notices'
 
 # First person. Mention Muse by name. Never link to muse.ai, and do not
 # say the course body lives on wilburwei.com.

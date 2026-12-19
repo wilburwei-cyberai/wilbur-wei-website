@@ -27,6 +27,7 @@
 - [Casbin Editor 線上課程](https://wilburwei.com/courses/casbin-editor/): Casbin Editor 繁體中文線上課程：在瀏覽器寫授權模型與政策，從 PERM、policy、ACL、RBAC、ABAC 到整合上線。元智大學資訊工程學系助理教授魏得恩的線上課程。
 - [OpenRefine 線上課程](https://wilburwei.com/courses/openrefine/): OpenRefine 繁體中文線上課程：把髒資料整理成能用的資料，從安裝、匯入、Facet、Cluster、GREL 到對照、匯出與操作重用。元智大學資訊工程學系助理教授魏得恩的線上課程。
 - [AutoFA 線上課程](https://wilburwei.com/courses/autofa/): AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。
+- [來源與授權標示](https://wilburwei.com/courses/notices/): 我整理的五門繁體中文線上課程，開源專案來源、授權條款與非官方聲明都在這一頁。 純文字檔：https://wilburwei.com/courses/THIRD_PARTY_NOTICES.txt
 - [顧問](https://wilburwei.com/consulting/): 魏得恩 Wilbur Wei 提供 AI Agent 安全、零信任、AD 風險與資安治理顧問，並協助企業盤點 AI 導入與流程改善需求，討論評估範圍及可執行的優先順序。
 - [資安幕僚](https://wilburwei.com/advisor/): 企業主資安幕僚站在老闆身邊，把資安風險翻成停工、罰則、商譽與客戶信任的語言，幫忙排優先順序。說明適合誰、做什麼、不做什麼。
 - [指南](https://wilburwei.com/guides/): 給企業主的資安指南。用老闆聽得懂的方式，說明平常、出事與合規分別該找誰，並連到企業主資安幕僚說明與官方來源。

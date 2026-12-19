@@ -8,7 +8,7 @@ import posixpath
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +26,7 @@ from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS,
 from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
 from lastmod import PAGE_LASTMOD
 from site_config import CF_ANALYTICS_TOKEN
-from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, RAW_COURSE_DETAILS, catalog_slugs, raw_course_nodes
+from courses import CATALOG_NOTE, COURSE_NOTE, COURSES, GUIDE_LINKS, NOTICES_SLUG, RAW_COURSE_DETAILS, catalog_slugs, raw_course_nodes
 from skillspector_course import COURSE_FAQ, course_nodes
 from skill_basics_course import FAQ as SKILL_BASICS_FAQ, skill_basics_nodes
 # The first guide predates the guide files; its dates live here and feed both the visible line and the schema.
@@ -41,7 +41,7 @@ FAQ['guides/who-to-call'] = GUIDE_FAQ
 ZH_ONLY = {guide.slug for guide in GUIDES}
 # Online courses have no English pages. The language switch opens the English
 # homepage, not the English guides index used by ZH_ONLY.
-ZH_ONLY_COURSES = set(catalog_slugs())
+ZH_ONLY_COURSES = set(catalog_slugs()) | {NOTICES_SLUG}
 FAQ['courses/skillspector'] = COURSE_FAQ
 FAQ['courses/skill-basics'] = SKILL_BASICS_FAQ
 for _guide in GUIDES:
@@ -784,8 +784,9 @@ def guide_article(c):
 def courses_index(c):
     cards=''.join('<article class="card"><h3>'+e(course['title'])+'</h3>'+paragraph(course['summary'])+c.link(course['slug'],'開始閱讀')+'</article>' for course in COURSES)
     body=c.section(c.heading('COURSES','目前可以上的課')+paragraph('這個專區收錄可自行閱讀的線上課程。之後的新課程也會加在這裡。')+paragraph('建議先上入門，再上 SkillSpector（8 課）。')+paragraph('另外我也做了 Casbin Editor 與 OpenRefine 兩門課，分別帶你寫授權規則，以及清理髒資料。')+paragraph('我也做了 AutoFA 這門課，帶你分析 agent 為什麼失敗。它是 NVIDIA 的開源專案，目前是 research preview，還不是 production-ready。')+'<div class="grid-2">'+cards+'</div>',id='catalog')
+    body+=c.section(c.heading('NOTICES','來源與授權')+paragraph('五門課的開源來源與授權條款，我另外寫成一頁，也放了一份純文字聲明。')+'<p><a class="text-link" href="notices/">來源與授權標示 <span aria-hidden="true">↗</span></a></p><p><a class="text-link" href="THIRD_PARTY_NOTICES.txt">授權聲明純文字檔 <span aria-hidden="true">↗</span></a></p>',id='notices')
     body+=c.section(c.heading('TRAINING','和企業內訓不同')+paragraph('線上課程是公開教材，可自行閱讀。若要依團隊角色、工具與時數安排內訓，請看企業內訓頁。')+c.link('training','前往企業內訓'),id='corporate',tinted=True)
-    return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
+    return page_hero(c,'線上課程',CATALOG_NOTE,[('catalog','目前的課程'),('notices','來源與授權'),('corporate','企業內訓')],eyebrow='WILBUR WEI / ONLINE COURSES')+body
 
 RENDERERS={'transformation':transformation,'':home,'speaking':speaking,'training':training,'consulting':consulting,'experience':experience,'research':research,'about':about,'teaching':teaching,'lab':lab,'advisor':advisor,'guides':guides_index,'guides/who-to-call':who_to_call,'courses':courses_index}
 for _guide in GUIDES:
@@ -1226,7 +1227,7 @@ def llms_txt(base):
             insert=slugs.index('guides/who-to-call')+1
             slugs[insert:insert]=[guide.slug for guide in GUIDES]
             training_at=slugs.index('training')+1
-            slugs[training_at:training_at]=catalog_slugs()
+            slugs[training_at:training_at]=[*catalog_slugs(), NOTICES_SLUG]
         return slugs
     def llms_line(c, s):
         desc=c.t(PAGES[s]['description'])
@@ -1236,6 +1237,8 @@ def llms_txt(base):
             desc='我整理的繁體中文線上課程。目前開設 Skill 入門、SkillSpector、Casbin Editor、OpenRefine 與 AutoFA 五門課。SkillSpector 教你在安裝 AI agent skill 之前做安全檢查。'+CATALOG_NOTE
         elif s=='courses/skillspector':
             desc='NVIDIA 開源的 SkillSpector 怎麼用。魏得恩整理的繁體中文課，從安裝、掃描、風險分數到安裝決策，內容改寫自官方 README。'+COURSE_NOTE
+        elif s==NOTICES_SLUG:
+            desc=desc+' 純文字檔：'+c.base+'courses/THIRD_PARTY_NOTICES.txt'
         return f"- [{c.t(PAGES[s]['label'])}]({c.url(s)}): {desc}"
     out+=[llms_line(zh,s) for s in llms_slugs('zh')]
     out+=['','## English pages','']
@@ -1293,7 +1296,9 @@ def llms_full_txt(base):
                   f'課程：{base}courses/skillspector/',
                   f'Casbin Editor：{base}courses/casbin-editor/',
                   f'OpenRefine：{base}courses/openrefine/',
-                  f'AutoFA：{base}courses/autofa/','']
+                  f'AutoFA：{base}courses/autofa/',
+                  f'來源與授權：{base}courses/notices/',
+                  f'授權聲明純文字檔：{base}courses/THIRD_PARTY_NOTICES.txt','']
         out+=['','### '+c.l('照片','Photos'),'']+photo_llms_lang(c, base)
         out+=['','### '+c.l('常見問題','Frequently asked questions'),'']
         faq_slugs=['about','','speaking','training','consulting','transformation','advisor','guides/who-to-call']
@@ -1325,6 +1330,8 @@ RAW_COURSE_SHA256={
     'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
     'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
 }
+NOTICES_HTML_SHA256='4b6e6eac1e586cbf1664bf3b1844f6d9afb1e1d453f3862a5048107039ee6705'
+NOTICES_TXT_SHA256='7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697'
 _HEAD_REGION=re.compile(r'(<head\b[^>]*>)(.*?)(</head>)', re.I|re.S)
 _HEAD_TITLE=re.compile(r'<title\b[^>]*>.*?</title>', re.I|re.S)
 _HEAD_META=re.compile(r'<meta\b[^>]*>', re.I)
@@ -1410,6 +1417,110 @@ def publish_raw_course(c):
         raise ValueError(f'{c.slug} should keep exactly one 課程總覽 link')
     return text
 
+def _reject_muse(text, label):
+    if re.search(r'muse', text, re.I):
+        raise ValueError(f'{label} contains muse')
+
+def _export_body(text):
+    match=re.search(r'<body\b[^>]*>(.*?)</body>', text, re.I|re.S)
+    if not match:
+        raise ValueError('export has no body element')
+    return match.group(1)
+
+def _local_export_links(text, page_dir, label):
+    """Relative links in a single-file export must resolve. skill-intro is not a page."""
+    if 'skill-intro' in text:
+        raise ValueError(f'{label} contains skill-intro')
+    for match in re.finditer(r'''(?:href|src)\s*=\s*(['"])(.*?)\1''', text, re.I|re.S):
+        raw_url=match.group(2).strip()
+        parts=urlsplit(raw_url)
+        if parts.scheme or parts.netloc:
+            continue
+        path=unquote(parts.path)
+        if path.startswith('/'):
+            dest=(ROOT/path.lstrip('/')).resolve()
+        elif path:
+            dest=(page_dir/path).resolve()
+        else:
+            dest=page_dir.resolve()
+        if dest.is_dir():
+            dest=dest/'index.html'
+        if not dest.exists():
+            raise ValueError(f'{label} broken link {raw_url}')
+
+def _export_head(c, linked):
+    """Site title, description, canonical, hreflang, og, twitter and JSON-LD."""
+    title=c.t(PAGES[c.slug]['title'])
+    description=c.t(PAGES[c.slug]['description'])
+    url=c.url()
+    ld=json.dumps(linked,ensure_ascii=False).replace('</','<\\/')
+    return (
+        f'<title>{e(title)}</title>\n'
+        f'<meta name="description" content="{e(description,quote=True)}">\n'
+        f'<link rel="canonical" href="{e(url,quote=True)}">\n'
+        f'<link rel="alternate" hreflang="zh-Hant" href="{e(url,quote=True)}">\n'
+        f'<link rel="alternate" hreflang="x-default" href="{e(url,quote=True)}">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="Wilbur Wei · AI Security">\n'
+        f'<meta property="og:title" content="{e(title,quote=True)}">\n'
+        f'<meta property="og:description" content="{e(description,quote=True)}">\n'
+        f'<meta property="og:url" content="{e(url,quote=True)}">\n'
+        '<meta property="og:locale" content="zh_TW">\n'
+        f'<meta property="og:image" content="{c.base}assets/social-card-v2.png">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:alt" content="Wilbur Wei — AI Security · Speaking · Training · Consulting">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{e(title,quote=True)}">\n'
+        f'<meta name="twitter:description" content="{e(description,quote=True)}">\n'
+        f'<meta name="twitter:image" content="{c.base}assets/social-card-v2.png">\n'
+        f'<script type="application/ld+json">{ld}</script>\n'
+    )
+
+def publish_course_notices(c):
+    """License page. Body stays as exported. Head duplicates are replaced with WebPage JSON-LD."""
+    name='notices.html'
+    source=ROOT/'content'/'courses_raw'/name
+    raw=source.read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest!=NOTICES_HTML_SHA256:
+        raise ValueError(f'{name} sha256 {digest} does not match the notices export')
+    original=raw.decode('utf-8')
+    _reject_muse(original, c.slug)
+    text=strip_export_head_duplicates(original, c.slug)
+    linked=schema(c)
+    linked['@graph']=[node for node in linked['@graph'] if node.get('@type')!='FAQPage']
+    types=[node.get('@type') for node in linked['@graph']]
+    if 'Course' in types or 'WebPage' not in types:
+        raise ValueError(f'{c.slug} JSON-LD must include WebPage and not Course')
+    head=_export_head(c, linked)
+    text,n=re.subn(r'(<head\b[^>]*>)',r'\1\n'+head,text,count=1,flags=re.I)
+    if n!=1:
+        raise ValueError(f'{c.slug} has no head element')
+    if _export_body(original)!=_export_body(text):
+        raise ValueError(f'{c.slug} body changed')
+    _reject_muse(text, c.slug)
+    # The export already has one in-page 「← 課程總覽」 link. Do not add another.
+    if 'ww-back' in text or 'aria-label="回到課程總覽"' in text:
+        raise ValueError(f'{c.slug} must not add a second back link')
+    if text.count('← 課程總覽')!=1:
+        raise ValueError(f'{c.slug} should keep exactly one 課程總覽 link')
+    _local_export_links(text, ROOT/'courses'/'notices', c.slug)
+    return text
+
+def publish_third_party_notices():
+    """Copy the plain-text license file byte for byte after sha256 and muse checks."""
+    name='THIRD_PARTY_NOTICES.txt'
+    source=ROOT/'content'/'courses_raw'/name
+    raw=source.read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest!=NOTICES_TXT_SHA256:
+        raise ValueError(f'{name} sha256 {digest} does not match the notices export')
+    _reject_muse(raw.decode('utf-8'), name)
+    dest=ROOT/'courses'/name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(raw)
+
 def build(base):
     base=base.rstrip('/')+'/'
     parts=urlsplit(base)
@@ -1428,7 +1539,13 @@ def build(base):
             c=Page(slug,lang,base)
             dst=ROOT/directory(slug,lang)/'index.html'
             dst.parent.mkdir(parents=True,exist_ok=True)
-            dst.write_text(publish_raw_course(c) if slug in RAW_COURSE_FILES else render(c))
+            if slug==NOTICES_SLUG:
+                page_html=publish_course_notices(c)
+            elif slug in RAW_COURSE_FILES:
+                page_html=publish_raw_course(c)
+            else:
+                page_html=render(c)
+            dst.write_text(page_html)
             urls.append(c.url())
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
     ET.register_namespace('xhtml','http://www.w3.org/1999/xhtml')
@@ -1458,6 +1575,7 @@ def build(base):
     (ROOT/'CNAME').write_text(host+'\n')
     (ROOT/'.nojekyll').write_text('Static HTML site. Skip Jekyll processing.\n')
     (ROOT/'404.html').write_text(f'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>找不到頁面｜Wilbur Wei</title><style>body{{font:18px/1.8 system-ui;background:#f5f2eb;color:#202520;max-width:700px;margin:15vh auto;padding:24px}}a{{color:#294c3e}}</style><main><p>404</p><h1>找不到這個頁面</h1><p>This page could not be found.</p><a href="{base}">回到首頁 / Home</a></main></html>')
+    publish_third_party_notices()
     print(f'Built {len(urls)} pages for {base}')
 
 if __name__=='__main__':
