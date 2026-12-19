@@ -1,3 +1,9 @@
+# 2026-12-19（線上課程來源與授權標示）
+
+線上課程專區新增 /courses/notices/。正文沿用原檔，建置時核對 sha256，拿掉原檔 head 裡重複的 title 與 description，再補上全站的 title、description、canonical、hreflang、og（含 og:url 與預設 og:image）、twitter 與 WebPage JSON-LD。頁內「← 課程總覽」保留，不再另外加返回連結。純文字授權聲明原樣輸出到 /courses/THIRD_PARTY_NOTICES.txt。課程總覽頁加上這兩份文件的連結。英文站沒有線上課程專區，所以沒有對應連結。五門課正文不改。總覽頁與授權頁的 sitemap lastmod 為 2026-12-19。
+
+---
+
 # 2026-12-18（五門線上課程換成 v2 原檔）
 
 五門線上課程改用新的單檔原頁：/courses/skill-basics/、/courses/skillspector/、/courses/casbin-editor/、/courses/openrefine/、/courses/autofa/。網址不變，skill-basics 沒有改成 skill-intro。正文不改。原檔 head 裡已有的 title、description、og 與 twitter 先拿掉，再補上全站的 title、description、canonical、hreflang、og（含 og:url 與預設 og:image）、twitter 與 Course JSON-LD，每頁只留一組。原檔左下角「← 課程總覽」保留，不再另外加左上角返回連結。五門課的 sitemap lastmod 為 2026-12-18。課程總覽頁維持站內既有版本。

@@ -287,6 +287,11 @@ PAGES['courses/autofa'] = {
     'title': {'zh': 'AutoFA 線上課程：從 pass rate 到 failure modes｜魏得恩 Wilbur Wei'},
     'description': {'zh': 'AutoFA 繁體中文線上課程：分析已完成的 agent evaluation traces，從 pass rate、failure modes 到可重跑的 detectors。元智大學資訊工程學系助理教授魏得恩的線上課程。'},
 }
+PAGES['courses/notices'] = {
+    'label': {'zh': '來源與授權標示'},
+    'title': {'zh': '來源與授權標示｜線上課程｜魏得恩 Wilbur Wei'},
+    'description': {'zh': '我整理的五門繁體中文線上課程，開源專案來源、授權條款與非官方聲明都在這一頁。'},
+}
 
 # Traditional Chinese guides. English pages are intentionally not generated.
 from guide_pages import GUIDES
