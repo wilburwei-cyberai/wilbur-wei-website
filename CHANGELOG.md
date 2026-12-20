@@ -1,3 +1,9 @@
+# 2026-12-21（歷年紀錄頁職稱與第三方佐證）
+
+中英文歷年紀錄頁在頁首導言下方新增現任職稱與公開佐證。正文以第一人稱寫出元智大學資訊工程學系助理教授、M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長與衛生福利部資安稽核委員，並連到關於頁已刊出的第三方頁面與 iThome 金盾獎報導。頁面 title、description 與 JSON-LD 維持原結構。這兩頁的 sitemap lastmod 為 2026-12-21。
+
+---
+
 # 2026-12-19（線上課程來源與授權標示）
 
 線上課程專區新增 /courses/notices/。正文沿用原檔，建置時核對 sha256，拿掉原檔 head 裡重複的 title 與 description，再補上全站的 title、description、canonical、hreflang、og（含 og:url 與預設 og:image）、twitter 與 WebPage JSON-LD。頁內「← 課程總覽」保留，不再另外加返回連結。純文字授權聲明原樣輸出到 /courses/THIRD_PARTY_NOTICES.txt。課程總覽頁加上這兩份文件的連結。英文站沒有線上課程專區，所以沒有對應連結。五門課正文不改。總覽頁與授權頁的 sitemap lastmod 為 2026-12-19。
