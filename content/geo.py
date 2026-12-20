@@ -65,6 +65,31 @@ THIRD_PARTY = [
         'Micro-course “人工智慧輔助駭客攻防實務” (AI-assisted offensive and defensive security practice) on 8 May 2026; the speaker is listed as 魏得恩, Assistant Professor of Computer Science and Engineering at Yuan Ze University.')),
 ]
 
+# GEO X4: first-person opening summary on /experience/ and /en/experience/.
+# Facts and URLs restated from /about/ and /en/about/ only. Visible copy stays
+# in first person; quoted third-party wording keeps the published names.
+EXPERIENCE_IDENTITY = bi(
+    '我現任元智大學資訊工程學系助理教授、M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長與衛生福利部資安稽核委員。下列已公開的第三方頁面可供核對。',
+    'I am Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University, and Director, M1RAGE Lab. I am also Honorary Chair, Taiwan SME Information Security Association (TWSMEISA), and a cybersecurity audit committee member appointed by the Ministry of Health and Welfare. The public third-party pages below record these titles.')
+EXPERIENCE_THIRD_PARTY = [
+    (THIRD_PARTY[0][0], THIRD_PARTY[0][1],
+     bi('列我為助理教授；主要經歷列 M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長、衛生福利部資安稽核委員。',
+        'Lists me as Assistant Professor, with M1RAGE Lab Director, Honorary Chair of TWSMEISA and Ministry of Health and Welfare cybersecurity audit committee member among my roles.')),
+    (THIRD_PARTY[1][0],
+     bi('台灣中小企業資訊安全協會：監理事會', 'Taiwan SME Information Security Association'),
+     bi('名單寫我為名譽理事長（元智大學資訊工程學系助理教授），並附個人網站連結至本站。',
+        'Names me Honorary Chair and Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University, and links to this site.')),
+    (THIRD_PARTY[2][0], THIRD_PARTY[2][1],
+     bi('2025 年 2 月 27 日演講主講人寫為元智大學資訊工程學系助理教授。',
+        'Lists me as Assistant Professor, Department of Computer Science and Engineering, Yuan Ze University, for a talk on 27 February 2025.')),
+    (THIRD_PARTY[3][0], THIRD_PARTY[3][1],
+     bi('2026 年 5 月 8 日微型課程講者寫為元智大學資工系助理教授。',
+        'Lists me as Assistant Professor of Computer Science and Engineering at Yuan Ze University for a micro-course on 8 May 2026.')),
+]
+EXPERIENCE_PRESS = bi(
+    '寫到我指導的 M1RAGE Lab 學生隊伍獲得第21屆資安技能金盾獎大專校院組第三名。',
+    'Notes that the M1RAGE Lab student team I advise placed third in the university and college division of the 21st Cybersecurity Skills Golden Shield Award.')
+
 KNOWS_ABOUT = bi(
     ['AI Agent 資安', '生成式 AI 資安', 'LLM 威脅建模', '零信任架構', 'Active Directory 資安',
      'AI 輔助資安防禦', '資安治理與 ISO 27001', 'AI 賦能轉型', '企業流程優化'],

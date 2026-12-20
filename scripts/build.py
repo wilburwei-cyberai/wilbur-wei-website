@@ -21,7 +21,7 @@ from transformation import INTRO as TRANSFORMATION_INTRO, SCENARIOS, STEPS, ASKE
 from research_directions import INTRO as FUTURE_INTRO, DIRECTIONS as FUTURE_DIRECTIONS
 from research_projects import RESEARCH_PROJECTS
 from profile import FACULTY_URL, ROLES, METRICS, ACHIEVEMENT_INTRO, METRIC_CONTEXT, AWARD_DESCRIPTION
-from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ, SALES_FAQ, POSITIONING_EN, POSITIONING_ZH, with_positioning_en, with_positioning_zh, TITLE, ASSOCIATION, MOHW, THIRD_PARTY
+from geo import AI_CRAWLERS, SAME_AS, KNOWS_ABOUT, AWARDS, SUMMARY, PROFILE_FAQ, SALES_FAQ, POSITIONING_EN, POSITIONING_ZH, with_positioning_en, with_positioning_zh, TITLE, ASSOCIATION, MOHW, THIRD_PARTY, EXPERIENCE_IDENTITY, EXPERIENCE_THIRD_PARTY, EXPERIENCE_PRESS
 from owner_guide import ADVISOR_FAQ, ADVISOR_H1, ADVISOR_LEAD, ADVISOR_SECTIONS, ADVISOR_SERVICE, GUIDE_FAQ, GUIDE_H1, GUIDE_LEAD, GUIDE_NOTE, GUIDE_SECTIONS, SOURCES
 from guide_pages import GUIDE_BY_SLUG, GUIDES, RELATED, date_line, plain, related_html, render_guide, render_inline
 from lastmod import PAGE_LASTMOD
@@ -566,8 +566,21 @@ def consulting(c):
     result+=c.section(c.heading('START A CONVERSATION',c.l('用一段需求說明，開始討論。','Start with a short brief.'))+paragraph(c.l('請先提供不含機密的背景、問題與期望成果。我們再確認評估範圍、所需資料、時程與交付方式。','Send a non-confidential outline of your context, problem and desired outcome. We can then agree on the scope, inputs, timeline and deliverables.'))+c.button(c.l('討論顧問需求','Discuss consulting'),c.mail('consulting')),tinted=True)
     return result+faq(c,'consulting')
 
+def experience_identity_html(c):
+    """Opening titles and already-published third-party links for /experience/."""
+    items=''.join(
+        f'<li><a href="{e(url,quote=True)}" rel="noopener" target="_blank">{e(c.t(name))}</a>{c.l("：",": ")}{e(c.t(says))}</li>'
+        for url,name,says in EXPERIENCE_THIRD_PARTY)
+    achievement=next((a for a in STUDENT_ACHIEVEMENTS if a['id']=='goldenshield-2026'), None)
+    for item in (achievement or {}).get('press') or []:
+        items+=f'<li>{press_link(c, item, blank=True)}{c.l("：",": ")}{e(c.t(EXPERIENCE_PRESS))}</li>'
+    return ('<div class="callout" id="identity-summary">'
+            +paragraph(c.t(EXPERIENCE_IDENTITY))
+            +f'<ul class="source-list">{items}</ul></div>')
+
 def experience(c):
     result=page_hero(c,c.l('演講、授課與教材紀錄','Speaking, teaching and courseware'),c.l('依年度與合作情境整理。演講、實作課程、系列課程與教材設計各自標示，排定活動保留目前狀態。','Records by year and context. Talks, hands-on courses, series and courseware retain their type and status.'))
+    result+=c.section(c.heading('CURRENT TITLES',c.l('現任職稱與公開佐證','Current titles and public sources'))+experience_identity_html(c),id='identity',tinted=True)
     kinds=[('',bi('全部類型','All types')),('talk',bi('演講','Talks')),('course',bi('課程','Courses')),('series',bi('系列課程','Course series')),('workshop',bi('工作坊設計','Workshop design')),('teaching',bi('教材','Courseware')),('collaboration',bi('授課合作','Teaching collaboration'))]
     filters=f'<div class="filter-bar" id="record-filters" hidden><label for="record-search">{c.l("搜尋主題或單位","Search topics or organisations")}<input type="search" id="record-search" placeholder="{c.l("例如：零信任、自強基金會","e.g. zero trust, TCFST")}"></label><label for="record-kind">{c.l("類型","Type")}<select id="record-kind">'+''.join(f'<option value="{key}">{e(c.t(label))}</option>' for key,label in kinds)+f'</select></label><div id="record-count" class="filter-count" aria-live="polite"></div></div>'
     records=sorted(RECORDS,key=lambda r:-(r['year'] or 0))
