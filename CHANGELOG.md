@@ -1,3 +1,9 @@
+# 2026-12-21（圖片與活動結構化資料）
+
+全站 ImageObject 補上 Google 圖片中繼資料需要的 creator、copyrightNotice 與 acquireLicensePage。形象照、金盾獎頒獎照與自強基金會上課照的 creator 為 Person 魏得恩，沿用既有「照片提供：魏得恩」。R&D 100 照片的 creator 為 Organization 經濟部產業技術司，沿用既有照片來源與產業技術司案例頁。金盾獎決賽說明圖補上 creditText、creator 與 copyrightNotice。acquireLicensePage 指向各語言首頁既有的聯絡區，沒有新增授權條款頁，也沒有寫入 license。OPEN LAB 2026 的 Event 維持既有名稱、開始與結束時間、Place 地址與主辦單位；沒有本站託管的活動圖片，因此不加入 image。課程範例裡的 my-skill 與 SKILL.md 不是連結，Muse 原檔不改。可見正文不變。首頁 msvalidate.01 不變。
+
+---
+
 # 2026-12-21（歷年紀錄頁職稱與第三方佐證）
 
 中英文歷年紀錄頁在頁首導言下方新增現任職稱與公開佐證。正文以第一人稱寫出元智大學資訊工程學系助理教授、M1RAGE Lab 主持人、台灣中小企業資訊安全協會名譽理事長與衛生福利部資安稽核委員，並連到關於頁已刊出的第三方頁面與 iThome 金盾獎報導。頁面 title、description 與 JSON-LD 維持原結構。這兩頁的 sitemap lastmod 為 2026-12-21。

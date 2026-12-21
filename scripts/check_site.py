@@ -429,6 +429,10 @@ for lang,prefix in [('zh',''),('en','en/')]:
         image_node=team.get('image')
         assert image_node and image_node['@type']=='ImageObject' and image_node['contentUrl']==f"https://wilburwei.com/assets/{img['file']}.webp", lang
         assert image_node['caption']==img['caption'][lang] and image_node['description']==img['alt'][lang], lang
+        assert image_node['creditText']==img['caption'][lang], lang
+        assert image_node['creator']['@type']=='Person' and image_node['creator']['name']==('魏得恩' if lang=='zh' else 'Wilbur Wei'), lang
+        assert image_node['copyrightNotice']==('魏得恩' if lang=='zh' else 'Wilbur Wei'), lang
+        assert image_node['acquireLicensePage']==('https://wilburwei.com/#contact' if lang=='zh' else 'https://wilburwei.com/en/#contact'), lang
         assert f"https://wilburwei.com/assets/{img['file']}.webp" in llms_full, lang
         if a['id']=='goldenshield-2026':
             photo_file='wilbur-wei-m1rage-lab-golden-shield-2026-third.webp'
@@ -457,6 +461,9 @@ for lang,prefix in [('zh',''),('en','en/')]:
             assert photo_ld['@type']=='ImageObject', lang
             assert photo_ld['contentUrl']=='https://wilburwei.com/assets/'+photo_file, lang
             assert photo_ld['caption']==photo_cap[lang] and photo_ld['creditText']==photo_credit[lang], lang
+            assert photo_ld['creator']['@type']=='Person' and photo_ld['creator']['@id']=='https://wilburwei.com/#person', lang
+            assert photo_ld['copyrightNotice']==('魏得恩' if lang=='zh' else 'Wilbur Wei'), lang
+            assert photo_ld['acquireLicensePage']==('https://wilburwei.com/#contact' if lang=='zh' else 'https://wilburwei.com/en/#contact'), lang
             assert photo_ld['width']==1024 and photo_ld['height']==682, lang
             about_ids=[item['@id'] for item in photo_ld['about']]
             assert about_ids==['https://wilburwei.com/#person','https://wilburwei.com/lab/#goldenshield-2026'], lang
@@ -811,5 +818,118 @@ for _p in _cf_pages:
         assert _t.count(_tag+'</body>')==1,(_p,'beacon must be the configured token, right before </body>')
     else:
         assert _n==0 and 'cloudflareinsights' not in _t,(_p,'no analytics token is set, so no beacon may appear')
+
+# Google Image Metadata: every ImageObject needs contentUrl plus credit, creator or copyright.
+# creator must be Person or Organization with a name, never a bare string.
+# Google Event: name, startDate and a Place/VirtualLocation. CourseInstance is not Event.
+ISO_DATE=re.compile(r'^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$')
+EVENT_STATUS={
+    'https://schema.org/EventScheduled','https://schema.org/EventCancelled',
+    'https://schema.org/EventPostponed','https://schema.org/EventRescheduled',
+    'EventScheduled','EventCancelled','EventPostponed','EventRescheduled',
+}
+ATTENDANCE={
+    'https://schema.org/OfflineEventAttendanceMode','https://schema.org/OnlineEventAttendanceMode',
+    'https://schema.org/MixedEventAttendanceMode',
+    'OfflineEventAttendanceMode','OnlineEventAttendanceMode','MixedEventAttendanceMode',
+}
+
+def _walk_ld(obj, found, types):
+    if isinstance(obj, dict):
+        raw=obj.get('@type')
+        labels=raw if isinstance(raw, list) else [raw]
+        if any(label in types for label in labels):
+            found.append(obj)
+        for value in obj.values():
+            _walk_ld(value, found, types)
+    elif isinstance(obj, list):
+        for value in obj:
+            _walk_ld(value, found, types)
+
+def _https_url(value):
+    return isinstance(value, str) and value.startswith('https://')
+
+for p,d in docs.items():
+    images=[]
+    events=[]
+    for block in d.ld:
+        _walk_ld(block, images, {'ImageObject'})
+        _walk_ld(block, events, {'Event'})
+    lang='zh' if d.lang=='zh-Hant' else 'en'
+    license_page='https://wilburwei.com/#contact' if lang=='zh' else 'https://wilburwei.com/en/#contact'
+    owner='魏得恩' if lang=='zh' else 'Wilbur Wei'
+    for image in images:
+        assert image.get('@type')=='ImageObject', (p, image.get('@type'))
+        assert _https_url(image.get('contentUrl')), (p, image.get('contentUrl'))
+        assert isinstance(image.get('creditText'), str) and image['creditText'].strip(), (p, 'creditText')
+        creator=image.get('creator')
+        assert isinstance(creator, dict) and creator.get('@type') in ('Person','Organization'), (p, creator)
+        assert isinstance(creator.get('name'), str) and creator['name'].strip(), (p, 'creator.name')
+        if creator.get('@type')=='Person' and creator.get('@id'):
+            assert creator['@id']=='https://wilburwei.com/#person', (p, creator['@id'])
+        if creator.get('url'):
+            assert _https_url(creator['url']), (p, creator['url'])
+        assert isinstance(image.get('copyrightNotice'), str) and image['copyrightNotice'].strip(), (p, 'copyrightNotice')
+        assert image.get('acquireLicensePage')==license_page, (p, image.get('acquireLicensePage'))
+        assert 'license' not in image, (p, 'no invented license URL')
+        if image.get('contentUrl','').endswith('wilbur-wei-rd100-awards-2022-team.webp'):
+            assert creator['@type']=='Organization', (p, creator)
+            assert creator['name']==('經濟部產業技術司' if lang=='zh' else 'Department of Industrial Technology, Ministry of Economic Affairs'), (p, creator['name'])
+            assert image['copyrightNotice']==creator['name'], (p, image['copyrightNotice'])
+        elif image.get('contentUrl','').endswith('goldenshield-2026-finals-results-highlight.webp'):
+            assert image['creditText']==image.get('caption'), (p, 'graphic creditText')
+            assert creator['@type']=='Person' and creator['name']==owner, (p, creator)
+        else:
+            assert creator['@type']=='Person' and creator['name']==owner, (p, creator)
+            assert image['copyrightNotice']==owner, (p, image['copyrightNotice'])
+        for dash in ('—','–','－','―'):
+            blob=json.dumps(image, ensure_ascii=False)
+            if lang=='zh':
+                assert dash not in blob, (p, dash)
+    slug=page_slug(p)
+    if slug in ('speaking','training','experience'):
+        assert not events, (p, 'speaking/training/experience must not emit Event')
+    for event in events:
+        assert slug=='lab', (p, 'Event JSON-LD is only for the lab community event')
+        assert isinstance(event.get('name'), str) and event['name'].strip(), (p, 'Event.name')
+        assert isinstance(event.get('startDate'), str) and ISO_DATE.match(event['startDate']), (p, event.get('startDate'))
+        if 'T' in event['startDate']:
+            assert event['startDate'].endswith('+08:00'), (p, event['startDate'])
+        if event.get('endDate'):
+            assert ISO_DATE.match(event['endDate']), (p, event['endDate'])
+            if 'T' in event['endDate']:
+                assert event['endDate'].endswith('+08:00'), (p, event['endDate'])
+        location=event.get('location')
+        assert isinstance(location, dict), (p, 'location must not be a bare string')
+        loc_type=location.get('@type')
+        if loc_type=='Place':
+            assert isinstance(location.get('name'), str) and location['name'].strip(), (p, 'Place.name')
+            address=location.get('address')
+            assert address, (p, 'Place.address missing')
+            if isinstance(address, dict):
+                assert address.get('@type')=='PostalAddress', (p, address)
+                assert address.get('streetAddress') and address.get('addressLocality') and address.get('addressCountry'), (p, address)
+            else:
+                assert isinstance(address, str) and address.strip(), (p, address)
+        elif loc_type=='VirtualLocation':
+            assert _https_url(location.get('url')), (p, location)
+        else:
+            raise AssertionError((p, 'location type', loc_type))
+        if event.get('eventStatus'):
+            assert event['eventStatus'] in EVENT_STATUS, (p, event['eventStatus'])
+        if event.get('eventAttendanceMode'):
+            assert event['eventAttendanceMode'] in ATTENDANCE, (p, event['eventAttendanceMode'])
+        organizer=event.get('organizer')
+        if organizer:
+            assert isinstance(organizer, dict) and organizer.get('@type') in ('Organization','Person'), (p, organizer)
+            assert organizer.get('name'), (p, 'organizer.name')
+        assert 'image' not in event, (p, 'no verified OPEN LAB image is hosted on this site')
+        assert 'offers' not in event and 'performer' not in event, (p, 'lab is contributor, not ticket seller or performer')
+
+# Heuristic 404s: course examples mention my-skill and SKILL.md, but no page may link to those paths.
+for p,d in docs.items():
+    for href in d.links:
+        low=href.lower()
+        assert 'my-skill' not in low and not low.rstrip('/').endswith('skill.md') and '/skill.md' not in low, (p, href)
 
 print(f'PASS: {EXPECTED} pages; unique titles/descriptions; reciprocal language URLs; valid JSON-LD/sitemap; all local links and anchors; 30 records per language; 7 publication records per language; merged/HOLD records excluded; student competition results present.')
