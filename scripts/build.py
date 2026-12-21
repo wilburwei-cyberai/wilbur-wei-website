@@ -832,7 +832,7 @@ def courtesy_creator(c):
             'url':c.url('about')}
 
 def image_license_page(c):
-    """Existing contact section. There is no /contact/ page and no license-terms page."""
+    """Existing contact section for license and acquireLicensePage. There is no /contact/ page."""
     return c.url('', lang=c.lang)+'#contact'
 
 def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, description=None,
@@ -849,6 +849,7 @@ def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, 
         'creator':creator or courtesy_creator(c),
         'copyrightNotice':copyright_notice or c.l('魏得恩','Wilbur Wei'),
         'acquireLicensePage':image_license_page(c),
+        'license':image_license_page(c),
         'about':[{'@id':c.base+ref} for ref in about_ids],
     }
     if caption:
@@ -975,7 +976,8 @@ def schema(c):
                                'creditText':c.t(img['caption']),
                                'creator':courtesy_creator(c),
                                'copyrightNotice':c.l('魏得恩','Wilbur Wei'),
-                               'acquireLicensePage':image_license_page(c)}
+                               'acquireLicensePage':image_license_page(c),
+                               'license':image_license_page(c)}
             graph.append(team)
             if a['id']=='goldenshield-2026':
                 # Same ImageObject @id as the About page. The finals graphic stays on image.
