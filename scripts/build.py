@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / 'content'))
 from records import RECORDS, STATUS, bi
 from pages import PAGES, SERVICES, TOPICS, FAQ
-from lab import LAB_NAME, LAB_ZH, LAB_AFFILIATION, LAB_INTRO, LAB_DIRECTIONS, STUDENT_ACHIEVEMENTS, COMMUNITY_EVENTS, community_event_schema, community_llms_suffix, event_is_upcoming
+from lab import LAB_NAME, LAB_ZH, LAB_AFFILIATION, LAB_INTRO, LAB_DIRECTIONS, STUDENT_ACHIEVEMENTS, COMMUNITY_EVENTS, community_llms_suffix, event_is_upcoming
 from transformation import INTRO as TRANSFORMATION_INTRO, SCENARIOS, STEPS, ASKEY_TITLE, ASKEY_DESCRIPTION
 from research_directions import INTRO as FUTURE_INTRO, DIRECTIONS as FUTURE_DIRECTIONS
 from research_projects import RESEARCH_PROJECTS
@@ -987,8 +987,6 @@ def schema(c):
                 page=next(n for n in graph if n.get('@id')==c.url()+'#webpage')
                 page['associatedMedia']=[{'@id':photo['@id']}]
             graph.extend(attach_press(team, a.get('press') or []))
-        for ev in COMMUNITY_EVENTS:
-            graph.append(community_event_schema(ev, page_url=c.url('lab'), lab_id=lab_id, lang=c.lang))
     if c.slug=='guides':
         graph.append(guides_item_list(c))
         next(node for node in graph if node['@type']=='WebPage')['mainEntity']={'@id':c.url()+'#guide-list'}

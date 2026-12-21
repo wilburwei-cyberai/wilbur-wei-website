@@ -510,58 +510,18 @@ for lang,prefix in [('zh',''),('en','en/')]:
             assert any(im.find(sm_ns+'loc') is not None and im.find(sm_ns+'loc').text==photo_ld['contentUrl'] and im.find(sm_ns+'caption') is not None and im.find(sm_ns+'caption').text==photo_cap[lang] for im in images), lang
     assert 'og:image" content="https://wilburwei.com/assets/social-card-v2.png"' in page, lang
 
-# OPEN LAB 2026 Community Partner block on /lab/ (and English). The Event is
-# allowed here because the organiser published a date; experience pages still
-# must not emit Event/startDate.
-from lab import COMMUNITY_EVENTS, community_event_schema, event_is_upcoming
-from datetime import date as _date
+# OPEN LAB 2026 Community Partner block on /lab/ (and English). Visible copy
+# stays. The ended event must not be emitted as Event JSON-LD on any page.
+from lab import COMMUNITY_EVENTS, event_is_upcoming
 _openlab = next(ev for ev in COMMUNITY_EVENTS if ev['id']=='openlab-2026')
-# Both dates produce the same Event shape: schedule and place, never an offer.
-for _as_of in (_date(2026, 11, 30), _date(2026, 12, 6)):
-    for _lang, _page in (('zh', 'https://wilburwei.com/lab/'), ('en', 'https://wilburwei.com/en/lab/')):
-        _node = community_event_schema(_openlab, page_url=_page, lab_id='https://wilburwei.com/lab/#organization', lang=_lang, as_of=_as_of)
-        assert _node['@type']=='Event' and _node['@id']==_page+'#openlab-2026'
-        assert _node['startDate']=='2026-12-05T13:30:00+08:00'
-        assert _node['endDate']=='2026-12-05T19:40:00+08:00'
-        assert 'doorTime' not in _node
-        assert _node['eventStatus']=='https://schema.org/EventScheduled'
-        assert _node['eventAttendanceMode']=='https://schema.org/OfflineEventAttendanceMode'
-        assert _node['url']=='https://openlab.aiposthub.com/'
-        assert _node['location']['@type']=='Place' and _node['location']['name']=='台北瓶蓋工廠 F 棟'
-        assert _node['location']['address']['addressLocality']==('南港區' if _lang=='zh' else 'Nangang')
-        assert _node['location']['address']['addressRegion']==('台北市' if _lang=='zh' else 'Taipei')
-        assert _node['contributor']['@id']=='https://wilburwei.com/lab/#organization'
-        assert _node['contributor']['name']=='M1RAGE Lab'
-        assert _node['organizer']['name']=='AI郵報'
-        for _role in ('performer', 'sponsor', 'offers', 'price', 'priceCurrency', 'doorTime'):
-            assert _role not in _node
-        _blob=json.dumps(_node, ensure_ascii=False)
-        assert 'M1RAGE Lab' in _blob and ('lu'+'ma.com') not in _blob and ('cou'+'pon') not in _blob
-        assert 'Wilbur' not in _node['organizer']['name'] and 'MIRAGE' not in _node['organizer']['name'] and 'M1RAGE' not in _node['organizer']['name']
 _upcoming = event_is_upcoming(_openlab)
 for lang in ['', 'en/']:
     lab_path=ROOT/(lang+'lab/index.html')
     lab_doc=docs[lab_path]
     events=[n for n in lab_doc.ld[0]['@graph'] if n['@type']=='Event']
-    assert len(events)==1, lang
-    ev=events[0]
-    assert ev['startDate']=='2026-12-05T13:30:00+08:00' and ev['endDate']=='2026-12-05T19:40:00+08:00'
-    assert 'doorTime' not in ev and 'offers' not in ev and 'performer' not in ev and 'sponsor' not in ev
-    assert ev['eventAttendanceMode']=='https://schema.org/OfflineEventAttendanceMode'
-    assert ev['eventStatus']=='https://schema.org/EventScheduled'
-    assert ev['url']=='https://openlab.aiposthub.com/'
-    assert ev['location']['@type']=='Place' and ev['location']['name']=='台北瓶蓋工廠 F 棟'
-    assert ev['location']['address']['@type']=='PostalAddress'
-    assert ev['location']['address']['addressCountry']=='TW' and ev['location']['address']['postalCode']=='115'
-    assert ev['location']['address']['addressLocality']==('南港區' if not lang else 'Nangang')
-    assert ev['location']['address']['addressRegion']==('台北市' if not lang else 'Taipei')
-    assert ev['organizer']['name']=='AI郵報' and ev['organizer']['url']=='https://www.aiposthub.com/'
-    assert 'https://www.instagram.com/aiposthub/' in ev['organizer']['sameAs']
-    assert ev['contributor']['@id']=='https://wilburwei.com/lab/#organization'
-    assert ev['contributor']['name']=='M1RAGE Lab'
-    assert 'price' not in ev and 'priceCurrency' not in ev
-    _ev_blob=json.dumps(ev, ensure_ascii=False)
-    assert ('lu'+'ma.com') not in _ev_blob and 'M1RAGE Lab' in _ev_blob and 'MIRAGE' not in _ev_blob
+    assert events==[], (lang, 'ended OPEN LAB 2026 must not emit Event')
+    _lab_ld=json.dumps(lab_doc.ld, ensure_ascii=False)
+    assert '#openlab-2026' not in _lab_ld, (lang, 'removed Event @id must not remain in JSON-LD')
     text=lab_path.read_text()
     assert 'id="openlab-2026"' in text
     assert 'https://openlab.aiposthub.com/' in text
@@ -824,18 +784,8 @@ for _p in _cf_pages:
 
 # Google Image Metadata: every ImageObject needs contentUrl plus credit, creator or copyright.
 # creator must be Person or Organization with a name, never a bare string.
-# Google Event: name, startDate and a Place/VirtualLocation. CourseInstance is not Event.
-ISO_DATE=re.compile(r'^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2}))?$')
-EVENT_STATUS={
-    'https://schema.org/EventScheduled','https://schema.org/EventCancelled',
-    'https://schema.org/EventPostponed','https://schema.org/EventRescheduled',
-    'EventScheduled','EventCancelled','EventPostponed','EventRescheduled',
-}
-ATTENDANCE={
-    'https://schema.org/OfflineEventAttendanceMode','https://schema.org/OnlineEventAttendanceMode',
-    'https://schema.org/MixedEventAttendanceMode',
-    'OfflineEventAttendanceMode','OnlineEventAttendanceMode','MixedEventAttendanceMode',
-}
+# The ended OPEN LAB 2026 event must not be emitted as Event JSON-LD.
+# CourseInstance is not Event.
 
 def _walk_ld(obj, found, types):
     if isinstance(obj, dict):
@@ -889,45 +839,10 @@ for p,d in docs.items():
             blob=json.dumps(image, ensure_ascii=False)
             if lang=='zh':
                 assert dash not in blob, (p, dash)
-    slug=page_slug(p)
-    if slug in ('speaking','training','experience'):
-        assert not events, (p, 'speaking/training/experience must not emit Event')
-    for event in events:
-        assert slug=='lab', (p, 'Event JSON-LD is only for the lab community event')
-        assert isinstance(event.get('name'), str) and event['name'].strip(), (p, 'Event.name')
-        assert isinstance(event.get('startDate'), str) and ISO_DATE.match(event['startDate']), (p, event.get('startDate'))
-        if 'T' in event['startDate']:
-            assert event['startDate'].endswith('+08:00'), (p, event['startDate'])
-        if event.get('endDate'):
-            assert ISO_DATE.match(event['endDate']), (p, event['endDate'])
-            if 'T' in event['endDate']:
-                assert event['endDate'].endswith('+08:00'), (p, event['endDate'])
-        location=event.get('location')
-        assert isinstance(location, dict), (p, 'location must not be a bare string')
-        loc_type=location.get('@type')
-        if loc_type=='Place':
-            assert isinstance(location.get('name'), str) and location['name'].strip(), (p, 'Place.name')
-            address=location.get('address')
-            assert address, (p, 'Place.address missing')
-            if isinstance(address, dict):
-                assert address.get('@type')=='PostalAddress', (p, address)
-                assert address.get('streetAddress') and address.get('addressLocality') and address.get('addressCountry'), (p, address)
-            else:
-                assert isinstance(address, str) and address.strip(), (p, address)
-        elif loc_type=='VirtualLocation':
-            assert _https_url(location.get('url')), (p, location)
-        else:
-            raise AssertionError((p, 'location type', loc_type))
-        if event.get('eventStatus'):
-            assert event['eventStatus'] in EVENT_STATUS, (p, event['eventStatus'])
-        if event.get('eventAttendanceMode'):
-            assert event['eventAttendanceMode'] in ATTENDANCE, (p, event['eventAttendanceMode'])
-        organizer=event.get('organizer')
-        if organizer:
-            assert isinstance(organizer, dict) and organizer.get('@type') in ('Organization','Person'), (p, organizer)
-            assert organizer.get('name'), (p, 'organizer.name')
-        assert 'image' not in event, (p, 'no verified OPEN LAB image is hosted on this site')
-        assert 'offers' not in event and 'performer' not in event, (p, 'lab is contributor, not ticket seller or performer')
+    assert not events, (p, 'ended OPEN LAB 2026 must not emit Event JSON-LD')
+    _ld_blob=json.dumps(d.ld, ensure_ascii=False)
+    for _ended_id in ('https://wilburwei.com/lab/#openlab-2026','https://wilburwei.com/en/lab/#openlab-2026'):
+        assert _ended_id not in _ld_blob, (p, 'dangling Event @id', _ended_id)
 
 # Heuristic 404s: course examples mention my-skill and SKILL.md, but no page may link to those paths.
 for p,d in docs.items():

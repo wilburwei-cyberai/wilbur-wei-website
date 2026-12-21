@@ -97,9 +97,10 @@ STUDENT_ACHIEVEMENTS = [
 ]
 
 # Community partnerships shown on /lab/. After event_date (Asia/Taipei),
-# the builder uses past wording and keeps eventStatus as EventScheduled
-# (schema.org has no "completed" status). Rebuild on or after 2026-12-06
-# to switch. To preview either state, set COMMUNITY_EVENTS_AS_OF to a datetime.date.
+# the builder uses past wording. Visible copy stays. The ended OPEN LAB
+# 2026 event is not emitted as Event JSON-LD. Rebuild on or after
+# 2026-12-06 to switch wording. To preview either state, set
+# COMMUNITY_EVENTS_AS_OF to a datetime.date.
 from datetime import date, datetime, timedelta, timezone
 
 TAIPEI = timezone(timedelta(hours=8))
@@ -115,58 +116,6 @@ def community_as_of():
 def event_is_upcoming(event, as_of=None):
     """True on the event date and earlier (Taipei calendar)."""
     return (as_of or community_as_of()) <= event['event_date']
-
-
-def community_event_schema(event, *, page_url, lab_id, lang, as_of=None):
-    """schema.org Event for /lab/. Schedule and place only; no ticket offer.
-
-    The organizer is the event host. This node does not name Wilbur or the
-    lab as performer, sponsor, or organizer. The lab stays a contributor
-    under its site-wide name, M1RAGE Lab.
-    """
-    upcoming = event_is_upcoming(event, as_of)
-    name = event['name'][lang]
-    description = event['description_upcoming' if upcoming else 'description_past'][lang]
-    address = event['address']
-    return {
-        '@type': 'Event',
-        '@id': page_url + '#' + event['id'],
-        'name': name,
-        'alternateName': event['alternate_name'],
-        'description': description,
-        'url': event['event_url'],
-        'mainEntityOfPage': page_url + '#' + event['id'],
-        'inLanguage': 'zh-Hant' if lang == 'zh' else 'en',
-        'startDate': event['start'].isoformat(),
-        'endDate': event['end'].isoformat(),
-        'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
-        'eventStatus': 'https://schema.org/EventScheduled',
-        'location': {
-            '@type': 'Place',
-            'name': event['place_name'],
-            'address': {
-                '@type': 'PostalAddress',
-                'streetAddress': address['street'][lang],
-                'addressLocality': address['locality'][lang],
-                'addressRegion': address['region'][lang],
-                'postalCode': address['postal_code'],
-                'addressCountry': 'TW',
-            },
-        },
-        'organizer': {
-            '@type': 'Organization',
-            'name': event['organizer_name'][lang],
-            'alternateName': event['organizer_alternate'],
-            'url': event['organizer_url'],
-            'sameAs': list(event['organizer_same_as']),
-        },
-        'contributor': {
-            '@type': 'Organization',
-            '@id': lab_id,
-            'name': 'M1RAGE Lab',
-            'url': 'https://wilburwei.com/lab/',
-        },
-    }
 
 
 def community_llms_suffix(lang, as_of=None):
