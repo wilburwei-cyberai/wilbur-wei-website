@@ -196,7 +196,7 @@ for p,d in docs.items():
     graph=d.ld[0]['@graph']
     person=next(n for n in graph if n['@type']=='Person')
     assert person['award'] and person['knowsAbout'] and person['affiliation'] and person['description'],p
-    if d.lang=='en': assert len(d.description[0])<=160,(p,len(d.description[0]))
+    if d.lang=='en': assert 120<=len(d.description[0])<=160,(p,len(d.description[0]))
     faqs=[n for n in graph if n['@type']=='FAQPage']
     text=p.read_text()
     for f in faqs:
@@ -246,7 +246,7 @@ for p,d in docs.items():
         assert 'Yuan Ze University' in person['description'] and 'M1RAGE Lab' in person['description'] and 'Assistant Professor' in person['description'],p
     assert other not in text,p
     assert website['description'].startswith(line) and website['description']==home_meta,p
-    assert len(d.description[0])<=160,(p,len(d.description[0]))
+    assert 120<=len(d.description[0])<=160,(p,len(d.description[0]))
     if slug in (home_slug, about_slug):
         assert d.description[0].startswith(line),p
     else:
@@ -351,8 +351,9 @@ for guide in GUIDES:
         assert chunk in visible,(guide.slug, chunk[:60])
     doc=docs[ROOT/guide.slug/'index.html']
     assert doc.canonical[0]=='https://wilburwei.com/'+guide.slug+'/', guide.slug
-    assert doc.title==guide.title and doc.description[0]==guide.description, guide.slug
-    assert len(doc.description[0])<=160, guide.slug
+    assert doc.title==guide.title, guide.slug
+    assert guide.description in (ROOT/'guides/index.html').read_text(), guide.slug
+    assert 120<=len(doc.description[0])<=160, (guide.slug, len(doc.description[0]))
     graph=doc.ld[0]['@graph']
     faq=next(node for node in graph if node['@type']=='FAQPage')
     assert [item['name'] for item in faq['mainEntity']]==[question for question,_ in guide.faq], guide.slug

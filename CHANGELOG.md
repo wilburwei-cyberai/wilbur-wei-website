@@ -1,3 +1,9 @@
+# 2026-12-21（補齊偏短的 meta description）
+
+全站 43 頁的 meta description 重新核對字元數。中文頁原先都短於 120 字元，已補到約 120 至 155 字元；英文頁原先已在 122 至 159 字元，超過 155 的六頁略為收斂。指南索引卡片仍用原本較短的說明，避免改到可見正文。課程頁 description 由建置注入，Muse 原檔不改。可見正文與版面不變。首頁 msvalidate.01 不變。
+
+---
+
 # 2026-12-21（全站 ImageObject 補上 license）
 
 全站 ImageObject 補上 license 欄位，指向各語言首頁既有的聯絡區，與 acquireLicensePage 相同：中文 https://wilburwei.com/#contact，英文 https://wilburwei.com/en/#contact。作為授權洽詢與版權聯絡網址。沒有新增授權條款頁，也沒有寫入外部授權條款。可見文案與版面不變。首頁 msvalidate.01 不變。
