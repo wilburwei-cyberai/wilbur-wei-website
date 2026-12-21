@@ -825,7 +825,18 @@ def inquiry_dialog(c):
 def absolute_asset(c, filename):
     return c.base+'assets/'+filename
 
-def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, description=None):
+def courtesy_creator(c):
+    """Person creator for photos credited as courtesy of Wilbur Wei."""
+    return {'@type':'Person','@id':c.base+'#person',
+            'name':'魏得恩' if c.lang=='zh' else 'Wilbur Wei',
+            'url':c.url('about')}
+
+def image_license_page(c):
+    """Existing contact section. There is no /contact/ page and no license-terms page."""
+    return c.url('', lang=c.lang)+'#contact'
+
+def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, description=None,
+               creator=None, copyright_notice=None):
     """ImageObject for a photo. about_ids are paths relative to the site base, such as #person."""
     node={
         '@type':'ImageObject',
@@ -835,6 +846,9 @@ def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, 
         'width':width,
         'height':height,
         'creditText':credit,
+        'creator':creator or courtesy_creator(c),
+        'copyrightNotice':copyright_notice or c.l('魏得恩','Wilbur Wei'),
+        'acquireLicensePage':image_license_page(c),
         'about':[{'@id':c.base+ref} for ref in about_ids],
     }
     if caption:
@@ -845,9 +859,17 @@ def image_node(c, *, image_id, file, width, height, caption, credit, about_ids, 
 
 def award_photo_node(c, ph):
     """ImageObject shared with the About page: same @id, contentUrl and about links."""
+    if ph['id']=='photo-rd100-2022':
+        org_name=c.l('經濟部產業技術司','Department of Industrial Technology, Ministry of Economic Affairs')
+        creator={'@type':'Organization','name':org_name,'url':ph['credit_url']}
+        copyright_notice=org_name
+    else:
+        creator=courtesy_creator(c)
+        copyright_notice=c.l('魏得恩','Wilbur Wei')
     return image_node(c, image_id='#'+ph['id'], file=ph['file'], width=ph['width'], height=ph['height'],
                       caption=c.t(ph['caption']), credit=c.t(ph['credit']),
-                      about_ids=['#person', ph['about_id']], description=c.t(ph['alt']))
+                      about_ids=['#person', ph['about_id']], description=c.t(ph['alt']),
+                      creator=creator, copyright_notice=copyright_notice)
 
 def portrait_jsonld(c):
     """Person image. About uses the visible figcaption. The homepage has no figcaption, so its caption repeats the alt."""
@@ -946,9 +968,14 @@ def schema(c):
                   'subjectOf':[{'@type':'WebPage','url':url} for _,url in a['sources']]}
             if a.get('image'):
                 img=a['image']
-                team['image']={'@type':'ImageObject','contentUrl':f"{c.base}assets/{img['file']}.webp",
+                team['image']={'@type':'ImageObject','@id':c.base+'#goldenshield-2026-finals',
+                               'contentUrl':f"{c.base}assets/{img['file']}.webp",
                                'encodingFormat':'image/webp','width':img['width'],'height':img['height'],
-                               'caption':c.t(img['caption']),'description':c.t(img['alt'])}
+                               'caption':c.t(img['caption']),'description':c.t(img['alt']),
+                               'creditText':c.t(img['caption']),
+                               'creator':courtesy_creator(c),
+                               'copyrightNotice':c.l('魏得恩','Wilbur Wei'),
+                               'acquireLicensePage':image_license_page(c)}
             graph.append(team)
             if a['id']=='goldenshield-2026':
                 # Same ImageObject @id as the About page. The finals graphic stays on image.
