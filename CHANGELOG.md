@@ -1,3 +1,9 @@
+# 2026-12-21（全站 ImageObject 補上 license）
+
+全站 ImageObject 補上 license 欄位，指向各語言首頁既有的聯絡區，與 acquireLicensePage 相同：中文 https://wilburwei.com/#contact，英文 https://wilburwei.com/en/#contact。作為授權洽詢與版權聯絡網址。沒有新增授權條款頁，也沒有寫入外部授權條款。可見文案與版面不變。首頁 msvalidate.01 不變。
+
+---
+
 # 2026-12-21（圖片與活動結構化資料）
 
 全站 ImageObject 補上 Google 圖片中繼資料需要的 creator、copyrightNotice 與 acquireLicensePage。形象照、金盾獎頒獎照與自強基金會上課照的 creator 為 Person 魏得恩，沿用既有「照片提供：魏得恩」。R&D 100 照片的 creator 為 Organization 經濟部產業技術司，沿用既有照片來源與產業技術司案例頁。金盾獎決賽說明圖補上 creditText、creator 與 copyrightNotice。acquireLicensePage 指向各語言首頁既有的聯絡區，沒有新增授權條款頁，也沒有寫入 license。OPEN LAB 2026 的 Event 維持既有名稱、開始與結束時間、Place 地址與主辦單位；沒有本站託管的活動圖片，因此不加入 image。課程範例裡的 my-skill 與 SKILL.md 不是連結，Muse 原檔不改。可見正文不變。首頁 msvalidate.01 不變。
