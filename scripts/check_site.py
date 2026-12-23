@@ -688,8 +688,8 @@ for _slug,_html in {
     assert 'muse' not in _html.lower(),(_slug,'muse')
     assert 'wilburwei.com' in _html,(_slug,'canonical host')
 _raw_sha={
-    'skill-basics.html':'5206f1e8faf1158168b0f822d7f5e3e63ffc80807050940c6cc44f374ed43dde',
-    'skillspector.html':'2a89a4e630842ddbf3861da7514f2217d51d6fc9b9dc462f94120aaa8ac079cc',
+    'skill-basics.html':'657d0bba83e6d55cfdd610b7b3b5de3f0ecb28c26c95b4778036581dd1d74cf4',
+    'skillspector.html':'008ba2eefd8b212249aa0ff10ab98c172f3baf0dbb0cd41d2d04adbe241dae8d',
     'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
     'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
     'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
@@ -727,6 +727,9 @@ assert 'https://wilburwei.com/courses/notices/' in (ROOT/'llms-full.txt').read_t
 for _course_url in (
     'https://wilburwei.com/courses/skill-basics/',
     'https://wilburwei.com/courses/skillspector/',
+):
+    assert _lastmods[_course_url]=='2026-12-23', (_course_url, _lastmods[_course_url])
+for _course_url in (
     'https://wilburwei.com/courses/casbin-editor/',
     'https://wilburwei.com/courses/openrefine/',
     'https://wilburwei.com/courses/autofa/',
