@@ -669,7 +669,6 @@ _autofa=(ROOT/'courses/autofa/index.html').read_text()
 assert '"@type": "Course"' in _autofa and 'M1RAGE Lab' in _autofa and '元智大學資訊工程學系助理教授' in _autofa
 assert '為什麼只看 pass rate 不夠：AutoFA 是什麼' in _autofa
 assert 'https://github.com/NVIDIA/AutoFA' in _autofa and 'research preview' in _autofa and 'production-ready' in _autofa
-_back_link='<a href="../" aria-label="回到課程總覽" style="position:fixed;left:14px;bottom:14px;z-index:9999;'
 for _slug,_html in {
     'courses/skill-basics':_basics,
     'courses/skillspector':_course,
@@ -682,18 +681,26 @@ for _slug,_html in {
     for _prop in ('og:type','og:locale','og:title','og:description','og:url','og:image'):
         assert len(re.findall(rf'<meta\b[^>]*\bproperty="{_prop}"', _html, flags=re.I))==1,(_slug,_prop)
     assert len(re.findall(r'<meta\b[^>]*\bname="twitter:card"', _html, flags=re.I))==1,(_slug,'twitter:card')
-    assert _html.count(_back_link)==1,(_slug,'back link')
+    assert 'class="ww-course-nav"' in _html,(_slug,'course nav')
+    assert 'position:fixed' not in _html.split('class="ww-course-nav"',1)[1].split('</nav>',1)[0],(_slug,'course nav must stay in flow')
+    assert _html.count('aria-label="回到課程總覽"')==1,(_slug,'back link')
+    assert '<a href="../" aria-label="回到課程總覽"' in _html,(_slug,'back href')
+    assert _html.count('href="../notices/"')==1 and '來源與授權' in _html,(_slug,'notices link')
+    assert 'bottom:52px' not in _html,(_slug,'fixed notices offset')
+    # Casbin uses margin-bottom:14px in ordinary layout CSS. The retired
+    # floating back link was the only left:14px;bottom:14px rule.
+    assert 'left:14px;bottom:14px' not in _html and 'position:fixed;left:14px' not in _html,(_slug,'fixed corner links')
     assert 'ww-back' not in _html and '← 線上課程' not in _html,(_slug,'duplicate back link')
     assert '分享版' not in _html and 'skill-intro' not in _html,(_slug,'leftover wording')
     assert 'muse' not in _html.lower(),(_slug,'muse')
     assert 'wilburwei.com' in _html,(_slug,'canonical host')
 _raw_sha={
-    'skill-basics.html':'657d0bba83e6d55cfdd610b7b3b5de3f0ecb28c26c95b4778036581dd1d74cf4',
-    'skillspector.html':'008ba2eefd8b212249aa0ff10ab98c172f3baf0dbb0cd41d2d04adbe241dae8d',
-    'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
-    'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
-    'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
-    'notices.html':'4b6e6eac1e586cbf1664bf3b1844f6d9afb1e1d453f3862a5048107039ee6705',
+    'skill-basics.html':'0e2e42f24015d0507b2ad837dc047279e4f5f6f1e5b1dda6999560c3a7f17fe5',
+    'skillspector.html':'f0198adc25efc60cb0552c10fbc86660c1170edffe3fd2664cc43c421fdea589',
+    'casbin-editor.html':'5d6a59434ee96791a9024c1c86263d8d43496f41aa45eb1fce2d4e6713462c8f',
+    'openrefine.html':'b911df680a518eae9fe8107012976fe2af610859f1e87efd12047fe0fd662f96',
+    'autofa.html':'0e3279e6bf8b32519c1292c661a0a4fc3369e35234ccf01a1e99ffd67ad64a24',
+    'notices.html':'454f0cb9278af616c54ef25c2b10b75d38d1923d7f11e58819c6fb1cbbc4f491',
     'THIRD_PARTY_NOTICES.txt':'7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697',
 }
 _notices=(ROOT/'courses/notices/index.html').read_text()
@@ -727,14 +734,11 @@ assert 'https://wilburwei.com/courses/notices/' in (ROOT/'llms-full.txt').read_t
 for _course_url in (
     'https://wilburwei.com/courses/skill-basics/',
     'https://wilburwei.com/courses/skillspector/',
-):
-    assert _lastmods[_course_url]=='2026-12-23', (_course_url, _lastmods[_course_url])
-for _course_url in (
     'https://wilburwei.com/courses/casbin-editor/',
     'https://wilburwei.com/courses/openrefine/',
     'https://wilburwei.com/courses/autofa/',
 ):
-    assert _lastmods[_course_url]=='2026-12-18', (_course_url, _lastmods[_course_url])
+    assert _lastmods[_course_url]=='2026-12-24', (_course_url, _lastmods[_course_url])
 assert _lastmods['https://wilburwei.com/courses/']=='2026-12-19', _lastmods['https://wilburwei.com/courses/']
 assert _lastmods['https://wilburwei.com/courses/notices/']=='2026-12-19', _lastmods['https://wilburwei.com/courses/notices/']
 for _name,_expect in _raw_sha.items():
