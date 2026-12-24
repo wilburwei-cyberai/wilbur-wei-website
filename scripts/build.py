@@ -1364,13 +1364,13 @@ RAW_COURSE_FILES={
 }
 MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
 RAW_COURSE_SHA256={
-    'skill-basics.html':'657d0bba83e6d55cfdd610b7b3b5de3f0ecb28c26c95b4778036581dd1d74cf4',
-    'skillspector.html':'008ba2eefd8b212249aa0ff10ab98c172f3baf0dbb0cd41d2d04adbe241dae8d',
-    'casbin-editor.html':'f19d6cae13cacdac7f91fde204f6c03cf8102635164b23345181e6bccc0ea95c',
-    'openrefine.html':'8357af71c3d297f5f997d0ba54748f72e30356a4d7126ceb45a2ce93f07bb0b6',
-    'autofa.html':'68bdcbb39241885d470a215a11cab5061edbc25a1cc43738b5c1800674713c3a',
+    'skill-basics.html':'0e2e42f24015d0507b2ad837dc047279e4f5f6f1e5b1dda6999560c3a7f17fe5',
+    'skillspector.html':'f0198adc25efc60cb0552c10fbc86660c1170edffe3fd2664cc43c421fdea589',
+    'casbin-editor.html':'5d6a59434ee96791a9024c1c86263d8d43496f41aa45eb1fce2d4e6713462c8f',
+    'openrefine.html':'b911df680a518eae9fe8107012976fe2af610859f1e87efd12047fe0fd662f96',
+    'autofa.html':'0e3279e6bf8b32519c1292c661a0a4fc3369e35234ccf01a1e99ffd67ad64a24',
 }
-NOTICES_HTML_SHA256='4b6e6eac1e586cbf1664bf3b1844f6d9afb1e1d453f3862a5048107039ee6705'
+NOTICES_HTML_SHA256='454f0cb9278af616c54ef25c2b10b75d38d1923d7f11e58819c6fb1cbbc4f491'
 NOTICES_TXT_SHA256='7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697'
 _HEAD_REGION=re.compile(r'(<head\b[^>]*>)(.*?)(</head>)', re.I|re.S)
 _HEAD_TITLE=re.compile(r'<title\b[^>]*>.*?</title>', re.I|re.S)
