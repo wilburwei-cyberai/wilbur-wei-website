@@ -1354,7 +1354,8 @@ def llms_full_txt(base):
 # text is rejected. The export <head> already has title, description, og:* and
 # twitter:card. Those tags are removed from <head> only, then the site head
 # (canonical, hreflang, og, twitter, Course JSON-LD) is inserted so the page has
-# one set. The export's bottom-left 「課程總覽」 link stays. No second back link is added.
+# one set. The export's two fixed bottom-left links are replaced with one
+# in-flow course nav so they cannot cover page controls. No ww-back link is added.
 RAW_COURSE_FILES={
     'courses/skill-basics':'skill-basics.html',
     'courses/skillspector':'skillspector.html',
@@ -1372,6 +1373,11 @@ RAW_COURSE_SHA256={
 }
 NOTICES_HTML_SHA256='454f0cb9278af616c54ef25c2b10b75d38d1923d7f11e58819c6fb1cbbc4f491'
 NOTICES_TXT_SHA256='7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3c697'
+# Muse v5 writes these two fixed links into each course export. Match the
+# full tags so a later export change fails the build instead of slipping through.
+RAW_COURSE_BACK_LINK='<a href="../" aria-label="回到課程總覽" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:rgba(15,23,42,.88);color:#fff;text-decoration:none;font:500 13px/1 system-ui,\'Noto Sans TC\',sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)">← 課程總覽</a>'
+RAW_COURSE_NOTICES_LINK='<a href="../notices/" style="position:fixed;left:14px;bottom:52px;z-index:9999;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;font:500 13px/1 system-ui,\'Noto Sans TC\',sans-serif;padding:9px 13px;border-radius:999px">來源與授權</a>'
+COURSE_NAV='<nav class="ww-course-nav" aria-label="課程導覽" style="box-sizing:border-box;width:100%;clear:both;margin:0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));background:#f8fafc;color:#0f172a;border-top:1px solid rgba(15,23,42,.12);display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;font:500 14px/1.2 system-ui,\'Noto Sans TC\',sans-serif"><a href="../" aria-label="回到課程總覽" style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#0f172a;color:#fff;text-decoration:none;box-sizing:border-box">← 課程總覽</a><a href="../notices/" style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.24);text-decoration:none;box-sizing:border-box">來源與授權</a></nav>'
 _HEAD_REGION=re.compile(r'(<head\b[^>]*>)(.*?)(</head>)', re.I|re.S)
 _HEAD_TITLE=re.compile(r'<title\b[^>]*>.*?</title>', re.I|re.S)
 _HEAD_META=re.compile(r'<meta\b[^>]*>', re.I)
@@ -1449,12 +1455,25 @@ def publish_raw_course(c):
     text,n=re.subn(r'(<head\b[^>]*>)',r'\1\n'+head,text,count=1,flags=re.I)
     if n!=1:
         raise ValueError(f'{c.slug} has no head element')
-    # The export already has one fixed bottom-left 「課程總覽」 link. Do not add
-    # another floating back link.
     if 'ww-back' in text:
         raise ValueError(f'{c.slug} contains the old floating back link')
+    if text.count(RAW_COURSE_BACK_LINK)!=1:
+        raise ValueError(f'{c.slug} must contain exactly one Muse fixed 課程總覽 link')
+    if text.count(RAW_COURSE_NOTICES_LINK)!=1:
+        raise ValueError(f'{c.slug} must contain exactly one Muse fixed 來源與授權 link')
+    text=text.replace(RAW_COURSE_BACK_LINK,'',1).replace(RAW_COURSE_NOTICES_LINK,'',1)
+    # Insert before the first </body>. autofa.html repeats </body></html> at
+    # the end; the nav must stay outside #app so lesson render() cannot remove it.
+    body_close=re.search(r'</body>', text, re.I)
+    if not body_close:
+        raise ValueError(f'{c.slug} has no body close tag')
+    text=text[:body_close.start()]+COURSE_NAV+text[body_close.start():]
+    if 'ww-course-nav' not in text or 'position:fixed;left:14px' in text:
+        raise ValueError(f'{c.slug} course nav rewrite failed')
     if text.count('← 課程總覽')!=1 or text.count('aria-label="回到課程總覽"')!=1:
         raise ValueError(f'{c.slug} should keep exactly one 課程總覽 link')
+    if text.count('來源與授權')!=1 or text.count('href="../notices/"')!=1:
+        raise ValueError(f'{c.slug} should keep exactly one 來源與授權 link')
     return text
 
 def _reject_muse(text, label):

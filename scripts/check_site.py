@@ -669,7 +669,6 @@ _autofa=(ROOT/'courses/autofa/index.html').read_text()
 assert '"@type": "Course"' in _autofa and 'M1RAGE Lab' in _autofa and '元智大學資訊工程學系助理教授' in _autofa
 assert '為什麼只看 pass rate 不夠：AutoFA 是什麼' in _autofa
 assert 'https://github.com/NVIDIA/AutoFA' in _autofa and 'research preview' in _autofa and 'production-ready' in _autofa
-_back_link='<a href="../" aria-label="回到課程總覽" style="position:fixed;left:14px;bottom:14px;z-index:9999;'
 for _slug,_html in {
     'courses/skill-basics':_basics,
     'courses/skillspector':_course,
@@ -682,7 +681,15 @@ for _slug,_html in {
     for _prop in ('og:type','og:locale','og:title','og:description','og:url','og:image'):
         assert len(re.findall(rf'<meta\b[^>]*\bproperty="{_prop}"', _html, flags=re.I))==1,(_slug,_prop)
     assert len(re.findall(r'<meta\b[^>]*\bname="twitter:card"', _html, flags=re.I))==1,(_slug,'twitter:card')
-    assert _html.count(_back_link)==1,(_slug,'back link')
+    assert 'class="ww-course-nav"' in _html,(_slug,'course nav')
+    assert 'position:fixed' not in _html.split('class="ww-course-nav"',1)[1].split('</nav>',1)[0],(_slug,'course nav must stay in flow')
+    assert _html.count('aria-label="回到課程總覽"')==1,(_slug,'back link')
+    assert '<a href="../" aria-label="回到課程總覽"' in _html,(_slug,'back href')
+    assert _html.count('href="../notices/"')==1 and '來源與授權' in _html,(_slug,'notices link')
+    assert 'bottom:52px' not in _html,(_slug,'fixed notices offset')
+    # Casbin uses margin-bottom:14px in ordinary layout CSS. The retired
+    # floating back link was the only left:14px;bottom:14px rule.
+    assert 'left:14px;bottom:14px' not in _html and 'position:fixed;left:14px' not in _html,(_slug,'fixed corner links')
     assert 'ww-back' not in _html and '← 線上課程' not in _html,(_slug,'duplicate back link')
     assert '分享版' not in _html and 'skill-intro' not in _html,(_slug,'leftover wording')
     assert 'muse' not in _html.lower(),(_slug,'muse')
