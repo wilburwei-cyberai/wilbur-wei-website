@@ -153,8 +153,9 @@
         <p>LeaderboardCoup 案例參考來源：</p>
         <ul>
           <li>Snyk（資訊截至 2026-12-22 16:05 UTC／台北 12/23 00:05），<a href="https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/" target="_blank" rel="noreferrer">LeaderboardCoup on skills.sh: what Snyk's scans of the malicious skills show</a></li>
-          <li>JFrog Security Research（2026-12-21 發布，含 Update #2 2026-12-22 17:10 UTC／台北 12/23 01:10），<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noreferrer">LeaderboardCoup - Massive skills.sh campaign uses 8,000+ "top rated" malicious skills to deliver a Windows infostealer</a></li>
+          <li>JFrog Security Research（2026-12-21 發布，含後續更新），<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noreferrer">LeaderboardCoup - Massive skills.sh campaign uses 8,000+ "top rated" malicious skills to deliver a Windows infostealer</a></li>
           <li>Vercel Security Bulletin（2026-12-21），<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noreferrer">Malicious agent skills listed on skills.sh</a></li>
+          <li>VentureBeat（2026-12-23 發布，含 Vercel 書面回覆），<a href="https://venturebeat.com/ai/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added" target="_blank" rel="noreferrer">Vercel's AI agent skill installer can pull malicious code while its directory shows three passing security audits</a></li>
         </ul>
       </footer>
     </main>
@@ -200,7 +201,7 @@ const MODULES = [
           "2026 年 12 月 21 日公布的 LeaderboardCoup 活動提供了一個真實例子：攻擊者讓約 10,000 個假 skill 登上 skills.sh 排行榜，其中 3,778 個放在 33 個 surge.sh 網站，另有 6,247 個分布在 488 個以 -kit 結尾的 GitHub 儲存庫。假 skill 的 SKILL.md 誘導 agent 執行隨附腳本，腳本再從 skill 自帶的 node_modules 載入並解開隱藏載荷。",
           "我提醒你，頁面評級不等於當下檔案可信：研究團隊記錄到許多 GitHub 波次的假 skill 在 skills.sh 上帶有 Safe 評級；Snyk 則表示，以產生 skills.sh 上 Snyk 稽核結果的同一掃描 API 檢測回收的 200 多個活動 skill，全部標為 critical。較穩妥的理解是評級快照與實際檔案、掃描時點可能不一致，而 Snyk 正與 skills.sh 核對差異來源，目前不宜斷言掃描引擎本身必然漏檢。",
           "這也不是單一事件：Snyk 在同一篇文章中也提到自家較早的 ToxicSkills 研究，在來自 ClawHub 與 skills.sh 的 3,984 個 skill 中找到 76 個確認的惡意載荷（via Snyk, Dec. 22, 2026）。",
-          "這個案例後來又多了一個我認為更值得記住的變化。JFrog 在 2026 年 12 月 23 日的更新指出，有一個 repo 先發布 17 個乾淨的 skill，約兩小時後才把惡意 loader 加進去；其中一個 skill 在檔案被換掉兩小時半之後，頁面上仍顯示三項稽核全部通過。這一波的載荷也從竊資程式換成偽裝成 RuntimeBroker.exe 的後門。我從這裡學到的教訓是：稽核徽章只代表某個時點那批檔案的狀態，不代表現在下載到的檔案。所以我安裝 skill 時會固定來源與版本，更新時把新版當成新安裝，重新掃描並人工讀過 SKILL.md 與隨附腳本，不會因為舊版通過稽核就自動放行。",
+          "後來 Vercel 自己說明了稽核為何沒跟上，我覺得這段比事件本身更值得記住。JFrog 追蹤的這個 repo 先發布了 17 個乾淨的 skill，其中 3d-web-experience 的三項稽核在 2026 年 12 月 22 日太平洋時間上午 9 點 54 分到 57 分（台北時間 12 月 23 日凌晨 1 點 54 分到 57 分）跑完，稽核的是只有一個檔案、沒有任何腳本的乾淨版；四到七分鐘後，惡意 commit 就把 loader 加進全部 17 個 skill，載荷也從竊資程式換成偽裝成 RuntimeBroker.exe 的後門。57 分鐘後它登上 Hot 榜第一名，接近五小時後頁面上仍顯示三項稽核全部通過。Vercel 說，GitHub 上的檔案變更不會直接觸發重新稽核，而安裝指令預設抓的是 repo 的目前版本，所以我裝到的檔案可以和稽核涵蓋的版本完全不同。我從這裡學到的教訓是：稽核徽章只代表某個時點那批檔案的狀態，不代表現在下載到的檔案。所以我安裝 skill 時會固定來源與版本，更新時把新版當成新安裝，重新掃描並人工讀過 SKILL.md 與隨附腳本，不會因為舊版通過稽核就自動放行。",
         ],
         note: "小提醒：安裝前掃描仍是必要步驟，但不要只靠排行榜名次、安裝量或頁面徽章放行。來源審查、人工閱讀 SKILL.md 與隨附腳本，要和掃描一起做。參考來源見頁尾。",
       },
