@@ -48,4 +48,5 @@ PAGE_LASTMOD = {
     ('transformation', 'zh'): '2026-09-29',
     ('transformation', 'en'): '2026-09-29',
     ('guides', 'en'): '2026-11-15',
+    ('guides/ai-agent-security-assessment', 'zh'): '2026-12-28',
 }
