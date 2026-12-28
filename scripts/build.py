@@ -1365,8 +1365,8 @@ RAW_COURSE_FILES={
 }
 MUSE_COURSE_LINK='https://muse.ai/s/skillspector-xian-shang-ke-56df434b-xrxt7dxhxcxt2xpbt/R7D7A8145pdgmB6vbLA8oMWWI1Ad6qOWGbAd8Nk-YvM'
 RAW_COURSE_SHA256={
-    'skill-basics.html':'49b90b5f6a68881d81786e84906d73540f5f09994fe1db915740c7fd8660b91c',
-    'skillspector.html':'ec1e5d7c47783a8395f2519917f5666418ffdf8c00111200c3102dbf8dbd52c8',
+    'skill-basics.html':'eb8380e220375e20e415e0b87a904f4ce7615d1deba7eeb803f60bd5b9656517',
+    'skillspector.html':'eaffb686884ef0f4071d3c9f7ab0eab456d59235e2453fa47ab03711b2aa065a',
     'casbin-editor.html':'5d6a59434ee96791a9024c1c86263d8d43496f41aa45eb1fce2d4e6713462c8f',
     'openrefine.html':'b911df680a518eae9fe8107012976fe2af610859f1e87efd12047fe0fd662f96',
     'autofa.html':'0e3279e6bf8b32519c1292c661a0a4fc3369e35234ccf01a1e99ffd67ad64a24',
