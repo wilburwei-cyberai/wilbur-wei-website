@@ -156,6 +156,8 @@
           <li>JFrog Security Research（2026-12-21 發布，含後續更新），<a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noreferrer">LeaderboardCoup - Massive skills.sh campaign uses 8,000+ "top rated" malicious skills to deliver a Windows infostealer</a></li>
           <li>Vercel Security Bulletin（2026-12-21），<a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" target="_blank" rel="noreferrer">Malicious agent skills listed on skills.sh</a></li>
           <li>VentureBeat（2026-12-23 發布，含 Vercel 書面回覆），<a href="https://venturebeat.com/ai/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added" target="_blank" rel="noreferrer">Vercel's AI agent skill installer can pull malicious code while its directory shows three passing security audits</a></li>
+          <li>AIR Security SkillRoulette（2026-12-25 發布），<a href="https://www.air.security/blog-posts/skillroulette" target="_blank" rel="noreferrer">SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh</a></li>
+          <li>AIR Security The Naughty List（2026-12-26 發布），<a href="https://www.air.security/blog-posts/the-naughty-list" target="_blank" rel="noreferrer">The Naughty List: After LeaderboardCoup, Malware Tops skills.sh Again</a></li>
         </ul>
       </footer>
     </main>
@@ -202,6 +204,8 @@ const MODULES = [
           "我提醒你，頁面評級不等於當下檔案可信：研究團隊記錄到許多 GitHub 波次的假 skill 在 skills.sh 上帶有 Safe 評級；Snyk 則表示，以產生 skills.sh 上 Snyk 稽核結果的同一掃描 API 檢測回收的 200 多個活動 skill，全部標為 critical。較穩妥的理解是評級快照與實際檔案、掃描時點可能不一致，而 Snyk 正與 skills.sh 核對差異來源，目前不宜斷言掃描引擎本身必然漏檢。",
           "這也不是單一事件：Snyk 在同一篇文章中也提到自家較早的 ToxicSkills 研究，在來自 ClawHub 與 skills.sh 的 3,984 個 skill 中找到 76 個確認的惡意載荷（via Snyk, Dec. 22, 2026）。",
           "後來 Vercel 自己說明了稽核為何沒跟上，我覺得這段比事件本身更值得記住。JFrog 追蹤的這個 repo 先發布了 17 個乾淨的 skill，其中 3d-web-experience 的三項稽核在 2026 年 12 月 22 日太平洋時間上午 9 點 54 分到 57 分（台北時間 12 月 23 日凌晨 1 點 54 分到 57 分）跑完，稽核的是只有一個檔案、沒有任何腳本的乾淨版；四到七分鐘後，惡意 commit 就把 loader 加進全部 17 個 skill，載荷也從竊資程式換成偽裝成 RuntimeBroker.exe 的後門。57 分鐘後它登上 Hot 榜第一名，接近五小時後頁面上仍顯示三項稽核全部通過。Vercel 說，GitHub 上的檔案變更不會直接觸發重新稽核，而安裝指令預設抓的是 repo 的目前版本，所以我裝到的檔案可以和稽核涵蓋的版本完全不同。我從這裡學到的教訓是：稽核徽章只代表某個時點那批檔案的狀態，不代表現在下載到的檔案。所以我安裝 skill 時會固定來源與版本，更新時把新版當成新安裝，重新掃描並人工讀過 SKILL.md 與隨附腳本，不會因為舊版通過稽核就自動放行。",
+          "後來我又看到 AIR Security 在 2026 年 12 月 25 日發布的 SkillRoulette 報告，才知道登上第一名的 3d-web-experience 背後其實是另一支竊資程式。那波假 skill 大多交付 Remus，這個 repo 卻交付 MopsStealer，兩者共用同一套散布方式。AIR 說它還無法確定這是一組人賣兩種產品，還是一個流量賣家服務兩個客戶，所以我不會斷言是同一組人。對我最切身的是，MopsStealer 會收集 Codex 與 Gemini 的登入 token，也會拿 Claude Code 的 settings.json。也就是說，裝錯一個 skill，賠掉的不只是瀏覽器密碼，還包括我平常工作用的 AI agent 憑證。所以我把 agent 憑證當成密碼一樣看待，金鑰不隨手放在設定檔裡，懷疑機器跑過這類程式時，除了輪替登入與金鑰，也會考慮重建機器，因為改密碼並不會把留駐的 loader 移除。",
+          "我原本以為 LeaderboardCoup 是一次性的灌榜事件，後來發現不是。AIR Security 在 2026 年 12 月 26 日公布，LeaderboardCoup 之後又有三組彼此無關的人馬，用同樣的方式把惡意 skill 推上 skills.sh 的搜尋前排和 Trending 榜首。這代表被利用的不是某一個漏洞，而是市集本身的機制：搜尋結果不顯示稽核失敗，頁面給你看的是上架當下的舊版，安裝時抓的卻是作者現在放的版本，其中一組只讓乾淨版維持了大約十五分鐘就換成惡意指令。所以我現在的安裝紀律再加一條：排名、安裝數和 SAFE 標章都只能當參考，真正要看的是安裝當下抓下來的檔案內容，而且來源不是官方 repo 的 skill，我一律先當成不可信。",
         ],
         note: "小提醒：安裝前掃描仍是必要步驟，但不要只靠排行榜名次、安裝量或頁面徽章放行。來源審查、人工閱讀 SKILL.md 與隨附腳本，要和掃描一起做。參考來源見頁尾。",
       },
