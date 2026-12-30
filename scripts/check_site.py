@@ -694,6 +694,15 @@ for _slug,_html in {
     assert '分享版' not in _html and 'skill-intro' not in _html,(_slug,'leftover wording')
     assert 'muse' not in _html.lower(),(_slug,'muse')
     assert 'wilburwei.com' in _html,(_slug,'canonical host')
+    if _slug in ('courses/skill-basics','courses/skillspector'):
+        assert 'ww-course-reading' in _html,(_slug,'延伸閱讀 block')
+        assert '惡意 AI 技能包的攻擊，為什麼常常不在程式碼裡？' in _html,(_slug,'commentary heading')
+        assert 'https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi' in _html,(_slug,'commentary reference')
+        assert _html.index('ww-course-reading')<_html.index('class="ww-course-nav"'),(_slug,'reading before nav')
+        _reading=_html.split('class="ww-course-reading"',1)[1].split('</aside>',1)[0]
+        assert 'position:fixed' not in _reading and 'position:absolute' not in _reading,(_slug,'reading must stay in flow')
+    else:
+        assert 'ww-course-reading' not in _html,(_slug,'延伸閱讀 only on skill courses')
 _raw_sha={
     'skill-basics.html':'eb8380e220375e20e415e0b87a904f4ce7615d1deba7eeb803f60bd5b9656517',
     'skillspector.html':'eaffb686884ef0f4071d3c9f7ab0eab456d59235e2453fa47ab03711b2aa065a',
@@ -735,7 +744,7 @@ for _course_url in (
     'https://wilburwei.com/courses/skill-basics/',
     'https://wilburwei.com/courses/skillspector/',
 ):
-    assert _lastmods[_course_url]=='2026-12-28', (_course_url, _lastmods[_course_url])
+    assert _lastmods[_course_url]=='2026-12-30', (_course_url, _lastmods[_course_url])
 for _course_url in (
     'https://wilburwei.com/courses/casbin-editor/',
     'https://wilburwei.com/courses/openrefine/',

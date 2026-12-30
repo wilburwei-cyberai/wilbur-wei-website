@@ -1,3 +1,9 @@
+# 2026-12-30（Skill 入門與 SkillSpector 延伸閱讀）
+
+/courses/skill-basics/ 與 /courses/skillspector/ 在頁底課程導覽列上方新增「延伸閱讀」短評，說明 USENIX Security 2026 論文指出惡意技能包常把攻擊寫在 SKILL.md。Muse 原檔與 sha256 不變，區塊由建置注入。這兩頁的 sitemap lastmod 為 2026-12-30。首頁 msvalidate.01 不變。
+
+---
+
 # 2026-12-21（移除已結束活動的 Event 標記）
 
 移除 /lab/ 與 /en/lab/ 已結束之 OPEN LAB 2026 活動的 Event 結構化資料標記。頁面可見文字完全保留，含 OPEN LAB 2026 的可見紀錄與卡片。其他 JSON-LD 節點不變。首頁 msvalidate.01 不變。
