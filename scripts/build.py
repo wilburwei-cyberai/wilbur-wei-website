@@ -1378,6 +1378,22 @@ NOTICES_TXT_SHA256='7d9c76ba16d942640ac9c06ea1148ff31a1833d80b462fa017257ec44ab3
 RAW_COURSE_BACK_LINK='<a href="../" aria-label="回到課程總覽" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:rgba(15,23,42,.88);color:#fff;text-decoration:none;font:500 13px/1 system-ui,\'Noto Sans TC\',sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)">← 課程總覽</a>'
 RAW_COURSE_NOTICES_LINK='<a href="../notices/" style="position:fixed;left:14px;bottom:52px;z-index:9999;background:rgba(15,23,42,.72);color:#fff;text-decoration:none;font:500 13px/1 system-ui,\'Noto Sans TC\',sans-serif;padding:9px 13px;border-radius:999px">來源與授權</a>'
 COURSE_NAV='<nav class="ww-course-nav" aria-label="課程導覽" style="box-sizing:border-box;width:100%;clear:both;margin:0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));background:#f8fafc;color:#0f172a;border-top:1px solid rgba(15,23,42,.12);display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;font:500 14px/1.2 system-ui,\'Noto Sans TC\',sans-serif"><a href="../" aria-label="回到課程總覽" style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#0f172a;color:#fff;text-decoration:none;box-sizing:border-box">← 課程總覽</a><a href="../notices/" style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.24);text-decoration:none;box-sizing:border-box">來源與授權</a></nav>'
+# Visible commentary for the two skill courses. Injected at build time so the
+# sha256-pinned Muse exports stay unchanged. Text is the 短評正文 section only.
+COURSE_READING_SLUGS={'courses/skill-basics','courses/skillspector'}
+COURSE_READING=(
+    '<aside class="ww-course-reading" aria-label="延伸閱讀" style="box-sizing:border-box;width:100%;clear:both;margin:0;padding:20px 16px 12px;background:#f8fafc;color:#0f172a;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif">'
+    '<div style="box-sizing:border-box;max-width:760px;margin:0 auto;overflow-wrap:anywhere;word-break:break-word">'
+    '<p style="margin:0 0 12px;font:600 14px/1.4 system-ui,\'Noto Sans TC\',sans-serif;letter-spacing:.04em;color:#0f172a">延伸閱讀</p>'
+    '<h2 style="margin:0 0 12px;font:700 20px/1.45 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">惡意 AI 技能包的攻擊，為什麼常常不在程式碼裡？</h2>'
+    '<p style="margin:0 0 12px;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">因為很多惡意技能包把攻擊內容寫在給 AI 看的說明文件 SKILL.md 裡，而不是寫進程式碼。USENIX Security 2026 的論文〈"Do Not Mention This to the User"〉檢查了 98,380 個公開技能包，確認 157 個惡意；在 632 個攻擊手法實例中，84.2%（532 個）寫在 SKILL.md，程式碼只占 8.5%；單一攻擊者就占了確認惡意技能的 54.1% [1]。</p>'
+    '<p style="margin:0 0 12px;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">我的看法是，審查技能包不能沿用「只掃程式碼」的習慣。代理會把說明文字當成指示來讀，所以說明裡寫了什麼，就是它可能去做的事。審核時應該把 SKILL.md 和程式碼一起看，並比對說明寫的功能和實際行為是否一致。品牌名稱和熱門程度，也不能當成安全保證。</p>'
+    '<p style="margin:0 0 12px;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">想先了解 skill 的結構與安裝前該檢查什麼，可以看 <a href="https://wilburwei.com/courses/skill-basics/" style="color:#1d4ed8;text-decoration:underline">Skill 入門課程</a>；想學會在安裝前掃描 skill，可以看 <a href="https://wilburwei.com/courses/skillspector/" style="color:#1d4ed8;text-decoration:underline">SkillSpector 課程</a>。</p>'
+    '<p style="margin:16px 0 8px;font:600 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">參考來源</p>'
+    '<p style="margin:0 0 8px;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a">[1] Liu 等，USENIX Security 2026，"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild</p>'
+    '<p style="margin:0;font:400 16px/1.7 system-ui,\'Noto Sans TC\',sans-serif;color:#0f172a"><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;overflow-wrap:anywhere;word-break:break-word">https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi</a></p>'
+    '</div></aside>'
+)
 _HEAD_REGION=re.compile(r'(<head\b[^>]*>)(.*?)(</head>)', re.I|re.S)
 _HEAD_TITLE=re.compile(r'<title\b[^>]*>.*?</title>', re.I|re.S)
 _HEAD_META=re.compile(r'<meta\b[^>]*>', re.I)
@@ -1467,9 +1483,20 @@ def publish_raw_course(c):
     body_close=re.search(r'</body>', text, re.I)
     if not body_close:
         raise ValueError(f'{c.slug} has no body close tag')
-    text=text[:body_close.start()]+COURSE_NAV+text[body_close.start():]
+    reading=COURSE_READING if c.slug in COURSE_READING_SLUGS else ''
+    text=text[:body_close.start()]+reading+COURSE_NAV+text[body_close.start():]
     if 'ww-course-nav' not in text or 'position:fixed;left:14px' in text:
         raise ValueError(f'{c.slug} course nav rewrite failed')
+    if c.slug in COURSE_READING_SLUGS:
+        if text.count('class="ww-course-reading"')!=1:
+            raise ValueError(f'{c.slug} must contain exactly one 延伸閱讀 block')
+        if text.index('class="ww-course-reading"')>text.index('class="ww-course-nav"'):
+            raise ValueError(f'{c.slug} 延伸閱讀 must sit just before the course nav')
+        reading_html=text.split('class="ww-course-reading"',1)[1].split('</aside>',1)[0]
+        if 'position:fixed' in reading_html or 'position:absolute' in reading_html:
+            raise ValueError(f'{c.slug} 延伸閱讀 must stay in flow')
+    elif 'ww-course-reading' in text:
+        raise ValueError(f'{c.slug} must not contain the 延伸閱讀 block')
     if text.count('← 課程總覽')!=1 or text.count('aria-label="回到課程總覽"')!=1:
         raise ValueError(f'{c.slug} should keep exactly one 課程總覽 link')
     if text.count('來源與授權')!=1 or text.count('href="../notices/"')!=1:
